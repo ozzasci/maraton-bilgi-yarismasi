@@ -6024,7 +6024,11 @@
     state.answered = false;
   }
 
-  function createRoom() {
+  let roomListenerRef = null;
+  let roomAdvancingLock = false;
+  let lastSyncedQuestionIdx = -1;
+
+  async function createRoom() {
     if (!db) return alert("Firebase bağlantısı kurulamadı.");
     initAudio();
     const name = document.getElementById("playerName").value.trim() || "Kurucu";
@@ -6035,30 +6039,49 @@
     state.mode = "multi";
     state.isHost = true;
 
-    db.ref("maraton_rooms/" + code).set({
-      status: "waiting",
-      hostId: state.playerId,
-      category: cat,
-      createdAt: getServerNow()
-    });
-    joinRoomInternal(code);
+    try {
+      await db.ref("maraton_rooms/" + code).set({
+        status: "waiting",
+        hostId: state.playerId,
+        category: cat,
+        currentQuestionIndex: 0,
+        createdAt: getServerNow()
+      });
+      await joinRoomInternal(code);
+    } catch (err) {
+      alert("Firebase oda oluşturma hatası: " + err.message + "\n\nLütfen Firebase Console > Realtime Database > Rules kısmından 'maraton_rooms' için .read ve .write izinlerini true yapın.");
+    }
   }
 
-  function joinRoom() {
+  async function joinRoom() {
     if (!db) return alert("Firebase bağlantısı kurulamadı.");
     initAudio();
     const code = document.getElementById("roomCodeInput").value.trim().toUpperCase();
     if (!code) return alert("Lütfen bir oda kodu girin.");
-    state.playerName = document.getElementById("playerName").value.trim() || "Oyuncu";
-    state.roomCode = code;
-    state.mode = "multi";
-    state.isHost = false;
-    joinRoomInternal(code);
+
+    try {
+      const snap = await db.ref("maraton_rooms/" + code).once("value");
+      if (!snap.exists()) {
+        return alert("'" + code + "' kodlu bir oda bulunamadı. Lütfen kodu kontrol edin veya yeni oda kurun.");
+      }
+      const roomData = snap.val();
+      if (roomData.status === "finished") {
+        return alert("Bu odadaki yarışma tamamlanmış.");
+      }
+
+      state.playerName = document.getElementById("playerName").value.trim() || "Oyuncu";
+      state.roomCode = code;
+      state.mode = "multi";
+      state.isHost = roomData.hostId === state.playerId;
+      await joinRoomInternal(code);
+    } catch (err) {
+      alert("Odaya katılırken Firebase hatası oluştu: " + err.message + "\n\nFirebase Realtime Database Rules izinlerini kontrol edin.");
+    }
   }
 
-  function joinRoomInternal(code) {
+  async function joinRoomInternal(code) {
     const playerRef = db.ref(`maraton_rooms/${code}/players/${state.playerId}`);
-    playerRef.set({
+    await playerRef.set({
       name: state.playerName,
       score: 0,
       correctCount: 0,
@@ -6072,35 +6095,130 @@
     playerRef.onDisconnect().update({ online: false });
 
     document.getElementById("displayRoomCode").textContent = code;
-    if (state.isHost) document.getElementById("startRoomBtn").classList.remove("hidden");
+    if (state.isHost) {
+      document.getElementById("startRoomBtn").classList.remove("hidden");
+    } else {
+      document.getElementById("startRoomBtn").classList.add("hidden");
+    }
     showScreen("waitingView");
 
-    db.ref(`maraton_rooms/${code}`).on("value", (snap) => {
+    if (roomListenerRef) roomListenerRef.off();
+    roomListenerRef = db.ref(`maraton_rooms/${code}`);
+    lastSyncedQuestionIdx = -1;
+
+    roomListenerRef.on("value", (snap) => {
       const data = snap.val();
       if (!data) return;
-      document.getElementById("waitingCategoryLabel").textContent = data.category === "ALL" ? "Karma" : (data.category || "Karma");
+
+      document.getElementById("waitingCategoryLabel").textContent = data.category === "ALL" ? "Karma (Tüm Alanlar)" : (data.category || "Karma");
       latestPlayersMap = data.players || {};
       renderPlayersList(latestPlayersMap);
-      if (data.status === "playing" && document.getElementById("gameView").classList.contains("hidden")) {
+
+      // Kurucu düştüyse çevrimiçi ilk oyuncuyu kurucu yap
+      const onlineIds = Object.entries(latestPlayersMap)
+        .filter(([, p]) => p && p.online !== false)
+        .map(([id]) => id);
+      if (onlineIds.length > 0 && !onlineIds.includes(data.hostId) && onlineIds[0] === state.playerId) {
+        state.isHost = true;
+        db.ref(`maraton_rooms/${code}`).update({ hostId: state.playerId });
+      }
+
+      if (data.status === "playing") {
         const qs = data.questions || [];
-        markQuestionsAsSeen(qs);
-        resetGameState(qs, data.bonusQuestionIndex);
-        state.questionStartedAt = data.startedAt || getServerNow();
-        showScreen("gameView");
-        renderQuestion();
+        if (qs.length === 0) return;
+
+        if (document.getElementById("gameView").classList.contains("hidden")) {
+          markQuestionsAsSeen(qs);
+          resetGameState(qs, data.bonusQuestionIndex);
+          showScreen("gameView");
+        }
+
+        const remoteQIdx = typeof data.currentQuestionIndex === "number" ? data.currentQuestionIndex : 0;
+        if (remoteQIdx >= 15 || remoteQIdx >= qs.length) {
+          if (document.getElementById("resultView").classList.contains("hidden")) {
+            finishMarathon();
+          }
+          return;
+        }
+
+        // Tüm oyuncular odadaki ortak soru numarasına (remoteQIdx) göre senkron ilerler
+        if (remoteQIdx !== lastSyncedQuestionIdx) {
+          lastSyncedQuestionIdx = remoteQIdx;
+          roomAdvancingLock = false;
+          state.currentIndex = remoteQIdx;
+          renderQuestion(data.questionStartedAt || getServerNow());
+        }
+
+        // Oda kurucu: Tüm çevrimiçi oyuncular mevcut soruyu yanıtladıysa 1.5 sn sonra herkesi sonraki soruya geçir
+        if (state.isHost && !roomAdvancingLock) {
+          const activePlayers = Object.values(latestPlayersMap).filter(p => p && p.online !== false);
+          if (activePlayers.length > 0 && activePlayers.every(p => p.answeredCurrent === true)) {
+            roomAdvancingLock = true;
+            setTimeout(() => {
+              const nextIdx = remoteQIdx + 1;
+              if (nextIdx >= 15 || nextIdx >= qs.length) {
+                db.ref(`maraton_rooms/${code}`).update({
+                  status: "finished",
+                  currentQuestionIndex: nextIdx
+                });
+              } else {
+                const resetUpdates = {
+                  currentQuestionIndex: nextIdx,
+                  questionStartedAt: getServerNow()
+                };
+                Object.keys(latestPlayersMap).forEach((pid) => {
+                  resetUpdates[`players/${pid}/answeredCurrent`] = false;
+                  resetUpdates[`players/${pid}/qIndex`] = nextIdx;
+                });
+                db.ref(`maraton_rooms/${code}`).update(resetUpdates);
+              }
+            }, 1500);
+          }
+        }
+      } else if (data.status === "finished") {
+        if (document.getElementById("resultView").classList.contains("hidden")) {
+          finishMarathon();
+        }
       }
     });
   }
 
-  function hostStartMultiplayer() {
-    const cat = document.getElementById("categoryFilter").value;
-    const bonusIdx = Math.floor(Math.random() * 15);
-    db.ref(`maraton_rooms/${state.roomCode}`).update({
-      status: "playing",
-      questions: getUniqueMatchQuestions(cat, 15),
-      bonusQuestionIndex: bonusIdx,
-      startedAt: getServerNow()
-    });
+  async function hostStartMultiplayer() {
+    if (!db || !state.roomCode) return;
+    const btn = document.getElementById("startRoomBtn");
+    btn.disabled = true;
+    btn.textContent = "Yarışma Başlatılıyor...";
+    try {
+      const snap = await db.ref(`maraton_rooms/${state.roomCode}`).once("value");
+      const roomData = snap.val() || {};
+      const cat = roomData.category || document.getElementById("categoryFilter").value;
+      const bonusIdx = Math.floor(Math.random() * 15);
+      const selectedQs = getUniqueMatchQuestions(cat, 15);
+
+      const updates = {
+        status: "playing",
+        questions: selectedQs,
+        bonusQuestionIndex: bonusIdx,
+        currentQuestionIndex: 0,
+        questionStartedAt: getServerNow()
+      };
+      const players = roomData.players || {};
+      Object.keys(players).forEach((pid) => {
+        updates[`players/${pid}/score`] = 0;
+        updates[`players/${pid}/correctCount`] = 0;
+        updates[`players/${pid}/totalTime`] = 0;
+        updates[`players/${pid}/qIndex`] = 0;
+        updates[`players/${pid}/answeredCurrent`] = false;
+        updates[`players/${pid}/gotBonus`] = false;
+        updates[`players/${pid}/finished`] = false;
+      });
+
+      await db.ref(`maraton_rooms/${state.roomCode}`).update(updates);
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Yarışmayı Başlat (15 Soru)";
+      alert("Yarışma başlatılamadı (Firebase izin hatası): " + err.message);
+    }
   }
 
   function leaveRoom() {
@@ -6276,7 +6394,7 @@
     }
   }
 
-  function renderQuestion() {
+  function renderQuestion(sharedStartedAt = null) {
     if (state.currentIndex >= 15 || state.currentIndex >= state.questions.length) {
       finishMarathon();
       return;
@@ -6285,8 +6403,9 @@
     clearInterval(state.timerInterval);
     state.answered = false;
     state.maxTimer = getStageDuration(state.currentIndex);
-    state.timer = state.maxTimer;
-    state.questionStartedAt = getServerNow();
+    state.questionStartedAt = sharedStartedAt || getServerNow();
+    const elapsedInitial = Math.floor((getServerNow() - state.questionStartedAt) / 1000);
+    state.timer = Math.max(0, state.maxTimer - elapsedInitial);
 
     const qObj = state.questions[state.currentIndex];
     const isBonusQ = state.currentIndex === state.bonusQuestionIndex;
@@ -6448,10 +6567,16 @@
     document.getElementById("jokerPoolCount").textContent = state.jokers;
     syncPlayerToFirebase(false, true);
 
-    setTimeout(() => {
-      state.currentIndex++;
-      renderQuestion();
-    }, 1600);
+    if (state.mode === "solo") {
+      setTimeout(() => {
+        state.currentIndex++;
+        renderQuestion();
+      }, 1600);
+    } else {
+      const hintBox = document.getElementById("hintBox");
+      hintBox.textContent = "⏳ Diğer oyuncuların bu soruyu tamamlaması bekleniyor...";
+      hintBox.classList.remove("hidden");
+    }
   }
 
   function useJoker(type) {
