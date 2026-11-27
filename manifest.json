@@ -1,0 +1,25 @@
+{
+  "name": "MARATON · Canlı Bilgi Yarışması",
+  "short_name": "MARATON",
+  "description": "15 soruluk, 3 barajlı, +500 joker sorulu ve çoklu oyunculu bilgi yarışması.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070b14",
+  "theme_color": "#090d16",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
