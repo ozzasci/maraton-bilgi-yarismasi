@@ -346,6 +346,7 @@
     <h2>Oda Kodu: <span id="displayRoomCode" style="color:var(--accent); letter-spacing:2px;"></span></h2>
     <p style="color:var(--muted);">Arkadaşların bu kodla odaya katılabilir. Seçili Kategori: <strong id="waitingCategoryLabel" style="color:var(--accent-2);">Karma</strong></p>
     <div id="waitingPlayersList" style="margin: 14px 0;"></div>
+    <small id="waitingRoomStatus" style="display:block; color:var(--accent-2); margin-bottom:10px;"></small>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
       <button id="startRoomBtn" class="btn-primary hidden" onclick="hostStartMultiplayer()">Yarışmayı Başlat (15 Soru)</button>
       <button class="btn-outline" onclick="leaveRoom()">Odadan Ayrıl</button>
@@ -6024,41 +6025,91 @@
     state.answered = false;
   }
 
-  function createRoom() {
-    if (!db) return alert("Firebase bağlantısı kurulamadı.");
+  let roomListenerRef = null;
+  let roomAdvanceInFlight = false;
+  let roomAdvanceTimer = null;
+  let lastAppliedQIndex = -1;
+  let hasStartedMultiUI = false;
+
+  function setMpStatusLine(msg) {
+    const el = document.getElementById("firebaseStatus");
+    if (el) el.textContent = msg;
+    const wEl = document.getElementById("waitingRoomStatus");
+    if (wEl) wEl.textContent = msg;
+  }
+
+  async function createRoom() {
+    if (!db) {
+      alert("Firebase veritabanı başlatılamadı. İnternet bağlantınızı kontrol edin.");
+      return;
+    }
     initAudio();
-    const name = document.getElementById("playerName").value.trim() || "Kurucu";
+    const name = (document.getElementById("playerName").value || "").trim() || "Kurucu";
     const cat = document.getElementById("categoryFilter").value;
-    const code = "MRT" + Math.floor(100 + Math.random() * 900);
+    const code = "MRT" + Math.floor(1000 + Math.random() * 9000);
+
     state.playerName = name;
     state.roomCode = code;
     state.mode = "multi";
     state.isHost = true;
+    lastAppliedQIndex = -1;
+    hasStartedMultiUI = false;
+    roomAdvanceInFlight = false;
 
-    db.ref("maraton_rooms/" + code).set({
-      status: "waiting",
-      hostId: state.playerId,
-      category: cat,
-      createdAt: getServerNow()
-    });
-    joinRoomInternal(code);
+    try {
+      await db.ref("maraton_rooms/" + code).set({
+        status: "waiting",
+        hostId: state.playerId,
+        category: cat,
+        currentQuestionIndex: 0,
+        bonusQuestionIndex: -1,
+        questionStartedAt: 0,
+        createdAt: getServerNow()
+      });
+      await joinRoomInternal(code, true);
+      setMpStatusLine("Oda kuruldu (" + code + "). Arkadaşların kodu girip katılabilir.");
+    } catch (err) {
+      alert("Oda kurulamadı: " + err.message + "\n\nFirebase Console > Realtime Database > Rules kısmında 'maraton_rooms' için .read ve .write izinlerinin true olduğundan emin olun.");
+    }
   }
 
-  function joinRoom() {
-    if (!db) return alert("Firebase bağlantısı kurulamadı.");
+  async function joinRoom() {
+    if (!db) {
+      alert("Firebase veritabanı başlatılamadı. İnternet bağlantınızı kontrol edin.");
+      return;
+    }
     initAudio();
-    const code = document.getElementById("roomCodeInput").value.trim().toUpperCase();
-    if (!code) return alert("Lütfen bir oda kodu girin.");
-    state.playerName = document.getElementById("playerName").value.trim() || "Oyuncu";
-    state.roomCode = code;
-    state.mode = "multi";
-    state.isHost = false;
-    joinRoomInternal(code);
+    const rawCode = (document.getElementById("roomCodeInput").value || "").trim().toUpperCase();
+    if (!rawCode) {
+      alert("Lütfen bir oda kodu girin (örn. MRT1234).");
+      return;
+    }
+
+    try {
+      const snap = await db.ref("maraton_rooms/" + rawCode).once("value");
+      if (!snap.exists()) {
+        alert("'" + rawCode + "' kodlu oda bulunamadı. Oda kurucusunun kodu doğru verdiğinden veya Firebase Rules izinlerinin açık olduğundan emin olun.");
+        return;
+      }
+      const roomData = snap.val() || {};
+      state.playerName = (document.getElementById("playerName").value || "").trim() || "Oyuncu";
+      state.roomCode = rawCode;
+      state.mode = "multi";
+      state.isHost = (roomData.hostId === state.playerId);
+      lastAppliedQIndex = -1;
+      hasStartedMultiUI = false;
+      roomAdvanceInFlight = false;
+
+      await joinRoomInternal(rawCode, false);
+      setMpStatusLine("Odaya bağlanıldı (" + rawCode + "). Kurucunun başlatması bekleniyor...");
+    } catch (err) {
+      alert("Odaya katılınamadı: " + err.message + "\n\nFirebase Realtime Database Rules izinlerini kontrol edin.");
+    }
   }
 
-  function joinRoomInternal(code) {
-    const playerRef = db.ref(`maraton_rooms/${code}/players/${state.playerId}`);
-    playerRef.set({
+  async function joinRoomInternal(code, asHost) {
+    const playerRef = db.ref("maraton_rooms/" + code + "/players/" + state.playerId);
+    await playerRef.set({
       name: state.playerName,
       score: 0,
       correctCount: 0,
@@ -6072,35 +6123,174 @@
     playerRef.onDisconnect().update({ online: false });
 
     document.getElementById("displayRoomCode").textContent = code;
-    if (state.isHost) document.getElementById("startRoomBtn").classList.remove("hidden");
+    const startBtn = document.getElementById("startRoomBtn");
+    if (asHost || state.isHost) {
+      startBtn.classList.remove("hidden");
+      startBtn.disabled = false;
+      startBtn.textContent = "Yarışmayı Başlat (15 Soru)";
+    } else {
+      startBtn.classList.add("hidden");
+    }
     showScreen("waitingView");
 
-    db.ref(`maraton_rooms/${code}`).on("value", (snap) => {
+    if (roomListenerRef) {
+      roomListenerRef.off();
+    }
+    roomListenerRef = db.ref("maraton_rooms/" + code);
+
+    roomListenerRef.on("value", (snap) => {
       const data = snap.val();
       if (!data) return;
-      document.getElementById("waitingCategoryLabel").textContent = data.category === "ALL" ? "Karma" : (data.category || "Karma");
+
+      const catText = data.category === "ALL" ? "Karma (Tüm Alanlar)" : (data.category || "Karma (Tüm Alanlar)");
+      const wCatEl = document.getElementById("waitingCategoryLabel");
+      if (wCatEl) wCatEl.textContent = catText;
+
       latestPlayersMap = data.players || {};
       renderPlayersList(latestPlayersMap);
-      if (data.status === "playing" && document.getElementById("gameView").classList.contains("hidden")) {
-        const qs = data.questions || [];
-        markQuestionsAsSeen(qs);
-        resetGameState(qs, data.bonusQuestionIndex);
-        state.questionStartedAt = data.startedAt || getServerNow();
-        showScreen("gameView");
-        renderQuestion();
+
+      if (data.hostId === state.playerId) {
+        state.isHost = true;
+        const sBtn = document.getElementById("startRoomBtn");
+        if (sBtn) {
+          sBtn.classList.remove("hidden");
+          sBtn.disabled = false;
+        }
+      }
+
+      // Kurucu çevrimdışı olduysa çevrimiçi ilk oyuncuyu kurucu yap
+      const onlineEntries = Object.entries(latestPlayersMap).filter(([, p]) => p && p.online !== false);
+      const currentHostOnline = onlineEntries.some(([id]) => id === data.hostId);
+      if (!currentHostOnline && onlineEntries.length > 0 && onlineEntries[0][0] === state.playerId) {
+        state.isHost = true;
+        const sBtn = document.getElementById("startRoomBtn");
+        if (sBtn) {
+          sBtn.classList.remove("hidden");
+          sBtn.disabled = false;
+        }
+        db.ref("maraton_rooms/" + code).update({ hostId: state.playerId });
+      }
+
+      if (data.status === "playing") {
+        const qs = Array.isArray(data.questions) ? data.questions : [];
+        if (qs.length === 0) return;
+
+        const roomQIdx = typeof data.currentQuestionIndex === "number" ? data.currentQuestionIndex : 0;
+
+        if (roomQIdx >= 15 || roomQIdx >= qs.length) {
+          if (document.getElementById("resultView").classList.contains("hidden")) {
+            finishMarathon();
+          }
+          return;
+        }
+
+        if (!hasStartedMultiUI) {
+          hasStartedMultiUI = true;
+          markQuestionsAsSeen(qs);
+          resetGameState(qs, typeof data.bonusQuestionIndex === "number" ? data.bonusQuestionIndex : -1);
+          showScreen("gameView");
+        }
+
+        if (roomQIdx !== lastAppliedQIndex) {
+          lastAppliedQIndex = roomQIdx;
+          roomAdvanceInFlight = false;
+          if (roomAdvanceTimer) {
+            clearTimeout(roomAdvanceTimer);
+            roomAdvanceTimer = null;
+          }
+          state.currentIndex = roomQIdx;
+          renderQuestion(data.questionStartedAt || getServerNow());
+        }
+
+        // Tüm çevrimiçi oyuncular bu soruyu yanıtladıysa sonraki soruya geç
+        const canCoordinate = state.isHost || (!currentHostOnline && onlineEntries.length > 0 && onlineEntries[0][0] === state.playerId);
+        const allAnswered = onlineEntries.length > 0 && onlineEntries.every(([, p]) => p.answeredCurrent === true);
+
+        if (canCoordinate && allAnswered && !roomAdvanceInFlight && !roomAdvanceTimer) {
+          roomAdvanceTimer = setTimeout(async () => {
+            roomAdvanceTimer = null;
+            if (roomAdvanceInFlight) return;
+            roomAdvanceInFlight = true;
+            try {
+              const latestSnap = await db.ref("maraton_rooms/" + code).once("value");
+              const latestRoom = latestSnap.val();
+              if (!latestRoom || latestRoom.status !== "playing") {
+                roomAdvanceInFlight = false;
+                return;
+              }
+              const curIdx = typeof latestRoom.currentQuestionIndex === "number" ? latestRoom.currentQuestionIndex : 0;
+              const nextIdx = curIdx + 1;
+              const playersObj = latestRoom.players || {};
+              const totalQs = (latestRoom.questions || []).length;
+
+              if (nextIdx >= 15 || nextIdx >= totalQs) {
+                await db.ref("maraton_rooms/" + code).update({
+                  status: "finished",
+                  currentQuestionIndex: 15
+                });
+              } else {
+                const updates = {
+                  currentQuestionIndex: nextIdx,
+                  questionStartedAt: getServerNow()
+                };
+                Object.keys(playersObj).forEach((pid) => {
+                  updates["players/" + pid + "/answeredCurrent"] = false;
+                  updates["players/" + pid + "/qIndex"] = nextIdx;
+                });
+                await db.ref("maraton_rooms/" + code).update(updates);
+              }
+            } catch (e) {
+              roomAdvanceInFlight = false;
+            }
+          }, 1400);
+        }
+      } else if (data.status === "finished") {
+        if (document.getElementById("resultView").classList.contains("hidden")) {
+          finishMarathon();
+        }
       }
     });
   }
 
-  function hostStartMultiplayer() {
-    const cat = document.getElementById("categoryFilter").value;
-    const bonusIdx = Math.floor(Math.random() * 15);
-    db.ref(`maraton_rooms/${state.roomCode}`).update({
-      status: "playing",
-      questions: getUniqueMatchQuestions(cat, 15),
-      bonusQuestionIndex: bonusIdx,
-      startedAt: getServerNow()
-    });
+  async function hostStartMultiplayer() {
+    if (!db || !state.roomCode) return;
+    const btn = document.getElementById("startRoomBtn");
+    btn.disabled = true;
+    btn.textContent = "Yarışma Başlatılıyor...";
+
+    try {
+      const snap = await db.ref("maraton_rooms/" + state.roomCode).once("value");
+      const roomData = snap.val() || {};
+      const cat = roomData.category || document.getElementById("categoryFilter").value;
+      const bonusIdx = Math.floor(Math.random() * 15);
+      const selectedQs = getUniqueMatchQuestions(cat, 15);
+      const startNow = getServerNow();
+
+      const updates = {
+        status: "playing",
+        questions: selectedQs,
+        bonusQuestionIndex: bonusIdx,
+        currentQuestionIndex: 0,
+        questionStartedAt: startNow
+      };
+
+      const playersObj = roomData.players || {};
+      Object.keys(playersObj).forEach((pid) => {
+        updates["players/" + pid + "/score"] = 0;
+        updates["players/" + pid + "/correctCount"] = 0;
+        updates["players/" + pid + "/totalTime"] = 0;
+        updates["players/" + pid + "/qIndex"] = 0;
+        updates["players/" + pid + "/answeredCurrent"] = false;
+        updates["players/" + pid + "/gotBonus"] = false;
+        updates["players/" + pid + "/finished"] = false;
+      });
+
+      await db.ref("maraton_rooms/" + state.roomCode).update(updates);
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Yarışmayı Başlat (15 Soru)";
+      alert("Yarışma başlatılamadı: " + err.message + "\n\nFirebase Realtime Database Rules izinlerini kontrol edin.");
+    }
   }
 
   function leaveRoom() {
@@ -6203,7 +6393,21 @@
   }
 
   function renderPlayersList(playersObj) {
-    const list = Object.entries(playersObj).map(([id, p]) => ({ id, ...p }));
+    let list = Object.entries(playersObj || {}).map(([id, p]) => ({ id, ...p }));
+    if (list.length === 0 && state.mode === "multi" && state.playerId) {
+      list = [{
+        id: state.playerId,
+        name: state.playerName,
+        score: state.score,
+        correctCount: state.correctCount,
+        totalTime: state.totalTimeSpent,
+        qIndex: state.currentIndex,
+        answeredCurrent: state.answered,
+        gotBonus: state.gotBonus,
+        online: true,
+        finished: false
+      }];
+    }
     list.sort((a, b) => (b.score - a.score) || (b.correctCount - a.correctCount) || (a.totalTime - b.totalTime));
 
     document.getElementById("waitingPlayersList").innerHTML = buildRankTableHTML(list, false);
@@ -6276,7 +6480,7 @@
     }
   }
 
-  function renderQuestion() {
+  function renderQuestion(sharedStartedAt = null) {
     if (state.currentIndex >= 15 || state.currentIndex >= state.questions.length) {
       finishMarathon();
       return;
@@ -6285,8 +6489,9 @@
     clearInterval(state.timerInterval);
     state.answered = false;
     state.maxTimer = getStageDuration(state.currentIndex);
-    state.timer = state.maxTimer;
-    state.questionStartedAt = getServerNow();
+    state.questionStartedAt = sharedStartedAt || getServerNow();
+    const elapsedInitial = Math.floor((getServerNow() - state.questionStartedAt) / 1000);
+    state.timer = Math.max(0, state.maxTimer - elapsedInitial);
 
     const qObj = state.questions[state.currentIndex];
     const isBonusQ = state.currentIndex === state.bonusQuestionIndex;
@@ -6448,10 +6653,16 @@
     document.getElementById("jokerPoolCount").textContent = state.jokers;
     syncPlayerToFirebase(false, true);
 
-    setTimeout(() => {
-      state.currentIndex++;
-      renderQuestion();
-    }, 1600);
+    if (state.mode === "solo") {
+      setTimeout(() => {
+        state.currentIndex++;
+        renderQuestion();
+      }, 1600);
+    } else {
+      const hintBox = document.getElementById("hintBox");
+      hintBox.textContent = "⏳ Diğer oyuncuların bu soruyu tamamlaması bekleniyor...";
+      hintBox.classList.remove("hidden");
+    }
   }
 
   function useJoker(type) {

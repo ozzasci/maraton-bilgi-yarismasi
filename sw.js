@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maraton-pwa-v2';
+const CACHE_NAME = 'maraton-pwa-v6';
 const ASSETS = [
   './',
   'index.html',
@@ -12,11 +12,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
       for (const url of ASSETS) {
-        try {
-          await cache.add(url);
-        } catch (e) {
-          console.warn('Cache atlandı:', url, e);
-        }
+        try { await cache.add(url); } catch (e) {}
       }
     })
   );
