@@ -653,11 +653,14 @@
     setTimeout(() => el.remove(), 1500);
   }
 
-  // --- FIREBASE BAĞLANTISI ---
+  // --- FIREBASE BAĞLANTISI (OTOMATİK BÖLGE FALLBACK & BAĞLANTI KONTROLÜ) ---
+  const primaryDbUrl = "https://maraton-yarisma-default-rtdb.firebaseio.com";
+  const europeDbUrl = "https://maraton-yarisma-default-rtdb.europe-west1.firebasedatabase.app";
+
   const firebaseConfig = {
     apiKey: "AIzaSyDxNJAQHZBNGyxqFP2YJ47RUXrYtudwM2Q",
     authDomain: "maraton-yarisma.firebaseapp.com",
-    databaseURL: "https://maraton-yarisma-default-rtdb.firebaseio.com",
+    databaseURL: primaryDbUrl,
     projectId: "maraton-yarisma",
     storageBucket: "maraton-yarisma.firebasestorage.app",
     messagingSenderId: "940712132834",
@@ -665,16 +668,60 @@
   };
 
   let db = null;
+  let dbConnected = false;
   let serverTimeOffset = 0;
-  try {
-    firebase.initializeApp(firebaseConfig);
-    db = firebase.database();
+
+  function setMpStatusLine(msg, isError = false) {
+    const el = document.getElementById("firebaseStatus");
+    if (el) {
+      el.textContent = msg;
+      el.style.color = isError ? "#f87171" : "#38bdf8";
+    }
+    const wEl = document.getElementById("waitingRoomStatus");
+    if (wEl) {
+      wEl.textContent = msg;
+      wEl.style.color = isError ? "#f87171" : "#38bdf8";
+    }
+  }
+
+  function attachDbListeners(databaseInstance, label) {
+    db = databaseInstance;
     db.ref(".info/serverTimeOffset").on("value", (snap) => {
       serverTimeOffset = snap.val() || 0;
     });
-    document.getElementById("firebaseStatus").textContent = "Firebase Realtime Database bağlı (Çoklu oyuncu aktif).";
+    db.ref(".info/connected").on("value", (snap) => {
+      if (snap.val() === true) {
+        dbConnected = true;
+        setMpStatusLine("✅ Firebase Realtime Database bağlı (" + label + ") - Çoklu oyuncu hazır.");
+      }
+    });
+  }
+
+  try {
+    const mainApp = firebase.initializeApp(firebaseConfig);
+    attachDbListeners(firebase.database(mainApp), "US-Central");
+
+    // 4.5 saniye içinde bağlantı sağlanamazsa otomatik olarak Europe-West1 RTDB sunucusunu dene
+    setTimeout(() => {
+      if (!dbConnected) {
+        try {
+          const euApp = firebase.initializeApp({ ...firebaseConfig, databaseURL: europeDbUrl }, "euApp");
+          attachDbListeners(firebase.database(euApp), "Europe-West1");
+        } catch (e2) {
+          console.warn("EU fallback uyarısı:", e2);
+        }
+      }
+    }, 4500);
   } catch (e) {
     console.warn("Firebase başlatma uyarısı:", e);
+    setMpStatusLine("⚠️ Firebase başlatılamadı: " + e.message, true);
+  }
+
+  function withTimeout(promise, ms = 7000, timeoutMsg = "Firebase yanıt vermedi (Zaman aşımı). Realtime Database kurallarını ve internet bağlantınızı kontrol edin.") {
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error(timeoutMsg)), ms))
+    ]);
   }
 
   function getServerNow() {
@@ -6031,16 +6078,9 @@
   let lastAppliedQIndex = -1;
   let hasStartedMultiUI = false;
 
-  function setMpStatusLine(msg) {
-    const el = document.getElementById("firebaseStatus");
-    if (el) el.textContent = msg;
-    const wEl = document.getElementById("waitingRoomStatus");
-    if (wEl) wEl.textContent = msg;
-  }
-
   async function createRoom() {
     if (!db) {
-      alert("Firebase veritabanı başlatılamadı. İnternet bağlantınızı kontrol edin.");
+      alert("Firebase veritabanı başlatılamadı. Sayfayı yenileyip tekrar deneyin.");
       return;
     }
     initAudio();
@@ -6056,8 +6096,10 @@
     hasStartedMultiUI = false;
     roomAdvanceInFlight = false;
 
+    setMpStatusLine("Oda oluşturuluyor (" + code + ")...");
+
     try {
-      await db.ref("maraton_rooms/" + code).set({
+      await withTimeout(db.ref("maraton_rooms/" + code).set({
         status: "waiting",
         hostId: state.playerId,
         category: cat,
@@ -6065,17 +6107,18 @@
         bonusQuestionIndex: -1,
         questionStartedAt: 0,
         createdAt: getServerNow()
-      });
+      }));
       await joinRoomInternal(code, true);
-      setMpStatusLine("Oda kuruldu (" + code + "). Arkadaşların kodu girip katılabilir.");
+      setMpStatusLine("✅ Oda hazır (" + code + "). Arkadaşların katıldığında 'Yarışmayı Başlat' butonuna bas!");
     } catch (err) {
-      alert("Oda kurulamadı: " + err.message + "\n\nFirebase Console > Realtime Database > Rules kısmında 'maraton_rooms' için .read ve .write izinlerinin true olduğundan emin olun.");
+      setMpStatusLine("❌ Oda kurulamadı: " + err.message, true);
+      alert("Oda kurulamadı:\n" + err.message + "\n\nÇözüm: Firebase Console > Realtime Database > Rules kısmında 'maraton_rooms' için .read ve .write izinlerini true yapıp Publish butonuna basın.");
     }
   }
 
   async function joinRoom() {
     if (!db) {
-      alert("Firebase veritabanı başlatılamadı. İnternet bağlantınızı kontrol edin.");
+      alert("Firebase veritabanı başlatılamadı. Sayfayı yenileyip tekrar deneyin.");
       return;
     }
     initAudio();
@@ -6085,13 +6128,21 @@
       return;
     }
 
+    setMpStatusLine("Oda aranıyor (" + rawCode + ")...");
+
     try {
-      const snap = await db.ref("maraton_rooms/" + rawCode).once("value");
+      const snap = await withTimeout(db.ref("maraton_rooms/" + rawCode).once("value"));
       if (!snap.exists()) {
-        alert("'" + rawCode + "' kodlu oda bulunamadı. Oda kurucusunun kodu doğru verdiğinden veya Firebase Rules izinlerinin açık olduğundan emin olun.");
+        setMpStatusLine("❌ '" + rawCode + "' kodlu oda bulunamadı.", true);
+        alert("'" + rawCode + "' kodlu oda bulunamadı.\n\n1) Kodu büyük/küçük harf doğru yazdığınızdan emin olun.\n2) Oda kurucusuyla aynı site linkini kullandığınızdan emin olun.");
         return;
       }
       const roomData = snap.val() || {};
+      if (roomData.status === "finished") {
+        alert("Bu odadaki yarışma sona ermiş. Yeni oda kurabilirsiniz.");
+        return;
+      }
+
       state.playerName = (document.getElementById("playerName").value || "").trim() || "Oyuncu";
       state.roomCode = rawCode;
       state.mode = "multi";
@@ -6100,16 +6151,17 @@
       hasStartedMultiUI = false;
       roomAdvanceInFlight = false;
 
-      await joinRoomInternal(rawCode, false);
-      setMpStatusLine("Odaya bağlanıldı (" + rawCode + "). Kurucunun başlatması bekleniyor...");
+      await joinRoomInternal(rawCode, state.isHost);
+      setMpStatusLine("✅ Odaya katılındı (" + rawCode + "). Kurucunun başlatması bekleniyor...");
     } catch (err) {
-      alert("Odaya katılınamadı: " + err.message + "\n\nFirebase Realtime Database Rules izinlerini kontrol edin.");
+      setMpStatusLine("❌ Odaya katılınamadı: " + err.message, true);
+      alert("Odaya katılınamadı:\n" + err.message);
     }
   }
 
   async function joinRoomInternal(code, asHost) {
     const playerRef = db.ref("maraton_rooms/" + code + "/players/" + state.playerId);
-    await playerRef.set({
+    await withTimeout(playerRef.set({
       name: state.playerName,
       score: 0,
       correctCount: 0,
@@ -6119,17 +6171,19 @@
       gotBonus: false,
       online: true,
       finished: false
-    });
+    }));
     playerRef.onDisconnect().update({ online: false });
 
     document.getElementById("displayRoomCode").textContent = code;
     const startBtn = document.getElementById("startRoomBtn");
     if (asHost || state.isHost) {
       startBtn.classList.remove("hidden");
+      startBtn.style.display = "inline-block";
       startBtn.disabled = false;
       startBtn.textContent = "Yarışmayı Başlat (15 Soru)";
     } else {
       startBtn.classList.add("hidden");
+      startBtn.style.display = "none";
     }
     showScreen("waitingView");
 
@@ -6152,8 +6206,9 @@
       if (data.hostId === state.playerId) {
         state.isHost = true;
         const sBtn = document.getElementById("startRoomBtn");
-        if (sBtn) {
+        if (sBtn && data.status === "waiting") {
           sBtn.classList.remove("hidden");
+          sBtn.style.display = "inline-block";
           sBtn.disabled = false;
         }
       }
@@ -6164,8 +6219,9 @@
       if (!currentHostOnline && onlineEntries.length > 0 && onlineEntries[0][0] === state.playerId) {
         state.isHost = true;
         const sBtn = document.getElementById("startRoomBtn");
-        if (sBtn) {
+        if (sBtn && data.status === "waiting") {
           sBtn.classList.remove("hidden");
+          sBtn.style.display = "inline-block";
           sBtn.disabled = false;
         }
         db.ref("maraton_rooms/" + code).update({ hostId: state.playerId });
@@ -6242,7 +6298,7 @@
             } catch (e) {
               roomAdvanceInFlight = false;
             }
-          }, 1400);
+          }, 1300);
         }
       } else if (data.status === "finished") {
         if (document.getElementById("resultView").classList.contains("hidden")) {
@@ -6259,7 +6315,7 @@
     btn.textContent = "Yarışma Başlatılıyor...";
 
     try {
-      const snap = await db.ref("maraton_rooms/" + state.roomCode).once("value");
+      const snap = await withTimeout(db.ref("maraton_rooms/" + state.roomCode).once("value"));
       const roomData = snap.val() || {};
       const cat = roomData.category || document.getElementById("categoryFilter").value;
       const bonusIdx = Math.floor(Math.random() * 15);
@@ -6285,11 +6341,11 @@
         updates["players/" + pid + "/finished"] = false;
       });
 
-      await db.ref("maraton_rooms/" + state.roomCode).update(updates);
+      await withTimeout(db.ref("maraton_rooms/" + state.roomCode).update(updates));
     } catch (err) {
       btn.disabled = false;
       btn.textContent = "Yarışmayı Başlat (15 Soru)";
-      alert("Yarışma başlatılamadı: " + err.message + "\n\nFirebase Realtime Database Rules izinlerini kontrol edin.");
+      alert("Yarışma başlatılamadı:\n" + err.message + "\n\nFirebase Realtime Database Rules izinlerini kontrol edin.");
     }
   }
 
