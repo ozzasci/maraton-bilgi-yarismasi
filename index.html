@@ -361,9 +361,151 @@
       .jokers { gap: 5px; margin-top: 10px; padding-top: 10px; }
       .jokers button { padding: 6px 8px; font-size: 0.78rem; min-height: 33px; flex: 1; }
     }
+  
+    /* --- CANLI HAREKETLİ VE SESLİ SPLASH SCREEN --- */
+    #splashScreen {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #090d16 70%, #030712 100%);
+      color: #f8fafc;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; padding: 20px; text-align: center;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #splashScreen.splash-hide {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    #splashCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0;
+    }
+    .splash-content {
+      position: relative; z-index: 2; max-width: 480px; width: 100%;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .splash-logo-ring {
+      position: relative; width: 118px; height: 118px; border-radius: 30px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(56, 189, 248, 0.2));
+      box-shadow: 0 0 45px rgba(245, 158, 11, 0.45), inset 0 0 20px rgba(255, 255, 255, 0.15);
+      animation: splashFloat 2.8s ease-in-out infinite;
+      margin-bottom: 18px;
+    }
+    .splash-logo-ring::before {
+      content: ""; position: absolute; inset: -6px; border-radius: 34px;
+      border: 2px dashed rgba(251, 191, 36, 0.65);
+      animation: splashSpin 9s linear infinite;
+    }
+    .splash-logo-ring::after {
+      content: ""; position: absolute; inset: -14px; border-radius: 40px;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      animation: splashPulseRing 2s ease-out infinite;
+    }
+    .splash-logo-ring img {
+      width: 86px; height: 86px; border-radius: 22px; object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    @keyframes splashFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.03); }
+    }
+    @keyframes splashSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes splashPulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+    .splash-title {
+      font-size: 2.5rem; font-weight: 950; letter-spacing: 3px; margin: 0;
+      background: linear-gradient(90deg, #fde68a, #f59e0b, #38bdf8, #fde68a);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      animation: splashShine 3s linear infinite, splashDrop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes splashShine {
+      to { background-position: 200% center; }
+    }
+    @keyframes splashDrop {
+      from { opacity: 0; transform: translateY(16px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .splash-tagline {
+      margin: 8px 0 18px; font-size: 0.96rem; color: #cbd5e1; font-weight: 600;
+      letter-spacing: 0.4px; animation: splashDrop 0.85s ease both;
+    }
+    .splash-pills {
+      display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px;
+      animation: splashDrop 1s ease both;
+    }
+    .splash-pill {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fde68a; backdrop-filter: blur(6px);
+    }
+    .splash-progress-wrap {
+      width: 100%; max-width: 320px; height: 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12); overflow: hidden; margin-bottom: 10px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
+    }
+    .splash-progress-bar {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #38bdf8, #10b981);
+      transition: width 0.22s ease;
+    }
+    .splash-status {
+      font-size: 0.82rem; color: #94a3b8; margin-bottom: 20px; min-height: 18px;
+    }
+    .splash-actions {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; width: 100%;
+    }
+    .splash-enter-btn {
+      padding: 13px 28px; font-size: 1.05rem; font-weight: 900; border-radius: 14px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.48);
+      animation: splashBtnPulse 1.5s infinite alternate;
+      border: none; cursor: pointer;
+    }
+    @keyframes splashBtnPulse {
+      from { transform: scale(1); box-shadow: 0 8px 25px rgba(245, 158, 11, 0.45); }
+      to { transform: scale(1.04); box-shadow: 0 12px 32px rgba(245, 158, 11, 0.72); }
+    }
+    .splash-sound-btn {
+      padding: 13px 16px; font-size: 0.9rem; font-weight: 700; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc; cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
+
+<!-- CANLI HAREKETLİ VE SESLİ SPLASH SCREEN -->
+<div id="splashScreen" onclick="handleSplashTap(event)">
+  <canvas id="splashCanvas"></canvas>
+  <div class="splash-content">
+    <div class="splash-logo-ring">
+      <img src="data:image/png;base64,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" alt="Maraton Logo" />
+    </div>
+    <h1 class="splash-title">MARATON</h1>
+    <p class="splash-tagline">Canlı Bilgi &amp; Akademik Tarih Yarışması</p>
+    <div class="splash-pills">
+      <span class="splash-pill">🏆 15 Soru · 3 Baraj</span>
+      <span class="splash-pill">🌟 +500 Joker</span>
+      <span class="splash-pill">📚 925 Soru Havuzu</span>
+    </div>
+    <div class="splash-progress-wrap">
+      <div class="splash-progress-bar" id="splashProgressBar"></div>
+    </div>
+    <div class="splash-status" id="splashStatusText">Yarışma arenası hazırlanıyor...</div>
+    <div class="splash-actions">
+      <button class="splash-enter-btn" id="splashStartBtn" onclick="enterArenaWithSound()">🚀 Sesli Başlat &amp; Gir</button>
+      <button class="splash-sound-btn" id="splashMuteBtn" onclick="enterArenaSilent()">🔇 Sessiz Gir</button>
+    </div>
+  </div>
+</div>
+
 
 <canvas id="bgCanvas"></canvas>
 <canvas id="fxCanvas"></canvas>
@@ -12941,6 +13083,155 @@
       </div>
     `).join("");
   }
+
+
+  // --- CANLI HAREKETLİ VE SESLİ SPLASH SCREEN MOTORU ---
+  let splashDismissed = false;
+  let splashAnimId = null;
+
+  function playSplashFanfare() {
+    if (!soundEnabled) return;
+    try {
+      initAudio();
+      if (!audioCtx) return;
+      // Yarışma açılış jeneriği: Enerjik yükselen akor + parlak zil finali
+      const notes = [
+        { f: 261.63, t: "triangle", d: 0.16, g: 0.10, delay: 0.00 }, // Do4
+        { f: 329.63, t: "triangle", d: 0.16, g: 0.10, delay: 0.10 }, // Mi4
+        { f: 392.00, t: "triangle", d: 0.16, g: 0.11, delay: 0.20 }, // Sol4
+        { f: 523.25, t: "triangle", d: 0.34, g: 0.13, delay: 0.30 }, // Do5
+        { f: 392.00, t: "sine",     d: 0.16, g: 0.09, delay: 0.52 }, // Sol4
+        { f: 523.25, t: "triangle", d: 0.55, g: 0.14, delay: 0.66 }, // Do5
+        { f: 659.25, t: "sine",     d: 0.55, g: 0.10, delay: 0.66 }, // Mi5 (armoni)
+        { f: 783.99, t: "sine",     d: 0.60, g: 0.09, delay: 0.72 }  // Sol5 (parıltı)
+      ];
+      notes.forEach(n => playTone(n.f, n.t, n.d, n.g, n.delay));
+    } catch (e) {}
+  }
+
+  function startSplashAnimation() {
+    const sc = document.getElementById("splashCanvas");
+    if (!sc) return;
+    const sctx = sc.getContext("2d");
+    function resizeSplash() {
+      sc.width = window.innerWidth;
+      sc.height = window.innerHeight;
+    }
+    resizeSplash();
+    window.addEventListener("resize", resizeSplash);
+
+    const particles = [];
+    const palette = ["#fbbf24", "#38bdf8", "#f59e0b", "#c084fc", "#34d399"];
+    for (let i = 0; i < 75; i++) {
+      particles.push({
+        x: Math.random() * sc.width,
+        y: Math.random() * sc.height,
+        r: Math.random() * 3.2 + 1,
+        vx: (Math.random() - 0.5) * 0.9,
+        vy: -Math.random() * 1.1 - 0.25,
+        color: palette[i % palette.length],
+        alpha: Math.random() * 0.75 + 0.2
+      });
+    }
+
+    let angle = 0;
+    function drawSplash() {
+      if (splashDismissed) return;
+      sctx.clearRect(0, 0, sc.width, sc.height);
+      angle += 0.012;
+
+      // Dönen ışık huzmeleri
+      const cx = sc.width / 2;
+      const cy = sc.height * 0.36;
+      sctx.save();
+      sctx.translate(cx, cy);
+      sctx.rotate(angle);
+      for (let i = 0; i < 8; i++) {
+        sctx.rotate(Math.PI / 4);
+        const beamGrad = sctx.createLinearGradient(0, 0, 0, Math.max(sc.width, sc.height) * 0.7);
+        beamGrad.addColorStop(0, "rgba(251, 191, 36, 0.09)");
+        beamGrad.addColorStop(1, "rgba(251, 191, 36, 0)");
+        sctx.fillStyle = beamGrad;
+        sctx.beginPath();
+        sctx.moveTo(0, 0);
+        sctx.lineTo(-36, Math.max(sc.width, sc.height) * 0.7);
+        sctx.lineTo(36, Math.max(sc.width, sc.height) * 0.7);
+        sctx.closePath();
+        sctx.fill();
+      }
+      sctx.restore();
+
+      // Yükselen altın & mavi enerji kıvılcımları
+      particles.forEach(p => {
+        p.x += p.vx + Math.sin(angle * 2 + p.y * 0.01) * 0.25;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = sc.height + 10; p.x = Math.random() * sc.width; }
+        if (p.x < 0) p.x = sc.width;
+        if (p.x > sc.width) p.x = 0;
+        sctx.beginPath();
+        sctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        sctx.fillStyle = p.color;
+        sctx.globalAlpha = p.alpha;
+        sctx.fill();
+      });
+      sctx.globalAlpha = 1;
+
+      splashAnimId = requestAnimationFrame(drawSplash);
+    }
+    drawSplash();
+
+    // Yükleme çubuğu ilerlemesi
+    const bar = document.getElementById("splashProgressBar");
+    const status = document.getElementById("splashStatusText");
+    const steps = [
+      { pct: 32, msg: "925 soruluk bilgi havuzu yükleniyor..." },
+      { pct: 68, msg: "Barajlar ve +500 Joker sistemi hazırlanıyor..." },
+      { pct: 100, msg: "Arena hazır! Başlamak için dokun." }
+    ];
+    steps.forEach((st, idx) => {
+      setTimeout(() => {
+        if (splashDismissed) return;
+        if (bar) bar.style.width = st.pct + "%";
+        if (status) status.textContent = st.msg;
+      }, (idx + 1) * 420);
+    });
+  }
+
+  function dismissSplashScreen(withSound) {
+    if (splashDismissed) return;
+    splashDismissed = true;
+    if (withSound) {
+      soundEnabled = true;
+      playSplashFanfare();
+      spawnConfetti(75);
+    } else {
+      soundEnabled = false;
+      const btn = document.getElementById("soundToggleBtn");
+      const sub = document.getElementById("soundStatusText");
+      if (btn) btn.textContent = "🔇 Kapalı";
+      if (sub) sub.textContent = "Tüm oyun sesleri sessize alındı";
+    }
+    const sp = document.getElementById("splashScreen");
+    if (sp) {
+      sp.classList.add("splash-hide");
+      setTimeout(() => sp.remove(), 700);
+    }
+  }
+
+  function enterArenaWithSound() {
+    dismissSplashScreen(true);
+  }
+
+  function enterArenaSilent() {
+    dismissSplashScreen(false);
+  }
+
+  function handleSplashTap(e) {
+    if (e.target && (e.target.id === "splashMuteBtn" || e.target.id === "splashStartBtn")) return;
+    dismissSplashScreen(true);
+  }
+
+  startSplashAnimation();
 
   function showScreen(id) {
     ["lobbyView", "waitingView", "gameView", "resultView"].forEach(v => {
