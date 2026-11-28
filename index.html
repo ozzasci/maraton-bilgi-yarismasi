@@ -624,13 +624,8 @@
         <input type="text" id="playerName" placeholder="Oyuncu Adın (örn. Oğuz)" />
         <select id="categoryFilter" onchange="updateUnseenBanner()">
           <option value="ALL">Kategori: Karma (Tüm Alanlar · 925 Soru)</option>
-          <option value="TARIH_ALL">Tarih: Tüm Tarih & AUZEF Dersleri (494 Soru)</option>
-          <option value="20. Yüzyılda Gayrimüslimler">AUZEF: 20. Yüzyılda Gayrimüslimler (32)</option>
-          <option value="Osmanlı Tarihi (1789-1908)">AUZEF: Osmanlı Tarihi 1789-1908 (73)</option>
-          <option value="Osmanlı İktisat Tarihi">AUZEF: Osmanlı İktisat Tarihi (87)</option>
-          <option value="Osmanlı Teşkilat ve Kültür Tarihi">AUZEF: Osmanlı Teşkilat ve Kültür (63)</option>
-          <option value="Sömürgecilik Tarihi">AUZEF: Sömürgecilik Tarihi (65)</option>
-          <option value="Osmanlı Diplomasi Tarihi">AUZEF: Osmanlı Diplomasi Tarihi (74)</option>
+          <option value="AUZEF">AUZEF (Tüm AUZEF Dersleri · 394 Soru)</option>
+          <option value="TARIH_ALL">Tarih: Tüm Tarih &amp; AUZEF Dersleri (494 Soru)</option>
           <option value="Tarih">Genel Tarih (100 Soru)</option>
           <option value="Matematik">Matematik Problemleri (3 dk)</option>
           <option value="Türkçe">Türkçe</option>
@@ -1191,6 +1186,28 @@
   }
 
   const QUESTION_BANK = [
+  {
+    "q": "Denizin dalgasız ve durgun olma hali nasıl tanımlanır?",
+    "options": [
+      "Çarşaf gibi",
+      "Süt liman",
+      "Ayna gibi",
+      "Cam gibi"
+    ],
+    "answer": "Çarşaf gibi",
+    "hint": "Yatağa serilen düz örtüye benzetilir.",
+    "category": "Genel Kültür"
+  },
+  {
+    "q": "Yeni belediye olacak bir beldenin nüfusu en az kaç kişi olmalıdır?",
+    "options": [
+      "3000",
+      "5000",
+      "7500",
+      "10000"
+    ],
+    "answer": "5000",
+    "hint": "Beş bin sınırın[
   {
     "q": "Denizin dalgasız ve durgun olma hali nasıl tanımlanır?",
     "options": [
@@ -6373,7 +6390,7 @@
     ],
     "answer": "Vekil hahambaşılar",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 1) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nin Bulgar Eksarhlığı Fermanı'nı ilan etmesi Bulgarlar açısından nasıl bir sonuç doğurmuştur?",
@@ -6385,7 +6402,7 @@
     ],
     "answer": "Bulgarlar dinî bağımsızlık kazanarak milliyetçi hareketlerini güçlendirmiştir.",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 2) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Lozan Antlaşması'na göre azınlıkların eğitim hakları nasıl düzenlenmiştir?",
@@ -6397,7 +6414,7 @@
     ],
     "answer": "Azınlıklar kendi dillerinde eğitim yapabilir ama Türkçe zorunlu ders olacaktır.",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 3) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Lozan Konferansı'ndaki tartışmalarda Rum Patrikhanesi'nin İstanbul'da kalmaya devam etmesi hangi şarta bağlanmıştı?",
@@ -6409,7 +6426,7 @@
     ],
     "answer": "Patrikhanenin siyasi yetkilerinden arındırılarak sadece dinî işlerle ilgilenmesi",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 4) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Rum Patrikhanesi, Islahat Fermanı'na neden karşı çıkmıştır ve bu muhalefetinin altında yatan temel kaygı aşağıdakilerden hangisidir?",
@@ -6421,7 +6438,7 @@
     ],
     "answer": "Dinî yetkilerinin ellerinden alınmasından ve sivil idarelerle otoritelerini paylaşmak zorunda kalmaktan endişe ettikleri için karşı çıkmışlardır.",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 5) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Süryani din adamlarının Cumhuriyet döneminde hangi konuda hükümetle uyumlu hareket ettiği söylenebilir?",
@@ -6433,7 +6450,7 @@
     ],
     "answer": "Medeni Kanun sonrası kılık kıyafet düzenlemesine uyum sağlamaları ve bu konuda öncü rolü üstlenmeleri",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 6) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Türkiye'de Süryanilerin en büyük sorunlarından biri aşağıdakilerden hangisidir?",
@@ -6445,7 +6462,7 @@
     ],
     "answer": "Eğitim olanaklarının kısıtlı olması ve resmî bir eğitim sistemine dâhil olamamaları",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 7) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Varlık Vergisi hangi dönemde uygulanmıştır?",
@@ -6457,7 +6474,7 @@
     ],
     "answer": "II. Dünya Savaşı sırasında",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 8) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Yahudi toplumu, hangi siyasi ilke doğrultusunda Türkiye Cumhuriyeti'ne tam uyum göstermiştir?",
@@ -6469,7 +6486,7 @@
     ],
     "answer": "Laiklik",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 9) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Cumhuriyet'in erken dönemlerinde Türkiye'nin azınlıklara yönelik kontrol politikası hangi tür refleksle yürütülmüştür?",
@@ -6481,7 +6498,7 @@
     ],
     "answer": "Korunmacı ve denetleyici",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 10) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Mudanya Mütarekesi'nin imzalanmasıyla Ermeni ve Rum patrikhaneleri arasındaki iş birliği zayıflamış ve ilişkiler kopma noktasına gelmiştir. Bu durumun temel sebebi aşağıdakilerden hangisidir?",
@@ -6493,7 +6510,7 @@
     ],
     "answer": "Yunan ordusunun Anadolu'da başarısız olması",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 11) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Hahambaşı Vekili Moşe Bejerano, Avrupa'nın azınlık tanımına karşı çıkarak aşağıdakilerden hangisini savunmuştur?",
@@ -6505,7 +6522,7 @@
     ],
     "answer": "O dönemki azınlık hukuku söylemlerinin Millî Mücadele aleyhine kullanılmak istendiğini",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 12) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "1960 askerî darbesi sonrası Ermeni Patrikhanesi idaresinde yapılan en önemli değişikliklerden biri aşağıdakilerden hangisidir?",
@@ -6517,7 +6534,7 @@
     ],
     "answer": "Ruhanilerin idareyi tamamen devralması sağlanmıştır.",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 13) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Türk Ortodoks Patrikhanesi'nin kurulma girişimi, hangi dinî topluluğun etkisinden kurtulmak amacıyla desteklenmiştir?",
@@ -6529,7 +6546,7 @@
     ],
     "answer": "İstanbul Rum Patrikhanesi",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 14) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Patrik Mesrob Mutafyan'ın ciddi bir hastalığa yakalanması sonrası Ermeni Patrikhanesi'nde hangi gelişme yaşanmıştır?",
@@ -6541,7 +6558,7 @@
     ],
     "answer": "Başepiskopos Aram Ateşyan Patrik Genel Vekili olarak atanmıştır.",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 15) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Heybeliada Ruhban Okulu'nun hangi amaçla yeniden açılması istenmektedir?",
@@ -6553,7 +6570,7 @@
     ],
     "answer": "Patrikhane'nin kendi din adamlarını yetiştirmesi",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 16) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Hukuk-ı Âile Kararnamesi hangi tarihte yürürlükten kaldırılmıştır?",
@@ -6565,7 +6582,7 @@
     ],
     "answer": "23 Nisan 1923",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 17) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Heybeliada Ruhban Okulu hangi kanun kapsamında kapatılmıştır?",
@@ -6577,7 +6594,7 @@
     ],
     "answer": "Özel Yüksek Okulların Devletleştirilmesi",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 18) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Papa Eftim, hangi önemli olaydan sonra patrikhaneden bağımsızlık yoluna girmiştir?",
@@ -6589,7 +6606,7 @@
     ],
     "answer": "Patrik Meletios Metaksakis'in seçilmesinden sonra",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 19) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Misyonerlerin Ermeni toplumuna yönelik faaliyetlerinin bir hedefi de Ermeni Apostolik Kilisesi'ni Protestanlaştırmaktı. Bu hedefin başarısız olması durumunda misyonerlerin alternatif amacı neydi?",
@@ -6601,7 +6618,7 @@
     ],
     "answer": "Ermenileri Protestan mezhebine çekmek ve siyasi bir propaganda yürütmek",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2024-2025 Final - Soru 20) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nin 1916 yılında yayımladığı Ermeni Katoğikosluk ve Patrikliği Nizamnamesi'nin çıkarılış gerekçeleri arasında aşağıdakilerden hangisi sayılamaz?",
@@ -6613,7 +6630,7 @@
     ],
     "answer": "Ermeni kilisesinin Rum Ortodoks kilisesine bağlama çabaları",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 2) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Bedel-i askerî uygulamasının kapsamı ve bu uygulamanın cizye ile olan bağlantısı aşağıdakilerden hangisidir?",
@@ -6625,7 +6642,7 @@
     ],
     "answer": "Bedel-i askerî, gayrimüslimlerin askerlik hizmetinden muaf tutulmaları karşılığında devlete ödedikleri bir vergi olup, aslında cizyenin farklı bir isimle devamıdır.",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 3) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Türk Ortodoks Patrikhanesi'nin kurulması hangi şehirde ilan edilmiştir?",
@@ -6637,7 +6654,7 @@
     ],
     "answer": "Ankara",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 4) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Papa Eftim, Türk Ortodoks Patrikhanesi'ni kurarken hangi sebeple İstanbul Rum Patrikhanesi'ne karşı çıkmıştır?",
@@ -6649,7 +6666,7 @@
     ],
     "answer": "Patrikhanenin Yunan işgaliyle iş birliği yapması nedeniyle",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 6) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Varlık Vergisi uygulanma dönemi aşağıdakilerden hangisidir?",
@@ -6661,7 +6678,7 @@
     ],
     "answer": "II. Dünya Savaşı sırasında",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 7) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "\"İttihatçıların Hahambaşısı\" olarak da bilinen, Birinci Dünya Savaşı sırasında devlet adına çeşitli diplomatik görüşmeler yürütmüş olan hahambaşı aşağıdakilerden hangisidir?",
@@ -6673,7 +6690,7 @@
     ],
     "answer": "Haim Nahum",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 8) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Lozan Antlaşması'nda azınlık haklarına dair maddeler hangi kısımda yer almıştır?",
@@ -6685,7 +6702,7 @@
     ],
     "answer": "Azınlıkların korunması başlığı altında",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 9) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Mondros Mütarekesi'nin imzalanmasının ardından İstanbul Rum Patrikhanesinin faaliyetleri arasında aşağıdakilerden hangisi sayılamaz?",
@@ -6697,7 +6714,7 @@
     ],
     "answer": "Venizelos'un patrikhane üzerinde söz sahibi olma talebini reddetmiştir.",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 13) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "\"Arslanyan Meselesi\" olarak adlandırılan ve Ermeni Patrikhanesi içinde yaşanan çatışmaların temel nedeni aşağıdakilerden hangisidir?",
@@ -6709,7 +6726,7 @@
     ],
     "answer": "Patrik seçimi sürecinin gecikmesi ve idari çatışmaların ortaya çıkması",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 14) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Cumhuriyet döneminde Yahudi aydınları arasında Türkleşme politikalarını savunan ünlü isim aşağıdakilerden hangisidir?",
@@ -6721,7 +6738,7 @@
     ],
     "answer": "Moiz Kohen (Tekin Alp)",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 15) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Bulgar Eksarh Vekilliği Türkiye'de resmî olarak ne zaman sonlandırılmıştır?",
@@ -6733,7 +6750,7 @@
     ],
     "answer": "1960 yılında",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 16) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Islahat Fermanı sonrası yayımlanan Millet Nizamnameleri'nin tamamında dayanak olarak Islahat Fermanı'na atıf yapılmaktayken sadece bir nizamnamede Kanun-ı Esasi'ye atıf yapılmıştır. Yukarıdaki paragrafta bahsedilen nizamname aşağıdakilerden hangisidir?",
@@ -6745,7 +6762,7 @@
     ],
     "answer": "Protestan Nizamnamesi",
     "hint": "20. Yüzyılda Gayrimüslimler (Kaynak: 2025-2026 Final - Soru 18) — Kavram ve dönem ilişkisine dikkat edin.",
-    "category": "20. Yüzyılda Gayrimüslimler"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan Abdülaziz'in tahttan indirildiği 1876 askeri darbesini planlayan \"dörtlü cunta\" içinde hangi devlet adamı yer almamıştır?",
@@ -6757,7 +6774,7 @@
     ],
     "answer": "Keçecizade Fuat Paşa",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "1877-78 Osmanlı-Rus Savaşı kahramanlarından olan Gazi Osman Paşa, Tuna Cephesi'nde Rus ordusunun hangi kuşatmasına karşı gösterdiği müdafaa ve direnç ile tarihe geçmiştir?",
@@ -6769,7 +6786,7 @@
     ],
     "answer": "Plevne",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Ermeni Sorunu'nda terör yöntemini benimseyen çete üyelerinin 1896 yılındaki Osmanlı Bankası Baskını sonrası ele geçirilen teröristler hakkında, Avrupalı diplomatların araya girmesi sonucu hangi karar alınmıştır?",
@@ -6781,7 +6798,7 @@
     ],
     "answer": "Hiçbir ceza almayarak yurt dışına çıkmışlardır.",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde askerlikten muaf tutulan Gayrimüslim tebaadan alınan vergi aşağıdakilerden hangisidir?",
@@ -6793,7 +6810,7 @@
     ],
     "answer": "Cizye",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi 1804'te başlayan Sırp İsyanının sebeplerinden biri değildir?",
@@ -6805,7 +6822,7 @@
     ],
     "answer": "Demiryolu yatırımı yapılmaması",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "1853-56 Kırım Harbi sürecinde Osmanlı Donanması'nın karşılaştığı ve İngiliz Elçisi Stratford Canning'in \"Tanrıya şükürler olsun savaş başlıyor\" dediği felaket aşağıdakilerden hangisidir?",
@@ -6817,7 +6834,7 @@
     ],
     "answer": "Sinop Baskını",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Mısır İsyanı esnasında Rusya ile ittifak amacıyla imzalanan 8 Temmuz 1833 tarihli Hünkar İskelesi Antlaşması, hangi uluslararası sorunun büyümesine neden olmuştur?",
@@ -6829,7 +6846,7 @@
     ],
     "answer": "Boğazlar",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'da 19. Yüzyılda \"Millet-i Sadıka\" tabiri hangi Gayrimüslim vatandaşlar için kullanılmıştır?",
@@ -6841,7 +6858,7 @@
     ],
     "answer": "Ermeniler",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Abdülhamit, tahta çıktıktan sonra gelenek olduğu üzere Sadrazam Mütercim Rüştü Paşa'ya hitaben yayınladığı fermanda hangi hususa değinmemiştir?",
@@ -6853,7 +6870,7 @@
     ],
     "answer": "Rus işgalindeki Kırım'ın geri alınacağı",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Abdülhamit döneminde Osmanlı Ordusu'nun 1897'deki Dömeke Zaferi'yle hangi Balkan ülkesi ağır bir yenilgiye uğratılmıştır?",
@@ -6865,7 +6882,7 @@
     ],
     "answer": "Yunanistan",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Abdülhamit'in tahta çıkışı sonrası ilan edilen ilk Osmanlı anayasası hangi adla anılmaktadır?",
@@ -6877,7 +6894,7 @@
     ],
     "answer": "Kanun-ı Esasi",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti, 1821 Rum İsyanına katılan Girit Adası'nın yönetimini hangi paşaya vermiştir?",
@@ -6889,7 +6906,7 @@
     ],
     "answer": "Kavalalı Mehmet Ali Paşa",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Sultan Abdülaziz'in 1861'de tahta çıktığında ekonomiyi düzeltmek amacıyla attığı adımlardan biri değildir?",
@@ -6901,7 +6918,7 @@
     ],
     "answer": "Duyun-ı Umumiye İdaresi'ni kurmak",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdaki kütüphanelerden hangisi Türkiye'nin en köklü yükseköğretim kurumu olan İstanbul Üniversitesi bünyesinde yer almamaktadır?",
@@ -6913,7 +6930,7 @@
     ],
     "answer": "İslam Araştırmaları Merkezi Kütüphanesi",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Tanzimat Fermanı ile birlikte 1844 yılından itibaren tutulan \"Temettüat Defterleri\" hangi amaçla oluşturulmuştur?",
@@ -6925,7 +6942,7 @@
     ],
     "answer": "Emlak ve arazi sayımı",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti, 1878 Berlin Antlaşması ile kendisine iade edilen Makedonya bölgesi sayesinde hangi toprakları ile tekrar kara bağlantısı kurabilmiştir?",
@@ -6937,7 +6954,7 @@
     ],
     "answer": "Arnavutluk",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan Abdülhamit'in tahta çıkışı sonrası 1878 yılında gerçekleşen ve Çırağan Vakası olarak tarihe geçen olayda Ali Suavi'nin hedefi aşağıdakilerden hangisidir?",
@@ -6949,7 +6966,7 @@
     ],
     "answer": "Sultan V. Murat'ı kaçırıp tahta çıkarmak",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "1871 tarihinde Avrupa'da güçler dengesini değiştiren Alman Birliği'nin kurulması sürecinde hangi devlet adamı öne çıkmıştır?",
@@ -6961,7 +6978,7 @@
     ],
     "answer": "Otto von Bismark",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Abdülhamit döneminde faal olan Hafiyeler, hangi amaçla kullanılmışlardır?",
@@ -6973,7 +6990,7 @@
     ],
     "answer": "İstihbarat alma",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Nizam-ı Cedit reformlarının finansmanı için oluşturulan İrad-ı Cedit Hazinesine kaynak için tahsis edilen gelirler arasında aşağıdakilerden hangisi yer almamaktadır?",
@@ -6985,7 +7002,7 @@
     ],
     "answer": "Duyun-ı Umumiye gelirleri",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan III. Selim tahta geçtikten sonra devam eden savaşlar sürecinde, 11 Temmuz 1789 tarihinde, İsveç ile ittifak yapılarak aşağıdaki hangi ülke iki cephe arasında bırakılmıştır?",
@@ -6997,7 +7014,7 @@
     ],
     "answer": "Rusya",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'nın 1876 tarihli ilk anayasasında Türkçe ile ilgili hangi önemli karara yer verilmiştir?",
@@ -7009,7 +7026,7 @@
     ],
     "answer": "Resmî dil olması",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Abdülhamit, Berlin Antlaşması'nın imzalanmasından iki gün sonra Kıbrıs'a dair İngiltere ile yapılan antlaşmayı \"hukuk-ı şahaneye asla halel gelmemek şartıyla\" tasdik etti (15 Temmuz 1878). Sultan bu kararı ile saltanatı boyunca dış politikada takip edeceği hangi siyasetin ilk örneğini vermiş oldu?",
@@ -7021,7 +7038,7 @@
     ],
     "answer": "Denge siyaseti",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'nın Balkan coğrafyasında asırlar boyunca hâkim olduğu Selanik, Manastır ve Kosova vilayetlerinin bulunduğu bölgenin genel adı aşağıdakilerden hangisidir?",
@@ -7033,7 +7050,7 @@
     ],
     "answer": "Makedonya",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Tarih araştırmalarında başucu kaynaklardan biri olan ve 1983'te 3 cilt hâlinde basılan Osmanlı Tarih Deyimleri ve Terimleri Sözlüğü'nün yazarı aşağıdakilerden hangisidir?",
@@ -7045,7 +7062,7 @@
     ],
     "answer": "Mehmet Zeki Pakalın",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "1821 Rum İsyanı'nın bastırılması sürecinde, Osmanlı ve Mısır gemileri İngiliz, Fransız ve Rus müşterek donanması tarafından 1827 yılında hangi limanda yakılmıştır?",
@@ -7057,7 +7074,7 @@
     ],
     "answer": "Navarin",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan Abdülaziz döneminde 1869'da Çemberlitaş'ta inşa edilen binada faaliyete başlayan \"Darülfünun-ı Osmani\", günümüzdeki hangi önemli kurumun temellerini oluşturmuştur?",
@@ -7069,7 +7086,7 @@
     ],
     "answer": "İstanbul Üniversitesi",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Ermeniler, Türklerin Anadolu'ya gelişleri öncesinde Bizans hâkimiyetinde nasıl bir hayat sürmekteydi?",
@@ -7081,7 +7098,7 @@
     ],
     "answer": "Baskı altında kalarak",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan III. Selim, Osmanlı'da devleti temsil eden kırmızı-beyaz ay yıldızlı resmî bayrak hakkında 1793 tarihinde hangi düzenlemeyi yapmıştır?",
@@ -7093,7 +7110,7 @@
     ],
     "answer": "Bayrağın ölçütlerine standart getirilmesi",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan Abdülaziz dönemi sonlarına gelindiğinde Osmanlı bütçesi 5 milyon altın lira açık verdi. Sadrazam Mahmut Nedim Paşa, Rus Elçisi General Ignatyev'in tavsiyesine uyarak, 1875 tarihinde ..... adıyla bir dizi ekonomik kararlar uyguladı. Yukarıda verilen boşluğa aşağıdakilerden hangisi getirilmelidir?",
@@ -7105,7 +7122,7 @@
     ],
     "answer": "Muharrem Kararnamesi",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "1856 Islahat Fermanı'nda, gayrimüslimlerin askerlik hizmeti yapmaları hususunda ..... formülü geliştirilmiştir. Yukarıda verilen boşluğa aşağıdakilerden hangisi getirilmelidir?",
@@ -7117,7 +7134,7 @@
     ],
     "answer": "bedel-i askerî",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Türk Tarih Kurumu tarafından çıkarılmaya başlanıp günümüzde de yayını devam eden uluslararası bilimsel dergi aşağıdakilerden hangisidir?",
@@ -7129,7 +7146,7 @@
     ],
     "answer": "Belleten",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "I. Padişah kutsaldır ve sorumsuzdur. II. Padişah, vekilleri tayin ve azil hakkına sahiptir. III. Padişah kara ve deniz kuvvetlerinin komutanıdır. IV. Padişah dinî fetva verme hakkına sahiptir. V. Padişah meclisi feshetmek hakkına sahiptir. Yukarıdaki maddelerden hangisi ya da hangileri 1876 Kanun-ı Esasi'de padişahın yetkileri tanımlanırken yer almamıştır?",
@@ -7141,7 +7158,7 @@
     ],
     "answer": "Yalnız IV",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan Abdülaziz'in 1867'deki Avrupa seyahati hakkındaki aşağıdaki hangi tespit doğrudur?",
@@ -7153,7 +7170,7 @@
     ],
     "answer": "Barışçıl amaçlarla Avrupa'ya yapılan ilk ve son seyahattir.",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Tanzimat dönemine damga vuran devlet adamlarından olan ve \"Koca\" ve \"Büyük\" unvanları ile anılan sadrazam aşağıdakilerden hangisidir?",
@@ -7165,7 +7182,7 @@
     ],
     "answer": "Mustafa Reşit Paşa",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "I. Askerlik belli bir süre olacak. II. Vergi veren herkes mebus olabilecek. III. Ekonomide iltizam usulü kaldırılacak. IV. Herkesin can ve namus güvenliği sağlanacak. V. Gayrimüslimler kadı ve naip olabilecek. Yukarıdaki maddelerden hangisi ya da hangileri 1839 Tanzimat Fermanı içeriğinde yer almamıştır?",
@@ -7177,7 +7194,7 @@
     ],
     "answer": "II ve V",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "93 Harbi sonrası imzalanan 1878 tarihli Berlin Antlaşması sonrasında Osmanlı toprağı Bosna-Hersek hangi ülke tarafından işgal edilmiştir?",
@@ -7189,7 +7206,7 @@
     ],
     "answer": "Avusturya-Macaristan",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan Abdülaziz'in 1876'da darbe ile indirilişi sonrası darbecilerin tahta çıkardığı Sultan V. Murat, kısa süre sonra hangi gerekçe ile görevi bırakmak zorunda kalmıştır?",
@@ -7201,7 +7218,7 @@
     ],
     "answer": "Sağlık sorunları nedeniyle",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Ermeni isyanları karşısında özellikle Sultan II. Abdülhamit'in ..... tutumu, Avrupalıların müdahale amaçlarını dizginlemiş, hadiselerin kontrolden çıkışını önlemiştir. Yukarıda verilen boşluğa aşağıdakilerden hangisi getirilmelidir?",
@@ -7213,7 +7230,7 @@
     ],
     "answer": "Kararlı ve zaman zaman taviz içeren",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Abdülhamit'in Doğu Anadolu, Trablusgarp ve Yemen'de hem devletin gücünü hissettirmek ve hem de güvenliği sağlamak amacıyla oluşturduğu gayri nizami askeri yapı hangisidir?",
@@ -7225,7 +7242,7 @@
     ],
     "answer": "Hamidiye Alayları",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "İngiltere, 1815 Viyana Kongresi sürecinde Akdeniz'de hâkim olduğu hangi adaları 1864 yılında Yunanistan'a devretmiştir?",
@@ -7237,7 +7254,7 @@
     ],
     "answer": "Yedi Ada",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Abdülhamit, Ermeni sorununda Avrupalı devletlerin baskıları sonucu 1878 Berlin Antlaşması kararları kapsamında hangi programı başlatarak bir müfettiş atamıştır?",
@@ -7249,7 +7266,7 @@
     ],
     "answer": "Anadolu Islahatı",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'da büyük kaosların yaşandığı 1876 yılı içinde hangi üç padişah sırasıyla tahta çıkmıştır?",
@@ -7261,7 +7278,7 @@
     ],
     "answer": "Abdülaziz - V. Murat - II. Abdülhamit",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "I. Ermeni tehciri uygulanacak. II. Vergi verenler mebus olabilecek. III. Ekonomide iltizam usulü kaldırılacak. IV. Herkesin can ve namus güvenliği sağlanacak. V. Gayrimüslimler kadı ve naip olabilecek. Yukarıdakilerden hangisi ya da hangileri 1839 Tanzimat Fermanı içeriğinde yer almamıştır?",
@@ -7273,7 +7290,7 @@
     ],
     "answer": "I ve V",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi 1856 Islahat Fermanı ile gayrimüslimlere tanınan haklardan biridir?",
@@ -7285,7 +7302,7 @@
     ],
     "answer": "Bedelli askerlik yapma",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan Abdülmecit, Osmanlı ordusunun Mısır birlikleri karşısında hangi ağır yenilgisi gölgesinde tahta çıkmıştır?",
@@ -7297,7 +7314,7 @@
     ],
     "answer": "Nizip",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "1881 yılında kurulan Yıldız Mahkemesi hangi olayı soruşturmuştur?",
@@ -7309,7 +7326,7 @@
     ],
     "answer": "Abdülaziz'in ölümü",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan Abdülaziz döneminde, 1863 tarihinde kurulan ilk banka hangisidir?",
@@ -7321,7 +7338,7 @@
     ],
     "answer": "Osmanlı Bankası",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan III. Selim dönemi reformları için kullanılan \"Nizam-ı Cedit\" tabiri hangi manaya gelmektedir?",
@@ -7333,7 +7350,7 @@
     ],
     "answer": "Yeni düzen",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "1878 Berlin Antlaşması sonrası Rusya ile 8 Şubat 1879 tarihinde imzalanan ve savaş tazminatı ile esirlere dair olan antlaşma aşağıdakilerden hangisidir?",
@@ -7345,7 +7362,7 @@
     ],
     "answer": "İstanbul Antlaşması",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "III. Selim dönemi askerî reformları kapsamında 1803'te ahşap olarak inşa edilen Selimiye Kışlası, günümüzde İstanbul'un hangi semtinde bulunmaktadır?",
@@ -7357,7 +7374,7 @@
     ],
     "answer": "Üsküdar",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Sultan Abdülaziz'in tahttan indirildiği 1876 askerî darbesini planlayan \"dörtlü cunta\" içinde yer alan devlet adamlarından biridir?",
@@ -7369,7 +7386,7 @@
     ],
     "answer": "Hüseyin Avni Paşa",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'da \"millet-i sadıka\" tabiri hangi gayrimüslim vatandaşlar için kullanılmıştır?",
@@ -7381,7 +7398,7 @@
     ],
     "answer": "Ermeniler",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'da ilköğretim eğitimi hangi padişah döneminde zorunlu hale getirilmiştir?",
@@ -7393,7 +7410,7 @@
     ],
     "answer": "II. Mahmut",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Türk Tarih Kurumu tarafından çıkarılmaya başlanıp günümüzde de yayını devam eden dergi aşağıdakilerden hangisidir?",
@@ -7405,7 +7422,7 @@
     ],
     "answer": "Belleten",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Abdülhamit döneminde faal olan hafiyeler hangi amaçla kullanılmışlardır?",
@@ -7417,7 +7434,7 @@
     ],
     "answer": "İstihbarat",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı tarihinin 1774'ten başlayarak Yeniçeri Ocağı'nın kaldırıldığı 1826'ya kadar olan dönem olaylarını akıcı bir üslupla, ilmî ve edebî olarak toplam 12 ciltte aktaran meşhur vakanüvis ve devlet adamı hangisidir?",
@@ -7429,7 +7446,7 @@
     ],
     "answer": "Ahmet Cevdet Paşa",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Abdülhamit'in dış ilişkilerde büyük Avrupa devletleri arasındaki bloklaşmalardan uzak durma politikası hangi gerekçeye dayanıyordu?",
@@ -7441,7 +7458,7 @@
     ],
     "answer": "Devleti başka bir gücün etkisi altına sokmama isteği",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'da telgraf ilk defa hangi dönemde kullanılmıştır?",
@@ -7453,7 +7470,7 @@
     ],
     "answer": "Kırım Harbi",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'da ilköğretim eğitimi hangi padişah döneminde zorunlu hâle getirilmiştir?",
@@ -7465,7 +7482,7 @@
     ],
     "answer": "II. Mahmut",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "1876'da ilan edilen ilk anayasa Kanun-ı Esasi'ye göre Mebusan Meclisi hangi yöntemle oluşacaktı?",
@@ -7477,7 +7494,7 @@
     ],
     "answer": "Seçim",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "93 Harbi'nde Osmanlı ordusu hangi iki cephede savaşmıştır?",
@@ -7489,7 +7506,7 @@
     ],
     "answer": "Balkan-Kafkas",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Doğu (Şarki) Rumeli Vilayeti, Bulgarlar tarafından 1885'te işgal edilince asırlar boyunca burayı vatan edinmiş Müslüman-Türkler nasıl bir akıbetle karşılaşmışlardır?",
@@ -7501,7 +7518,7 @@
     ],
     "answer": "Katliam ve zulme uğradılar.",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Tanzimat Dönemi'nde çıkan bütün kanun ve nizamlar hangi eserde toplanmıştır?",
@@ -7513,7 +7530,7 @@
     ],
     "answer": "Düstur",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan III. Selim döneminde Ordunun mühendis ihtiyacını karşılamak amacıyla 1795 yılında açılan Mühendishane-i Berrî-i Hümayun (Kara Mühendishanesi) müfredatında hangi ders yer almamıştır?",
@@ -7525,7 +7542,7 @@
     ],
     "answer": "Anatomi",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Girit Adası'nda çıkan 1866 isyanında, isyancıların esas amacı aşağıdakilerden hangisidir?",
@@ -7537,7 +7554,7 @@
     ],
     "answer": "Yunanistan'a bağlanmak",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Hıristiyanlar tarafından kutsal sayılan mekânlardan hangisi Kudüs ve çevresinde yer almamaktadır?",
@@ -7549,7 +7566,7 @@
     ],
     "answer": "Tac Mahal",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı toprağı Mısır, II. Abdülhamit devrinde hangi ülke tarafından 1882'de işgal edilmiştir?",
@@ -7561,7 +7578,7 @@
     ],
     "answer": "İngiltere",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Ermeni Sorunu'nda çete üyelerinin 1896 yılındaki Osmanlı Bankası Baskını sonrası ele geçirilen teröristler hakkında, Avrupalı diplomatların araya girmesiyle hangi karar alınmıştır?",
@@ -7573,7 +7590,7 @@
     ],
     "answer": "Ceza almadan yurt dışına çıkmışlardır.",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdaki paşalardan hangisi Osmanlı'nın buhran döneminde taşra idaresinde etkili olup devlete isyan etmemiştir?",
@@ -7585,7 +7602,7 @@
     ],
     "answer": "Alemdar Mustafa Paşa",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan Abdülaziz'e darbe yapan cuntada olan Serasker Hüseyin Avni Paşa, darbeden kısa süre sonra 1876 yılında hangi olay sonucu öldürülmüştür?",
@@ -7597,7 +7614,7 @@
     ],
     "answer": "Çerkez Hasan Vakası",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "1839 Tanzimat Fermanı hangi padişah döneminde ilan edilmiştir?",
@@ -7609,7 +7626,7 @@
     ],
     "answer": "Abdülmecit",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Türk tarihi alanında önemli çalışmaları bulunan Yusuf Hikmet Bayur'un 10 ciltlik kaynak eseri hangisidir?",
@@ -7621,7 +7638,7 @@
     ],
     "answer": "Türk İnkılâp Tarihi",
     "hint": "Osmanlı Tarihi (1789-1908) dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Tarihi (1789-1908)"
+    "category": "AUZEF"
   },
   {
     "q": "Ceyb-i hümayun hazinesinin adı hangi padişah döneminde hazine-i hassa olarak değiştirilmiştir?",
@@ -7633,7 +7650,7 @@
     ],
     "answer": "Abdülmecid",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Padişahın almış olduğu ceybi hümayun adındaki gelirin ismini Tahsisatı Seniyye olarak değiştiren padişah hangisidir?",
@@ -7645,7 +7662,7 @@
     ],
     "answer": "Abdülmecid",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdaki bölgelerden hangisi Avrupa Devletlerinin ihtiyacı olan gümüşün temin edildiği yerlerden birisi değildir?",
@@ -7657,7 +7674,7 @@
     ],
     "answer": "Selanik",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde mukataanin işletme hakkının 2-3 yıllığına açık arttırma ile özel müteşebbise verilmesi sistemine ne ad verilir?",
@@ -7669,7 +7686,7 @@
     ],
     "answer": "İltizam",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde gümrüğün çıktığı yerde alınması prensibini getiren Mahreç Nizamnamesi kaç yılında düzenlenmiştir?",
@@ -7681,7 +7698,7 @@
     ],
     "answer": "1857",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Un, ekmek, arpa, koyun, yağ, bal, vs. maddelerin miri fiyattan bedeli ödenerek kadılar tarafından toplanıp belli menzillerde bulundurulmasını gerektiren bir mükellefiyettir. Yukarıdaki boşluğa gelecek ifade aşağıdakilerden hangisidir?",
@@ -7693,7 +7710,7 @@
     ],
     "answer": "İştira",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Mukataalar iltizama genelde kaç yıllığına verilirdi?",
@@ -7705,7 +7722,7 @@
     ],
     "answer": "Üç",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı topraklarında neft ve katran nereden temin edilirdi?",
@@ -7717,7 +7734,7 @@
     ],
     "answer": "Musul",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti kendi topraklarında ticaret yapma hakkını ilk hangi devlete ve ne zaman vermiştir?",
@@ -7729,7 +7746,7 @@
     ],
     "answer": "Cenevizliler-1352",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "\"Emanetle idare\" tabirinin açıklama şekli aşağıdakilerden hangisidir?",
@@ -7741,7 +7758,7 @@
     ],
     "answer": "Mukataanın devletten maaş alan memurlarca idaresi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı Devleti'nde altın ve gümüşün para darbının dışında kullanılmasını engellemek için alınan tedbirlerden biri değildir?",
@@ -7753,7 +7770,7 @@
     ],
     "answer": "Gümüş ve altın ihracının serbest oluşu",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sadece gayrimüslim erkeklerden savaşlara katılmamaları karşılığında alınan ve mali güçlerine göre üç sınıf üzerinden toplanan baş vergisi aşağıdakilerden hangisidir?",
@@ -7765,7 +7782,7 @@
     ],
     "answer": "Cizye",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sipahilerin tımarları dâhilindeki reayanın kızlarının evlenmeleri sırasında damattan aldıkları vergi aşağıdakilerden hangisidir?",
@@ -7777,7 +7794,7 @@
     ],
     "answer": "Arus",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdaki merkezlerden hangisi Osmanlı Devleti'nde buğday üretim merkezlerinden birisi değildir?",
@@ -7789,7 +7806,7 @@
     ],
     "answer": "Girit",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Altın ve gümüş paranın bir arada basıldığı devreye ..... adı verilir. Yukarıdaki boşluğa gelecek ifade aşağıdakilerden hangisidir?",
@@ -7801,7 +7818,7 @@
     ],
     "answer": "Bimetalizm",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "II. Mahmud döneminde ödediği berat harcı karşılığında aldığı imtiyazla dış ticaret yapma hakkına sahip olan Müslüman tüccara ne ad verilirdi?",
@@ -7813,7 +7830,7 @@
     ],
     "answer": "Hayriye Tüccarı",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi üretimleri öşürlerin azaltılması gibi vergi indirimi ile teşvik edilmiş olan maddelerden değildir?",
@@ -7825,7 +7842,7 @@
     ],
     "answer": "Fasulye",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sulamayı kendi imkânlarıyla sağlayan çiftçiler veya bahçeciler yarı öşür (% 5) vergi ödüyorlardı. Bu tür topraklara Osmanlı Devleti'nde verilen isim nedir?",
@@ -7837,7 +7854,7 @@
     ],
     "answer": "Suğla",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Hangi anlaşmayla Osmanlı gümrüklerinde himaye sistemine gidilmiştir?",
@@ -7849,7 +7866,7 @@
     ],
     "answer": "Kanlıca Ticaret Muahedesi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Has olarak verilen dirlik topraklarının geliri aşağıdakilerden hangisidir?",
@@ -7861,7 +7878,7 @@
     ],
     "answer": "100.000 akçeden fazla",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Tanzimat Fermanıyla kaldırılan örfi vergilerin yerine konan vergi aşağıdakilerden hangisidir?",
@@ -7873,7 +7890,7 @@
     ],
     "answer": "An Cemaatin vergi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı Devleti'nde iç ticaretin yapıldığı yerlerden biri değildir?",
@@ -7885,7 +7902,7 @@
     ],
     "answer": "Meydanlar",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Hangi padişah devrinden itibaren para darbı yalnız İstanbul Darphanesi'ne hasredilmiştir?",
@@ -7897,7 +7914,7 @@
     ],
     "answer": "II. Mahmud",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Malikâne sisteminin mali bir politika olarak kabul edilip yaygın hale getirilmesi hangi tarihten itibaren gerçekleşmiştir?",
@@ -7909,7 +7926,7 @@
     ],
     "answer": "1695",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Öşür alındığı mahsulün cinsine göre çeşitli adlar alır. Aşağıdakilerden hangisi bir öşür adı değildir?",
@@ -7921,7 +7938,7 @@
     ],
     "answer": "Değirmen resmi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İran gibi Müslüman devletlerin tüccarından alınan gümrük resim oranları aşağıdakilerden hangisidir?",
@@ -7933,7 +7950,7 @@
     ],
     "answer": "Osmanlı tebaası Müslüman tüccar gibi muamele görür",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı gümrük rejiminde transit gümrüğüne aşağıdakilerden hangisi denilmektedir?",
@@ -7945,7 +7962,7 @@
     ],
     "answer": "Müruriye",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nin dış ticaretinde söz sahibi ahidnameli devletler tüccarına ne ad verilirdi?",
@@ -7957,7 +7974,7 @@
     ],
     "answer": "Müstemin",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "\"Emanetle idare\" tabirinin doğru açıklama şekli aşağıdakilerden hangisidir?",
@@ -7969,7 +7986,7 @@
     ],
     "answer": "Mukataanın devlet memuruyla idaresi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devletinde küçük gümrükler genellikle yakınındaki büyük gümrüklere bağlanır ve bir ferman gönderilmesi yahut iltizama verilmesi gibi durumlarda yalnız büyük gümrüğün adı yazılır, diğerleri için ..... denmekle yetinilirdi. Yukarıdaki boşluğa aşağıdakilerden hangisi getirilmelidir?",
@@ -7981,7 +7998,7 @@
     ],
     "answer": "Tevabii Gümrükler",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devletinde hangi padişah devrinden itibaren bazı istisnalar dışında paranın sadece İstanbul Darphanesi'nde darp edilmesi kararı alınmıştır?",
@@ -7993,7 +8010,7 @@
     ],
     "answer": "II. Mahmud",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sipahilerin kendilerinin ve ailelerinin işlettikleri arazilere verilen ad aşağıdakilerden hangisidir?",
@@ -8005,7 +8022,7 @@
     ],
     "answer": "Hassa Çiftliği",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Tersane Hazinesi ve Defterdarlığı'nın resmen kuruluş tarihi aşağıdakilerden hangisidir?",
@@ -8017,7 +8034,7 @@
     ],
     "answer": "6 Şubat 1805",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Rusya'ya Karadeniz'de kendi bandıraları ile ticaret yapma hakkı hangi tarihte verilmiştir?",
@@ -8029,7 +8046,7 @@
     ],
     "answer": "1774",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Darphane-i Amire'de uygulanan para basma usullerinden değildir?",
@@ -8041,7 +8058,7 @@
     ],
     "answer": "Ağırtma",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Maliye Hazinesi'nden verilen tahsisat-ı seniyye ile karşılanacak masraflardan değildir?",
@@ -8053,7 +8070,7 @@
     ],
     "answer": "Askerî alandaki harcamalar",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İrad-ı Cedid Hazinesi'nin kuruluş amacı aşağıdakilerden hangisidir?",
@@ -8065,7 +8082,7 @@
     ],
     "answer": "Yeni nizamlı ordunun ihtiyaçlarının karşılanması",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı toplumunda yaşayan Müslümanlardan alınan bir vergi değildir?",
@@ -8077,7 +8094,7 @@
     ],
     "answer": "İspenç",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi bir tımar çeşidi değildir?",
@@ -8089,7 +8106,7 @@
     ],
     "answer": "Tahsis",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İktisadî ilişkilerde oluşan dengeleri, eğilimleri muhafaza etme ve değişme eğilimlerini engelleyerek eski dengeye dönme iradesinin hâkim olduğu Osmanlı iktisadî ilkesine verilen ad hangisidir?",
@@ -8101,7 +8118,7 @@
     ],
     "answer": "Gelenekçilik",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "II. Mahmud döneminde ödediği berat harcı karşılığında aldığı imtiyazla dış ticaret yapma hakkına sahip olan Müslüman tüccara verilen ad aşağıdakilerden hangisidir?",
@@ -8113,7 +8130,7 @@
     ],
     "answer": "Hayriye Tüccarı",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde malın ilk çıktığı gümrükte vergisinin ödenmesi prensibini getiren Mahreç Nizamnamesi hangi yılda düzenlenmiştir?",
@@ -8125,7 +8142,7 @@
     ],
     "answer": "1857",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Defterdarlığın ortadan kalkıp Maliye Nezareti'nin kurulma tarihi aşağıdakilerden hangisidir?",
@@ -8137,7 +8154,7 @@
     ],
     "answer": "1840",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devletinde iç gümrük resimlerine 1590 yılında zarar-ı kassâbiyye adıyla %1 oranında yapılan zammın sebebi aşağıdakilerden hangisidir?",
@@ -8149,7 +8166,7 @@
     ],
     "answer": "Kapıkullarının et masrafları",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Hazinenin gelirlerinin ve harcamalarının günlük olarak kayıtlarının tutulduğu büroya verilen isim aşağıdakilerden hangisidir?",
@@ -8161,7 +8178,7 @@
     ],
     "answer": "Büyük Ruznamçe",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı Saraylarının buz ihtiyacını sağlayan idaredir?",
@@ -8173,7 +8190,7 @@
     ],
     "answer": "Karhane İdaresi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı döneminde basılan bakır paraya verilen ad aşağıdakilerden hangisidir?",
@@ -8185,7 +8202,7 @@
     ],
     "answer": "Mangır",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi hazineye bağlı kalemlerden biridir?",
@@ -8197,7 +8214,7 @@
     ],
     "answer": "Büyük Ruznamçe",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Hazineye ait gelirleri mümkün olduğu kadar yüksek düzeye çıkarmaya çalışmak ve ulaştığı düzeyin altına inmesini engellemek Osmanlı Devleti'nin hangi temel iktisadi ilkesidir?",
@@ -8209,7 +8226,7 @@
     ],
     "answer": "Fiskalizm",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Abdülhamid döneminde ..... kavramıyla kastedilen bağ, bahçe, tarla, çiftlik, mezra, kışlak vs. gibi araziler; dükkan, ev, gazino, kahve vs. gibi akarat; fabrikalardan sağlanan gelirler ve başka maden olmak üzere her türlü imtiyazdır. Yukarıdaki metinde boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",
@@ -8221,7 +8238,7 @@
     ],
     "answer": "Emlak-ı Hümayun",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde çoğunlukla yılda bir kez kurulan, toptan veya perakende olarak hem yerli hem de yabancı ürünlerin satıldığı yere verilen ad aşağıdakilerden hangisidir?",
@@ -8233,7 +8250,7 @@
     ],
     "answer": "Panayır",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı mali terimi olarak yıllık nakdi belirli gelir getiren müesseseler için aşağıdaki hangi tabir kullanılır?",
@@ -8245,7 +8262,7 @@
     ],
     "answer": "Mukataa",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde öşür vergisi hangi dönemden itibaren her bölge ve her mahsul için onda bir olarak toplanmaya başlanmıştır?",
@@ -8257,7 +8274,7 @@
     ],
     "answer": "Tanzimat sonrası",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İhraç yasakları, yed-i vâhid ve tezkire isteme usulünün kaldırıldığı İngiltere ile imzalanan ticaret anlaşmasının adı aşağıdakilerden hangisidir?",
@@ -8269,7 +8286,7 @@
     ],
     "answer": "Balta Limanı Anlaşması",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Defterdarların mali kararlarda kullandıkları kendilerine ait resmi işarete ne ad verilirdi?",
@@ -8281,7 +8298,7 @@
     ],
     "answer": "Kuyruklu imza",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdaki bölgelerden hangisi Avrupa devletlerinin ihtiyacı olan gümüşün temin edildiği yerlerden biri değildir?",
@@ -8293,7 +8310,7 @@
     ],
     "answer": "Selanik",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Avarız vergileri dâhilinde toplanan, fiyatları devletçe belirlenerek ödenen ve un, ekmek, arpa, koyun, yağ, bal vs. maddelerinin kadılar tarafından toplanıp belli menzillerde bulundurulmasını gerektiren mükellefiyete verilen ad aşağıdakilerden hangisidir?",
@@ -8305,7 +8322,7 @@
     ],
     "answer": "İştira zahiresi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İstanbul Emtia Gümrük Emaneti 1861 yılında aşağıdaki kurumlardan hangisine dönüşmüştür?",
@@ -8317,7 +8334,7 @@
     ],
     "answer": "Rusumat Emaneti",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde kalemiye grubundaki bazı memurlara, sınır boylarında bulunan camilerde vazifeli hatip ve imamlara verilen tımarın adı aşağıdakilerden hangisidir?",
@@ -8329,7 +8346,7 @@
     ],
     "answer": "Mustahfız",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde malın ilk çıktığı gümrükte vergisinin ödenmesi prensibini getiren Mahreç Nizamnamesi kaç yılında düzenlenmiştir?",
@@ -8341,7 +8358,7 @@
     ],
     "answer": "1857",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Resmini ödeyerek gümrüklerden geçirilen mallardan tekrar vergi alınmaması için sahiplerine verilen resmi belgenin adı aşağıdakilerden hangisidir?",
@@ -8353,7 +8370,7 @@
     ],
     "answer": "Eda tezkiresi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Fakir halkın vergilerinden ezilmesini önlemek için zamanla bölgelerin zenginleri tarafından olağanüstü konan vergileri karşılamak üzere kurulmuş kurumlara verilen ad aşağıdakilerden hangisidir?",
@@ -8365,7 +8382,7 @@
     ],
     "answer": "Avarız Sandıkları",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Malikâne sisteminin mali bir politika olarak kabul edilip yaygın hâle getirilmesi hangi tarihten itibaren gerçekleşmiştir?",
@@ -8377,7 +8394,7 @@
     ],
     "answer": "1695",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Redif askerlerinin maaşlarının ödenmesi ve elbise, silah vesaire ihtiyaçlarının teminine ait giderlerin karşılanabilmesi için bir takım gelir kaynaklarına ihtiyaç duyulması üzerine öncelikle halktan, ..... adıyla ilk ve sonbaharda iki taksitte alınacak olan bir vergi toplanılması yoluna gidilmiştir. Yukarıdaki metinde boş bırakılan yere aşağıdakilerden hangisi getirilmelidir?",
@@ -8389,7 +8406,7 @@
     ],
     "answer": "iâne-i cihâdiyye",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Tanzimat sonrası saray ve kasırların ihtiyaçlarını karşılamakla görevli Hazine-i Hassa Nezareti'ne bağlı birimlerden biri değildir?",
@@ -8401,7 +8418,7 @@
     ],
     "answer": "Darphane-i Amire",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Klasik dönemde Osmanlı padişahlarının şahsi gelir ve harcamalarının yapıldığı özel hazinesine verilen ad nedir?",
@@ -8413,7 +8430,7 @@
     ],
     "answer": "Ceyb-i Hümayun",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Muhdes adı verilen sonradan kurulmuş kara gümrükleri hangi tarihte ortadan kaldırılmıştır?",
@@ -8425,7 +8442,7 @@
     ],
     "answer": "1843",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Avarız vergileri dahilinde toplanan, fiyatları devletçe belirlenerek ödenen ve un, ekmek, arpa, koyun, yağ, bal, vs. maddelerin kadılar tarafından toplanıp belli menzillerde bulundurulmasını gerektiren mükellefiyete verilen ad aşağıdakilerden hangisidir?",
@@ -8437,7 +8454,7 @@
     ],
     "answer": "İştira zahiresi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı vergi sisteminde çift sahibi reayanın aynı adla belirli bir resmi ödemekle mükellef tutulan evli oğluna verilen ad aşağıdakilerden hangisidir?",
@@ -8449,7 +8466,7 @@
     ],
     "answer": "Bennak",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Dirlik sahiplerinin kendilerine verilen toprakla orantılı olarak beslemek ve yetiştirmek zorunda oldukları askere verilen ad aşağıdakilerden hangisidir?",
@@ -8461,7 +8478,7 @@
     ],
     "answer": "Cebelü",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde altın ve gümüş paranın bir arada basıldığı devreye verilen ad aşağıdakilerden hangisidir?",
@@ -8473,7 +8490,7 @@
     ],
     "answer": "Bimetalizm",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Darphane-i Amire'de 1841 senesine kadar hangi usul uygulanarak para basılmıştır?",
@@ -8485,7 +8502,7 @@
     ],
     "answer": "Çekiçle dövme",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde devlet hazinesinden ödenecek paranın miktarını gösterir istihkak sahibine verilen vesika hangi adı taşır?",
@@ -8497,7 +8514,7 @@
     ],
     "answer": "Sergi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1776'da yayımladığı Milletlerin Zenginliği adlı kitabı ile ilk kez iktisat biliminin tanımını ortaya koyan filozof ve ekonomi uzmanı kimdir?",
@@ -8509,7 +8526,7 @@
     ],
     "answer": "Smith",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde iç gümrük resimlerine 1590 yılında zarar-ı kassabiyye adıyla %1 oranında yapılan zammın sebebi aşağıdakilerden hangisidir?",
@@ -8521,7 +8538,7 @@
     ],
     "answer": "İstanbul halkının et ihtiyacı",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Tımarın, dirlik sahibinin gösterdiği yararlılıklara uygun olarak sonradan genişletilen kısmına verilen ad aşağıdakilerden hangisidir?",
@@ -8533,7 +8550,7 @@
     ],
     "answer": "Terakki",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "13 Mart 1874'ten itibaren geçerli olarak kaldırılan kara gümrüklerinde bazı mallar hariç tutulmuştur. Aşağıdakilerden hangisi bu mallardan biri değildir?",
@@ -8545,7 +8562,7 @@
     ],
     "answer": "Şeker",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Redif Hazinesi'nin kuruluş amacı aşağıdakilerden hangisidir?",
@@ -8557,7 +8574,7 @@
     ],
     "answer": "Asakir-i Mansure'nin yedek ordusunun masraflarının karşılanması",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Resmini ödeyerek gümrüklerden geçirilen mallardan tekrar vergi alınmaması için sahiplerine verilen resmî belgenin adı aşağıdakilerden hangisidir?",
@@ -8569,7 +8586,7 @@
     ],
     "answer": "Eda tezkiresi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde hangi padişah devrinden itibaren bazı istisnalar dışında paranın sadece İstanbul Darphanesi'nde darp edilmesi kararı alınmıştır?",
@@ -8581,7 +8598,7 @@
     ],
     "answer": "II. Mahmud",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı başkenti İstanbul'a zeytin, zeytinyağı ve kuru meyveler gemilerle genellikle nereden getirilirdi?",
@@ -8593,7 +8610,7 @@
     ],
     "answer": "Ege",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde 1857 yılında çıkartılan hangi nizamname ile malların rayice bırakılan kara gümrüklerinin ödenmesinden sonra getirildikleri liman gümrüklerinde rayiç fiyatın yüksek olması durumunda aradaki farkın tüccardan tahsil edilmesi karar altına alınmıştır?",
@@ -8605,7 +8622,7 @@
     ],
     "answer": "Mahreç Nizamnamesi",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı idaresine geçen topraklar mirî haline gelerek çiftçi-köylüye daimî ve irsî kiracısı hâlinde dağıtıldığında alınan her mahsulden bir kısmının ..... adı altında aynî yani mahsul olarak devlete ödenmesi karar altına alınmıştır. Yukarıdaki boşluğa gelecek vergi adı aşağıdakilerden hangisidir?",
@@ -8617,7 +8634,7 @@
     ],
     "answer": "öşür",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Mukataaların ömür boyu satılmak yerine hisselere bölünerek sehm denilen hisse senetlerine göre satılması ve satın alanlara kâr payının dağıtılması yöntemine verilen ad aşağıdakilerden hangisidir?",
@@ -8629,7 +8646,7 @@
     ],
     "answer": "Esham",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Mukabele Kalemi'nin görevi aşağıdakilerden hangisidir?",
@@ -8641,7 +8658,7 @@
     ],
     "answer": "Kapıkullarının maaş işlemleri",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti ilk olarak hangi devlete Osmanlı topraklarında ticaret yapma hakkını tanımıştır?",
@@ -8653,7 +8670,7 @@
     ],
     "answer": "Venedik",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi dünyada iktisat tarihinin doğuşunda öncülük etmiştir?",
@@ -8665,7 +8682,7 @@
     ],
     "answer": "Alman Tarihçi Okulu",
     "hint": "Osmanlı İktisat Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı İktisat Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Divan toplantılarının yapılmasının ardından alınan kararların padişaha sunulduğu mekana verilen isim aşağıdakilerden hangisidir?",
@@ -8677,7 +8694,7 @@
     ],
     "answer": "Arz Odası",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı padişahlarının maiyyet askeri olup sulh zamanlarında devlet malının tahsilinde görev alan, seferlerde ise padişah otağını muhafaza eden süvari birlik aşağıdakilerden hangisidir?",
@@ -8689,7 +8706,7 @@
     ],
     "answer": "Sipahi bölüğü",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı Devletinde kapıkulu askeri yetiştirmek üzere uygulanan Devşirme Kanununu açıklayan ifadedir?",
@@ -8701,7 +8718,7 @@
     ],
     "answer": "Osmanlı tebaası Hristiyan çocuklarından toplanırdı.",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Şeyhülislamlığın teşkili hangi padişah zamanındadır?",
@@ -8713,7 +8730,7 @@
     ],
     "answer": "II. Murat",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi tezhip sanatının kullanıldığı alanlardan biri değildir?",
@@ -8725,7 +8742,7 @@
     ],
     "answer": "Gravür",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Mucidinin Matrakçı Nasuh olduğu ileri sürülen ve ferman, berat gibi padişaha ait belgelerle mühimme, ahkam, şikayet defterlerinde kullanılan yazı türü hangisidir?",
@@ -8737,7 +8754,7 @@
     ],
     "answer": "Divani",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Mahmut'un saltanatının ilk yıllarında Alemdar Mustafa Paşa'nın sadrazamlığı döneminde kurulan; ancak kısa bir süre sonra lağvedilen ordu aşağıdakilerden hangisidir?",
@@ -8749,7 +8766,7 @@
     ],
     "answer": "Sekban-ı Cedid",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi mütesellimin görev ve yetki alanını doğru olarak tanımlamaktadır?",
@@ -8761,7 +8778,7 @@
     ],
     "answer": "Beylerbeyi / sancakbeyine vekâlet etmek",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Medresedeki akademik faaliyeti yürüten ve ondan sorumlu olan kimse aşağıdakilerden hangisidir?",
@@ -8773,7 +8790,7 @@
     ],
     "answer": "Müderris",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı hanedanı için yapılan özel mahiyetteki törenlerden biri değildir?",
@@ -8785,7 +8802,7 @@
     ],
     "answer": "Hırka-i Saadet Ziyareti",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devletinde protokol gereği yapılan bütün merasimlerin ve harcamalarının kayıt edildiği defterlere verilen ad aşağıdakilerden hangisidir?",
@@ -8797,7 +8814,7 @@
     ],
     "answer": "Teşrifat",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı padişahlarının evi olan harem İstanbul'un fethinden sonra ilk hangi sarayda kurulmuştur?",
@@ -8809,7 +8826,7 @@
     ],
     "answer": "Eski Saray",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdaki törenlerden hangisinde halk doğrudan şikâyetlerini padişaha ulaştırabilmektedir?",
@@ -8821,7 +8838,7 @@
     ],
     "answer": "Cuma Selamlığı",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Enderun'un bölümlerinden biridir?",
@@ -8833,7 +8850,7 @@
     ],
     "answer": "Kilerci",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Kılıç kuşanma merasimi nerede yapılırdı?",
@@ -8845,7 +8862,7 @@
     ],
     "answer": "Eyüp Sultan Türbesi",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı ordusuna subay ve kalifiyeli personel yetiştirmek amacıyla kurulan Mühendishâne-i Berrî-i Hümâyun hangi Osmanlı padişahı zamanında açılmıştır?",
@@ -8857,7 +8874,7 @@
     ],
     "answer": "III. Selim",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde ilk kurulan Beylerbeyilik aşağıdakilerden hangisidir?",
@@ -8869,7 +8886,7 @@
     ],
     "answer": "Rumeli",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Medreseden mezun olan ilmiye mensuplarının göreve atanıncaya kadar geçen staj döneminde uygulanan kuralları belirleyen ve belirli süre ile görevde kalmalarını esas alan sisteme verilen ad aşağıdakilerden hangisidir?",
@@ -8881,7 +8898,7 @@
     ],
     "answer": "Mülazemet",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı Devleti'nde Divan-ı Hümayun'a ait özelliklerden biri değildir?",
@@ -8893,7 +8910,7 @@
     ],
     "answer": "Divan-ı Hümayun'da hukuki davaların görüşülmüyor olması",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Asakir-i Mansure ordusuna yedek olarak kurulan ordu aşağıdakilerden hangisidir?",
@@ -8905,7 +8922,7 @@
     ],
     "answer": "Redif",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Kaptanpaşa (Cezayir-i Bahr-i Sefid) eyaletine bağlı sancakların idarecilerine sancak beyi yerine kullanılan ifade aşağıdakilerden hangisidir?",
@@ -8917,7 +8934,7 @@
     ],
     "answer": "Derya beyi",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı haremine cariye alımından, harem ihtiyaç ve masraflarının görülmesine, Mekke ve Medine'de kurulmuş Haremeyn vakıflarının idaresine kadar pek çok alanda vazifeleri olan görevli aşağıdakilerden hangisidir?",
@@ -8929,7 +8946,7 @@
     ],
     "answer": "Darüssaade Ağası",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde seyyid ve şeriflerin işlerini takip etmek ve davalarına bakmak için kurulan teşkilata verilen ad aşağıdakilerden hangisidir?",
@@ -8941,7 +8958,7 @@
     ],
     "answer": "Nakibüleşraf",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Siyakat yazısı Osmanlı Devleti'nde hangi tür evraklarda kullanılmıştır?",
@@ -8953,7 +8970,7 @@
     ],
     "answer": "Tapu-Maliye",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde ilk medrese nerede ve hangi tarihte açılmıştır?",
@@ -8965,7 +8982,7 @@
     ],
     "answer": "İznik - 1330",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde Şeyhülislâmlığın merkezdeki teşkilatına verilen ad aşağıdakilerden hangisidir?",
@@ -8977,7 +8994,7 @@
     ],
     "answer": "Bab-ı Meşihat",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Padişahların erkek çocuklarının sünnet, kızlarının veya kız kardeşlerinin evlenme düğünlerinde yapılan törenlere verilen ad aşağıdakilerden hangisidir?",
@@ -8989,7 +9006,7 @@
     ],
     "answer": "Sur-ı Hümayun",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı Devleti'nde kapıkulu askeri yetiştirmek üzere uygulanan Devşirme Kanununu açıklayan ifadedir?",
@@ -9001,7 +9018,7 @@
     ],
     "answer": "Osmanlı tebaası Hristiyan çocuklarından toplanırdı.",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı sarayında devlet yönetimine dair yapılan törenler arasında değildir?",
@@ -9013,7 +9030,7 @@
     ],
     "answer": "Bayramlaşma",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "XVI. asrın ikinci yarısından itibaren ortaya çıkan, minyatürde sade zemin ve anlatımla gerçekçiliğin yansıtıldığı klasik üslûbun en önemli ustası kimdir?",
@@ -9025,7 +9042,7 @@
     ],
     "answer": "Nakkaş Osman",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde protokol gereği yapılan bütün merasimlerin ve harcamalarının kayıt edildiği defterlere verilen ad aşağıdakilerden hangisidir?",
@@ -9037,7 +9054,7 @@
     ],
     "answer": "Teşrifat",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde \"hanedanın en yaşlı ve aklı başında üyesinin tahta çıkması\" usulü hangi tarihten itibaren uygulanmaya başlanmıştır?",
@@ -9049,7 +9066,7 @@
     ],
     "answer": "1617",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde veziriazamların seferde bulundukları zaman merkezdeki işlerin yürütülmesini sağlamak üzere yerlerine bıraktıkları vekil aşağıdakilerden hangisidir?",
@@ -9061,7 +9078,7 @@
     ],
     "answer": "Sadaret Kaymakamı",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Tımarlı sipahilerin her türlü masrafı kendilerine ait olmak üzere yetiştirmek zorunda oldukları askerlere verilen ad aşağıdakilerden hangisidir?",
@@ -9073,7 +9090,7 @@
     ],
     "answer": "Cebelü",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde bilinen ilk surre alayı, hangi padişah zamanında ve nereden gönderildi? (Soru iptal edilmiştir)",
@@ -9085,7 +9102,7 @@
     ],
     "answer": "Yıldırım Bayezid Han - Edirne",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde ilmiye mensuplarının kullandığı yazı türü aşağıdakilerden hangisidir?",
@@ -9097,7 +9114,7 @@
     ],
     "answer": "Talik",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Divan toplantılarının yapılmasının ardından alınan kararların padişaha sunulduğu mekâna verilen isim aşağıdakilerden hangisidir?",
@@ -9109,7 +9126,7 @@
     ],
     "answer": "Arz Odası",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı sarayında, bed'-i Besmele töreni hangi amaçla yapılır?",
@@ -9121,7 +9138,7 @@
     ],
     "answer": "Eğitime başlama",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Kara Harp Okulu'nun başlangıcı olarak kabul edilen Mühendishane-i Berri-i Hümayun kalıcı olarak hangi tarihte faaliyete geçmiştir?",
@@ -9133,7 +9150,7 @@
     ],
     "answer": "1795",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı Devleti'nde yazma eserler dışında tezhip kullanılan yerlerden biri değildir?",
@@ -9145,7 +9162,7 @@
     ],
     "answer": "Gravürler",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Resmî olarak ilk surre gönderimi hangi padişah döneminde başlamıştır?",
@@ -9157,7 +9174,7 @@
     ],
     "answer": "Yavuz Sultan Selim",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı hareminde padişahın en yakın hizmetini gören kadın görevlilerden biri değildir?",
@@ -9169,7 +9186,7 @@
     ],
     "answer": "Çaşnigir Usta",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Medrese sisteminde eğitimini tamamladıktan sonra icazet alarak devletin eğitim, hukuk, merkezi bürokrasi, müftülük ve diğer dinî hizmetlerinde görev yapan Müslümanların oluşturduğu meslek grubuna verilen ad aşağıdakilerden hangisidir?",
@@ -9181,7 +9198,7 @@
     ],
     "answer": "İlmiye",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde XVIII. yüzyıldan itibaren sık sık uygulanmaya başlayan padişah ve hareminin farklı saraylarda yaz aylarını geçirmelerine verilen ad aşağıdakilerden hangisidir?",
@@ -9193,7 +9210,7 @@
     ],
     "answer": "Göç-i Hümayun",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde Surre-i Hümayun töreninin düzenleyicisi hangi görevlidir?",
@@ -9205,7 +9222,7 @@
     ],
     "answer": "Darüssaade Ağası",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Başlangıçta seferlerde orduyu komuta eden Osmanlı padişahları daha sonraları vekil olarak hangi devlet görevlisini \"serdar-ı ekrem\" sıfatıyla görevlendirmişlerdir?",
@@ -9217,7 +9234,7 @@
     ],
     "answer": "Sadrazam",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlılarda ölen padişahın cenaze merasimi ile yeni padişahın tahta cülusu genellikle aynı gün gerçekleşirdi. Böyle durumlarda hangi tören önce yapılırdı?",
@@ -9229,7 +9246,7 @@
     ],
     "answer": "Cülus",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı eyalet sisteminde askerî ve idari yönden temel birim kabul edilmiştir?",
@@ -9241,7 +9258,7 @@
     ],
     "answer": "Sancak",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İlk Acemi Ocağı hangi hükümdar döneminde ve nerede kurulmuştur?",
@@ -9253,7 +9270,7 @@
     ],
     "answer": "I. Murad - Gelibolu",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı ordusunun öncü piyade birliklerine verilen addır?",
@@ -9265,7 +9282,7 @@
     ],
     "answer": "Azep",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı eyaletlerinin en kalabalık askeri sınıfını oluşturan birim aşağıdakilerden hangisidir?",
@@ -9277,7 +9294,7 @@
     ],
     "answer": "Tımarlı sipahiler",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Nakibüleşrafların seyyid ve şerifleri tespit ederek onlara tanınan ayrıcalıklardan istifade etmeleri için düzenledikleri belgeye verilen ad aşağıdakilerden hangisidir?",
@@ -9289,7 +9306,7 @@
     ],
     "answer": "Siyadet hücceti",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Kılıç kuşanma merasiminin yapılması için hayırlı gün ve saati tespit eden görevliye verilen ad aşağıdakilerden hangisidir?",
@@ -9301,7 +9318,7 @@
     ],
     "answer": "Müneccimbaşı",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Yeniçeri Ocağı hangi padişahın hükümranlığı sırasında kurulmuştur?",
@@ -9313,7 +9330,7 @@
     ],
     "answer": "I. Murad",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Mucidinin Matrakçı Nasuh olduğu ileri sürülen ve ferman, berat gibi padişaha ait belgelerle mühimme, ahkam ve şikâyet defterlerinde kullanılan yazı türü hangisidir?",
@@ -9325,7 +9342,7 @@
     ],
     "answer": "Divani",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Kaptanpaşa (Cezâyir-i Bahr-i Sefid) eyaletine bağlı sancakların idarecilerine sancak beyi yerine kullanılan ifade aşağıdakilerden hangisidir?",
@@ -9337,7 +9354,7 @@
     ],
     "answer": "Derya beyi",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdaki törenlerden hangisinde halk şikâyetlerini doğrudan padişaha ulaştırabilmektedir?",
@@ -9349,7 +9366,7 @@
     ],
     "answer": "Cuma Selamlığı",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Kılıç kuşanma merasiminin yapıldığı yer aşağıdakilerden hangisidir?",
@@ -9361,7 +9378,7 @@
     ],
     "answer": "Eyüp Sultan Türbesi",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi sarayda gerçekleşen dinî içerikli törenlerden değildir?",
@@ -9373,7 +9390,7 @@
     ],
     "answer": "Kılıç Kuşanma",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Nizam-ı Cedid ordusu hangi padişah tarafından kurulmuştur?",
@@ -9385,7 +9402,7 @@
     ],
     "answer": "III. Selim",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Mahmut'un saltanatının ilk yıllarında Alemdar Mustafa Paşa'nın sadrazamlığı döneminde kurulan ancak kısa bir süre sonra lağvedilen ordu aşağıdakilerden hangisidir?",
@@ -9397,7 +9414,7 @@
     ],
     "answer": "Sekban-ı Cedid",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nde padişahlar tahta çıktığında anneleri mehd-i ulya-yı saltanat tabirine mazhar olur ve ..... merasimi ile Eski Saray'dan Topkapı Sarayı'na getirilirdi. Yukarıdaki boşluğa uygun gelecek ifade aşağıdakilerden hangisidir?",
@@ -9409,7 +9426,7 @@
     ],
     "answer": "Valide Alayı",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Divan toplantılarına katılıp ayakta hizmet gören vazifeliler arasında değildir?",
@@ -9421,7 +9438,7 @@
     ],
     "answer": "Nişancı",
     "hint": "Osmanlı Teşkilat ve Kültür Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Teşkilat ve Kültür Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Belçika Kralı II. Leopold'ün Henry Morton Stanley'i Kongo havzasına göndermesinin asıl amacı aşağıdakilerden hangisidir?",
@@ -9433,7 +9450,7 @@
     ],
     "answer": "Kongo Nehri ve çevresinde hakimiyet tesis ettirmek",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi 1857 Hindistan Bağımsızlık Savaşı'nın yakın sebebidir?",
@@ -9445,7 +9462,7 @@
     ],
     "answer": "Hintli sipahi askerlerine inek yağı kullanılan kartuşlar verilmesi",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "20. yüzyılın hemen başında Kongo'nun ihracatında ilk sırada yer alan ürün aşağıdakilerden hangisidir?",
@@ -9457,7 +9474,7 @@
     ],
     "answer": "Kauçuk",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "19. yüzyılın ortalarında Hollanda'nın ticari tekelinde bulunan Japonya'nın, diğer devletlerin ticaretine açılması için ilk somut adım hangi devletten gelmiştir?",
@@ -9469,7 +9486,7 @@
     ],
     "answer": "ABD",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdaki devletlerden hangisi Hindistan ve Doğu Asya ile ticaretini, kurduğu bir şirket üzerinden yürütmemiştir?",
@@ -9481,7 +9498,7 @@
     ],
     "answer": "İspanya",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Hollandalı tüccarlar tarafından 1602'de kurulan Birleşik Doğu Hindistan Şirketi için aşağıdakilerden hangisi söylenemez?",
@@ -9493,7 +9510,7 @@
     ],
     "answer": "Güney Amerika'dan Macellan Boğazı'na kadar olan bölgede ticaret yapma tekeli vardı.",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Kuzey Amerika'daki On Üç Koloni'nin İngiltere Krallığının uygulamaya koyduğu yeni vergilere yönelik itirazlarının gerekçelerinden biridir?",
@@ -9505,7 +9522,7 @@
     ],
     "answer": "İngiliz parlamentosunda temsil edilmemeleri",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Paris merkezli Société de Géographie (Coğrafya Derneği) 1871 yılı sonrasında Fransa'nın koloni topraklarının genişletilmesi için çalışma kararını kamuoyuna aşağıdaki hangi ifadeyle takdim etmiştir?",
@@ -9517,7 +9534,7 @@
     ],
     "answer": "Barbarlık karşısında uygarlığın ilerlemesinin sağlanması",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "\"Hristiyanlık, ticaret ve uygarlık\" sloganının savunucusu olan ve ismi Afrika'da köleliğe karşı çıkışıyla özdeşleşen seyyah kimdir?",
@@ -9529,7 +9546,7 @@
     ],
     "answer": "David Livingstone",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı idaresindeki Tunus'u ele geçirmek için mücadele eden sömürgeci iki devlet aşağıdakilerden hangisinde doğru olarak eşleştirilmiştir?",
@@ -9541,7 +9558,7 @@
     ],
     "answer": "Fransa - İtalya",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nin Kuzey ve Orta Afrika'da sömürgeci devletlere karşı yürüttüğü mücadelede tam anlamıyla başarı sağlayamamasının en önemli sebebi aşağıdakilerden hangisidir?",
@@ -9553,7 +9570,7 @@
     ],
     "answer": "Donanma gücünün yetersizliği",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Almanya'nın Doğu Afrika'daki iki sömürgesi Ruanda ve Burundi I. Dünya Savaşı'nda aşağıdaki hangi ülkenin kontrolüne girmiştir?",
@@ -9565,7 +9582,7 @@
     ],
     "answer": "Belçika",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Bugün Tayland sınırlarında azınlık olarak yaşamlarını sürdürmekte olan Patani Müslümanları hangi antlaşma sonucunda bu ülkenin hâkimiyetine bırakılmışlardır?",
@@ -9577,7 +9594,7 @@
     ],
     "answer": "1909 Bankok Antlaşması",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Afrika'ya yönelik Hristiyan misyonerlik faaliyetleri hakkında aşağıdakilerden hangisi yanlıştır?",
@@ -9589,7 +9606,7 @@
     ],
     "answer": "Bölgeye yönelik misyonerlik faaliyetleri 19. yüzyılda başlamıştır.",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Avrupalılarca uzun yıllar altınlarla dolu, zengin bir şehir olarak hayal edilen ancak Fransız seyyah René-Auguste Caillié tarafından yapılan seyahat sonucunda şartlarının oldukça kötü olduğu anlaşılan Afrika şehri aşağıdakilerden hangisidir?",
@@ -9601,7 +9618,7 @@
     ],
     "answer": "Tinbüktü",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Afrika'ya yönelik 19. yüzyılda gerçekleştirilen keşif seyahatlerini önceki dönemdeki benzerlerinden ayıran en önemli husus aşağıdakilerden hangisidir?",
@@ -9613,7 +9630,7 @@
     ],
     "answer": "Sistematik bir çalışmanın ürünü olmaları",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Amerika Birleşik Devletleri Filipinler, Küba ve Porto Riko'yu 19. yüzyılın sonunda aşağıdaki sömürgeci ülkelerden hangisiyle giriştiği savaşta ele geçirmiştir?",
@@ -9625,7 +9642,7 @@
     ],
     "answer": "İspanya",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi sömürgeci tüccarlar tarafından Afrika'nın Atlas Okyanusu kıyılarına verilen isimlerden biri değildir?",
@@ -9637,7 +9654,7 @@
     ],
     "answer": "Kauçuk Sahili",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Daha önce Portekizlilerin müşterisi konumunda olup onlar adına ticaret yapmaktayken, bağımsızlığını elde ettikten sonra Portekiz'in sömürgelerini ele geçiren devlet aşağıdakilerden hangisidir?",
@@ -9649,7 +9666,7 @@
     ],
     "answer": "Hollanda",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "\"Afrika'ya üç keşif seyahati gerçekleştirmiştir. İlk iki seyahatini R. F. Burton'un liderliğinde üçüncü seyahati ise R. F. Burton ile aralarında çeşitli sebeplerden çıkan anlaşmazlıklardan kaynaklanan ve Nil Nehri'nin kaynağı üzerine yoğunlaşan tartışmalar arasında 1860 yılında müstakil olarak yapmıştır.\" Yukarıdaki paragrafta bahsedilen İngiliz seyyah kimdir?",
@@ -9661,7 +9678,7 @@
     ],
     "answer": "John Hanning Speke",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Mısır, Kasım 1876'da ilan edilen Goschen Kararnamesi ile hangi iki devletin mali kontrolüne girmiştir?",
@@ -9673,7 +9690,7 @@
     ],
     "answer": "İngiltere - Fransa",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Avrupalılar tarafından uzun süredir konumu tespit edilmeye çalışılan Nijer Nehri'ne ulaşmayı başaran ve bu geziye dair yazdığı seyahatname ile Avrupa kamuoyunda Afrika'ya yönelik üst düzey bir ilgi oluşturan İskoç seyyah kimdir?",
@@ -9685,7 +9702,7 @@
     ],
     "answer": "Mungo Park",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "18. yüzyılın başlarında Hindistan'da Fransızların ticaret merkezi olarak gelişen şehir aşağıdakilerden hangisidir?",
@@ -9697,7 +9714,7 @@
     ],
     "answer": "Pondicherry",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Hollanda'nın Amerika kıtasında ticari faaliyetlerde bulunmak üzere kurduğu şirket aşağıdakilerden hangisidir?",
@@ -9709,7 +9726,7 @@
     ],
     "answer": "Batı Hindistan Şirketi",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Güneydoğu Asya'da sömürgeciliğe en uzun süre direnen siyasi teşekkül olan Açe 1904 yılında aşağıdaki hangi devlet tarafından ele geçirilmiştir?",
@@ -9721,7 +9738,7 @@
     ],
     "answer": "Hollanda",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "19. yüzyılın sonlarında Çinhindi Yarımadası'nda İngiltere ile Fransa arasında paylaşılmak suretiyle iki sömürgeci gücün yayılma sahaları arasında bir tampon bölge hâline getirilen ülke aşağıdakilerden hangisidir?",
@@ -9733,7 +9750,7 @@
     ],
     "answer": "Tayland (Siam)",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "\"Bir yere göçüp yerleşme\" anlamına gelen \"colonia\" kelimesi hangi dönemden itibaren \"sömürge\" anlamında kullanılmaya başlanmıştır?",
@@ -9745,7 +9762,7 @@
     ],
     "answer": "Roma",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi 19. yüzyılda sömürgeci devletlerin Afrika'da yayılmalarında önemli bir rol oynayan coğrafya dernekleri hakkında söylenemez?",
@@ -9757,7 +9774,7 @@
     ],
     "answer": "Norveç bu dönemde coğrafya derneklerinin en iyi örgütlendiği ülkelerdendir.",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Bugünkü Nijerya'nın batısı ve kuzeyinde ortaya çıkan ve zamanla Batı Afrika'nın en büyük devletlerinden biri konumuna yükselen, 18. yüzyıldan itibaren hanedan çekişmesi nedeniyle zayıflayarak 1888'de İngiliz protektorasına dönüşmüş olan devlet aşağıdakilerden hangisidir?",
@@ -9769,7 +9786,7 @@
     ],
     "answer": "Oyo İmparatorluğu",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti aşağıdaki bölgelerden hangisini Fransızlar tarafından işgal edilme tehlikesi karşısında 1835'te doğrudan merkeze bağlamıştır?",
@@ -9781,7 +9798,7 @@
     ],
     "answer": "Trablusgarp",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Afrika'da sömürge toprağı elde edilmesi yönünde kamuoyundan gelen talep ve faaliyetlerin ilk dönemde, çeşitli gerekçelerle hükümet tarafından ihtiyatla karşılandığı ülke aşağıdakilerden hangisidir?",
@@ -9793,7 +9810,7 @@
     ],
     "answer": "Almanya",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Çin'e karşı Birinci ve İkinci Afyon savaşlarını başlatan devlet aşağıdakilerden hangisidir?",
@@ -9805,7 +9822,7 @@
     ],
     "answer": "İngiltere",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi, 1876 Brüksel Coğrafya Konferansı'nda kurulması kararlaştırılan Uluslararası Afrika Birliği'nin kamuoyuna ilan edilmeyen amacıdır?",
@@ -9817,7 +9834,7 @@
     ],
     "answer": "Bölgede koloniler kurulması",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1854 yılında İngiltere'de Kraliyet Coğrafya Derneği tarafından John Hanning Speke ile birlikte Afrika'nın büyük göllerini keşfetmek üzere görevlendirilmiş, daha sonra aynı kişiyle Afrika'ya diğer bir seyahat daha yapmış, bu ikinci seyahatte Speke ile yaşadığı anlaşmazlık nedeniyle arası açılmış kaşif, haritacı ve oryantalist kimdir?",
@@ -9829,7 +9846,7 @@
     ],
     "answer": "Richard F. Burton",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Amsterdamlı tüccarlar tarafından kurulan Uzak Ülkeler Şirketi (Compagnie van Verre)'nin temel amacı aşağıdakilerden hangisidir?",
@@ -9841,7 +9858,7 @@
     ],
     "answer": "Portekiz'in baharat ticaretindeki tekelini kırmak",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1776 yılında ilan olunan Amerikan Bağımsızlık Bildirgesi hakkında aşağıdakilerden hangisi söylenemez?",
@@ -9853,7 +9870,7 @@
     ],
     "answer": "Köleliğin kaldırılması gerektiği savunulmuştur.",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Portekizli denizci Macellan 1519 yılında çıktığı keşif seyahati sırasında, yerel gruplar arasındaki savaşlara karıştığı hangi ülkede öldürülmüştür?",
@@ -9865,7 +9882,7 @@
     ],
     "answer": "Filipinler",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "16. yüzyılın sonlarında Mindanao'da başlayan ve Moro Savaşları olarak bilinen mücadele hakkında aşağıdakilerden hangisi söylenemez?",
@@ -9877,7 +9894,7 @@
     ],
     "answer": "İspanyolların bölgede kesin üstünlük sağlamasıyla sonuçlanmıştır.",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "II. Leopold Kongosu'nda yerel halk üzerinde kurulan baskı ve işkenceyi ilk fark eden, ardından buna karşı uluslararası ölçekte bir insan hakları mücadelesini örgütleyen kişi kimdir?",
@@ -9889,7 +9906,7 @@
     ],
     "answer": "Edmund Dene Morel",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Afrika'da sömürge elde etmeye çalışan Belçika Kralı II. Leopold tarafından bu konuda çalışmalarda bulunmak üzere istihdam edilen gazeteci aşağıdakilerden hangisidir?",
@@ -9901,7 +9918,7 @@
     ],
     "answer": "Henry Morton Stanley",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Afrika'yı tanımaya yönelik ilk keşif seyahatlerini gerçekleştiren isimlerden James Bruce'un seyahatleri hakkında aşağıdakilerden hangisi yanlıştır?",
@@ -9913,7 +9930,7 @@
     ],
     "answer": "Seyahatleri hakkında aktardığı bilgiler döneminde çabucak benimsenmiştir.",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1511 yılında sömürgeci Portekiz tarafından ortadan kaldırılan Malaka Sultanlığı hakkında aşağıdakilerden hangisi söylenemez?",
@@ -9925,7 +9942,7 @@
     ],
     "answer": "14. yüzyılım ortaları siyasi ve ekonomik olarak en güçlü olduğu dönemdir.",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti 1890 yılında Batı Sahra'yı kendi aralarında bölüşen aşağıdaki hangi iki devlete karşı 30 Ekim 1890 tarihli notasıyla Trablusgarp ve Mısır'daki hakimiyet alanının sınırlarını ilan etmiştir?",
@@ -9937,7 +9954,7 @@
     ],
     "answer": "İngiltere - Fransa",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1418 yılı sonrası Avrupalı keşif seyahatlerinin hedefi hâline gelen Afrika Kıtası oransal olarak en fazla hangi yüzyılda sömürgeleştirilmiştir?",
@@ -9949,7 +9966,7 @@
     ],
     "answer": "19. yüzyıl",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Kuzey Amerika'daki İngiliz kolonilerinin kuruluşu döneminde Avrupa'dan bölgeye yapılan göçlerin sebepleri arasında sayılamaz?",
@@ -9961,7 +9978,7 @@
     ],
     "answer": "Kızılderililerle mücadele",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Tipu Sultan, Hindistan'ın tamamını ele geçirmeye çalışan İngilizlere karşı yürüttüğü mücadelede aşağıdaki devletlerden hangisi ile ittifak yapmıştır?",
@@ -9973,7 +9990,7 @@
     ],
     "answer": "Fransa",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Portekizliler Hint Okyanusu'nda bir çeşit lisans uygulamasına giderek, bölgede ticaret yapan gemilere \"cartaz\" adı verilen belgelerden alma zorunluluğu getirmişlerdir. Portekizliler \"cartaz\" uygulamasıyla aşağıdakilerden hangisinin ticareti üzerinde tekel oluşturmaya çalışmışlardır?",
@@ -9985,7 +10002,7 @@
     ],
     "answer": "Baharat",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti aşağıdaki sömürgeci devletlerden hangisinin işgal tehlikesine karşı Trablusgarp'ı 1835 yılında doğrudan merkeze bağlamıştır?",
@@ -9997,7 +10014,7 @@
     ],
     "answer": "Fransa",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdaki devletlerden hangisi Hindistan ve Doğu Asya ile ticaretini kurduğu bir şirket üzerinden yürütmemiştir?",
@@ -10009,7 +10026,7 @@
     ],
     "answer": "İspanya",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Çin'e karşı gerçekleştirilen Afyon Savaşları hakkında aşağıdakilerden hangisi doğrudur?",
@@ -10021,7 +10038,7 @@
     ],
     "answer": "Savaş sonucunda Avrupalılar Çin'deki ticarî etkilerini genişletmişlerdir.",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Fransa, İngiltere'ye karşı giriştiği aşağıdaki hangi savaş sonucunda Kuzey Amerika'daki sömürgelerini kaybetmiştir?",
@@ -10033,7 +10050,7 @@
     ],
     "answer": "Yedi Yıl Savaşları",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlıların Fransızlar ve diğer Avrupalı güçler ile Afrika'daki Büyük Sahra mücadelesi birkaç döneme ayrılır. Bu dönemlerin her birinin kendisine özel şartları vardır. Osmanlı Devleti'nin Fransa'ya karşı yürüttüğü Büyük Sahra mücadelesinin 1871-1881 arasındaki dönemi hakkında aşağıdakilerden hangisi doğrudur?",
@@ -10045,7 +10062,7 @@
     ],
     "answer": "Sudan'ın ticari açıdan kilit noktası Gat Osmanlı Devleti'nin kontrolüne girmiştir",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Portekiz'de Prens Henri tarafından \"Vila do Infante\" adıyla kurulan denizcilik araştırma merkezinin keşif seferlerini desteklemesinin temel amacı aşağıdakilerden hangisidir?",
@@ -10057,7 +10074,7 @@
     ],
     "answer": "Asya'ya giden bir deniz yolu bulmak",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Hollanda, 26 Mart 1873'te bir ültimatom vererek \"İstanbul'daki halife ile münasebetlerini kesmesini ve İslam'ın sembolü olarak kabul ettikleri hilal ile yıldızı bayrağından çıkarmasını\" aşağıdaki devletlerin hangisinden talep etmiştir?",
@@ -10069,7 +10086,7 @@
     ],
     "answer": "Açe Sultanlığı",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sömürgeciler Afrika kıtasının kıyılarına çok erken tarihlerde ulaşmışlar ancak başta coğrafya kaynaklı olmak üzere çeşitli engellerden dolayı kıtanın iç kesimlerine hemen girememişlerdir. Aşağıdakilerden hangisi bu engeller arasında yer almaz?",
@@ -10081,7 +10098,7 @@
     ],
     "answer": "Nehirlerin debilerinin yetersizliği",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İngiltere'nin 1651 ve ardından 1660 yılında çıkardığı Denizlerde Dolaşım Yasası aşağıdaki hangi devleti hedef almıştır?",
@@ -10093,7 +10110,7 @@
     ],
     "answer": "Hollanda",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sömürgecilerin 19. yüzyılda Afrika'nın içlerine yaptıkları seyahatler hakkında aşağıdakilerden hangisi söylenemez?",
@@ -10105,7 +10122,7 @@
     ],
     "answer": "Seyahatler büyük oranda at sırtında gerçekleştirilmekteydi.",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İngiliz Doğu Hindistan Şirketi aşağıdaki hangi savaşta elde ettiği galibiyet sonucunda Bengal'in tamamına hâkim olmuştur?",
@@ -10117,7 +10134,7 @@
     ],
     "answer": "Plasi (Plassey) Savaşı",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdaki isimlerden hangisi II. Leopold tarafından Kongo'da başvurulan insanlık dışı sömürü yöntemleri ve uygulamalarının ortaya çıkarılması yönünde yayın ve çalışmalar gerçekleştirmemiştir?",
@@ -10129,7 +10146,7 @@
     ],
     "answer": "Henry Morton Stanley",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İngilizler 1667 tarihli Breda Antlaşması ile New Netherland kolonisini hangi ülkeden almıştır?",
@@ -10141,7 +10158,7 @@
     ],
     "answer": "Hollanda",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Dünya üzerindeki sömürge bölgelerinin paylaşılmasına dair aralarında imzalanan antlaşmalara aykırı olarak Portekiz, aşağıdaki hangi ülkenin kendisine bırakılması karşılığında İspanya'nın Filipinler'e yerleşmesine razı olmuştur?",
@@ -10153,7 +10170,7 @@
     ],
     "answer": "Brezilya",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Serbest Kongo Devleti'nin bakır zengini Katanga'yı ele geçirmek için karşı karşıya geldiği şirket aşağıdaki ülkelerden hangisinin koruması altındaydı?",
@@ -10165,7 +10182,7 @@
     ],
     "answer": "İngiltere",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İngiltere Doğu Hindistan Şirketi, Asya'da faaliyet gösteren diğer önemli şirketler gibi sahip olduğu askerî güç sayesinde 1622'de Portekiz'i Hürmüz'de mağlup etmiş ve Hindistan yolunu ele geçirerek bölgede rahatça sefer düzenlemiştir. Yukarıda açıklanan başarısına rağmen İngiltere'nin Doğu Hint Adaları'nda tutunamayıp Hindistan üzerine yoğunlaşmak zorunda kalması aşağıdaki hangi devletle girdiği rekabetin sonucudur?",
@@ -10177,7 +10194,7 @@
     ],
     "answer": "Hollanda",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "19. yüzyılın ortalarında Hollanda'nın ticari tekelinde bulunan Japonya'nın, diğer devletlerin ticaretine açılması için ilk ciddi girişim hangi devlet tarafından yapılmıştır?",
@@ -10189,7 +10206,7 @@
     ],
     "answer": "ABD",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti 19. yüzyılın sonlarında Mısır'ın güneyi ve Sudan'daki topraklarını aşağıdaki hangi iki devlete karşı korumak için ciddi bir diplomatik ve siyasi mücadele sergilemiştir?",
@@ -10201,7 +10218,7 @@
     ],
     "answer": "İngiltere - İtalya",
     "hint": "Sömürgecilik Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Sömürgecilik Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1856 yılından itibaren modern protokol kurallarının uygulandığı Dolmabahçe Sarayı'nda elçi kabulleri hangi salonda yapılmaktaydı?",
@@ -10213,7 +10230,7 @@
     ],
     "answer": "Muayene Salonu",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'nın kuruluş döneminde dış politika Padişah, Sadrazam ve Divan-ı Hümayun ekseninde oluşturmuştur. Klasik dönemde Divanın işleyişinde önemli görevlerden biri ..... idi. Yukarıda verilen boşluğa aşağıdakilerden hangisi getirilmelidir?",
@@ -10225,7 +10242,7 @@
     ],
     "answer": "Nişancı",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Yavuz Sultan Selim'in 1516'da Memluk Devleti'nin ortadan kaldırılmasıyla, Mekke ve Medine'nin yer aldığı Hicaz bölgesi Osmanlı topraklarına katıldı. Bundan böyle Osmanlı Padişahları, uzun vadede Osmanlı Diplomasi anlayışını da etkileyecek olan aşağıdaki hangi unvanı kullanmaya başladılar?",
@@ -10237,7 +10254,7 @@
     ],
     "answer": "Halife",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İlk Londra daimi elçisi olan Yusuf Agah Efendi'nin Sırkatibi Mahmut Raif Efendi tarafından kaleme alınan sefaretname, Türkçe dışındaki hangi dille yazılmıştır?",
@@ -10249,7 +10266,7 @@
     ],
     "answer": "Fransızca",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan III. Selim reformları kapsamında Avrupa'nın daimi elçiliklerin açılması sonrası Paris sefiri olarak 1797'de göreve başlayan Moralı Esseyyit Ali Efendi'nin karşılaştığı ilk siyasi ve diplomatik kriz hangisi olmuştur?",
@@ -10261,7 +10278,7 @@
     ],
     "answer": "Fransa'nın Mısır'ı işgali",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Türk-Amerikan diplomatik ilişkilerinin resmiyet kazandığı 7 Mayıs 1830 tarihli Ticaret Antlaşmasındaki silah yardımına dair gizli maddeler neden uygulanamamıştır?",
@@ -10273,7 +10290,7 @@
     ],
     "answer": "Amerikan senatosunda onaylanmadığı için",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Kırım harbi sonrası 1856 Paris Kongresi'nde hangi stratejik bölgenin tarafsızlaştırılıp silahtan arındırılması kabul edilmiştir?",
@@ -10285,7 +10302,7 @@
     ],
     "answer": "Karadeniz",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1836'da Hariciye Nezareti'nin kuruluşu sonrası Osmanlı elçileri diplomatik yazışmalarda Türkçeden başka hangi dili kullanılmışlardır?",
@@ -10297,7 +10314,7 @@
     ],
     "answer": "Fransızca",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Diplomaside ve dış politikada, her yolu mubah gören politik tutumu anlatan teori ve suçlayıcı sıfat haline gelen kavram hangisidir?",
@@ -10309,7 +10326,7 @@
     ],
     "answer": "Makyavelizm",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Kırım'ın statüsüne dair 21 Mart 1779 tarihinde Rusya ile imzalanan diplomatik metin aşağıdakilerden hangisidir?",
@@ -10321,7 +10338,7 @@
     ],
     "answer": "Aynalıkavak Tenkihnamesi",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1839 Tanzimat Fermanı'nın hazırlanmasında öncü olan diplomat kökenli devlet adamı Mustafa Reşit Paşa o tarihte hangi görevde bulunuyordu?",
@@ -10333,7 +10350,7 @@
     ],
     "answer": "Hariciye Nazırı",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı klasik döneminde elçilik heyetleri, savaş veya barış görüşmeleri yapmak için sınırda buluştuklarında, müzakereler için hangi ortam oluşturuldu?",
@@ -10345,7 +10362,7 @@
     ],
     "answer": "Müzakere çadırı",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İslam tarihinde Hz. Peygamber, mütekabiliyet anlayışı çerçevesinde olmak üzere elçilere ait mallar hakkında hangi uygulamayı gerçekleştirmiştir?",
@@ -10357,7 +10374,7 @@
     ],
     "answer": "Gümrük vergisinden muafiyet",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İlk Paris daimi elçisi Moralı Esseyyit Ali Efendi'nin 1797 tarihli Fransa sefaretnamesinde hangi konu hakkında bilgi verilmemiştir?",
@@ -10369,7 +10386,7 @@
     ],
     "answer": "Metro",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Mahmut dönemi teşrifatında önemli değişimlerden biri elçi kabullerinde ..... uygulamasının başlatılmasıdır? Yukarıda verilen boşluğa aşağıdakilerden hangisi getirilmelidir?",
@@ -10381,7 +10398,7 @@
     ],
     "answer": "silah araması yapılması",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1856 Paris antlaşmasına delege olarak katılan Paris Sefiri Mehmet Cemil Bey, hangi diplomat kökenli devlet adamının oğludur?",
@@ -10393,7 +10410,7 @@
     ],
     "answer": "Mustafa Reşit Paşa",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "II. Meşrutiyet ile birlikte Osmanlı diplomat aileler hakkında hangi karar alınmıştır?",
@@ -10405,7 +10422,7 @@
     ],
     "answer": "Eşlerin görev yerlerine götürülebilmesi",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Türk diplomasi tarihinin önemli simalarından olan Mustafa Reşit Paşa, II. Mahmut'un daimi elçilikleri yeniden açma kararı sonrası 1834'te hangi başkente gönderilmiştir?",
@@ -10417,7 +10434,7 @@
     ],
     "answer": "Paris",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "II. Abdülhamit dönemi dış politikası ve diplomasi uygulamalarında hükümet yerine hangi kurum öne çıkmıştır?",
@@ -10429,7 +10446,7 @@
     ],
     "answer": "Yıldız Sarayı",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "93 Harbine Osmanlı'nın Rusya'ya mağlubiyeti sonrası imzalanan 1878 Ayastefanos Antlaşması'nda hangi sorun ilk defa uluslar arası bir metinde yer almış oldu?",
@@ -10441,7 +10458,7 @@
     ],
     "answer": "Ermeni",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'da II. Meşrutiyet'in ilanı ardından protokol uygulamaları için 1909'da yeniden yapılandırılan ve 1922 yılına kadar faaliyetlerini sürdüren teşrifat kurumu hangisidir?",
@@ -10453,7 +10470,7 @@
     ],
     "answer": "Teşrifat-ı Umumiye Dairesi",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Rusya ile imzalanan 1918 tarihli Brest-Litovsk Antlaşması ile elviye-i selase denilen hangi vilayetler Osmanlı'ya iade edilmiştir?",
@@ -10465,7 +10482,7 @@
     ],
     "answer": "Batum-Ardahan-Kars",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı bir beylik iken komşu ülkelerle ilişki kurulması Divan-ı Hümayun'da karara bağlanmaktaydı. Divan'daki müzakereler sonucu çıkan ve padişahın onayını içeren hangi diplomatik uygulama ile uluslararası ilişkilerin hukuksal zemini oluşturulmaktaydı?",
@@ -10477,7 +10494,7 @@
     ],
     "answer": "İcazet-i Hümayun",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1811 tarihinde İran'a gönderilen Yasincizade Seyyit Abdülvehhap Efendi maiyetindeki Bozoklu Osman Şakir Efendi'nin kaleme aldığı \"Musavver İran Sefaretnâmesi\" adlı eserin hangi ayırt edici özelliği bulunmaktadır?",
@@ -10489,7 +10506,7 @@
     ],
     "answer": "Renkli ve resimli olması",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'nın Ermeni vatandaşlarından olan Gabriel Noradunkyan Efendi, Balkan Savaşları sırasında aşağıdaki hangi diplomatik görevde bulunmuştur?",
@@ -10501,7 +10518,7 @@
     ],
     "answer": "Hariciye Nazırı",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti, I. Dünya Savaşı'na hangi ülke ile imzaladığı 2 Ağustos 1914 tarihli gizli antlaşma sonrası dâhil olmuştur?",
@@ -10513,7 +10530,7 @@
     ],
     "answer": "Almanya",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı diplomasi uygulamasında kara yolu ile gelip Osmanlı sınırından giren elçilik heyetlerini karşılamak üzere aşağıdaki görevlilerden hangisi tayin edilirdi?",
@@ -10525,7 +10542,7 @@
     ],
     "answer": "Mihmandar",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1878 Berlin Antlaşması gereği Osmanlı'ya iade edilen Balkanlar'daki hangi topraklar sayesinde Arnavutluk ile yeniden sınır irtibatı sağlanmıştır?",
@@ -10537,7 +10554,7 @@
     ],
     "answer": "Makedonya",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı vatandaşı gayrimüslimlere yeni haklar veren 1856 Islahat Fermanı, Osmanlı ile hangi ülkelerin diplomatları tarafından müşterek olarak hazırlanmıştır?",
@@ -10549,7 +10566,7 @@
     ],
     "answer": "İngiltere-Fransa",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Avrupa'da 1848 İhtilalleri sürecinde Rusya, Osmanlı Devleti'ne sığınan Macar ve Polonyalı milliyetçilerin teslimini isteyince diplomatik ilişkiler kesilmiş ve ..... başlamıştır. Yukarıda verilen boşluğa aşağıdakilerden hangisi getirilmelidir?",
@@ -10561,7 +10578,7 @@
     ],
     "answer": "Mülteciler Meselesi",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Tanzimat devrinde krize dönüşen Cebel-i Lübnan sorunu, Hariciye Nazırı Keçecizade Fuat Paşa'nın 9 Haziran 1861 tarihli \"Cebel-i Lübnan Nizamnamesi\" ile çözülünce Osmanlı diplomatları hangi idari statü hakkında biraz daha tecrübe sahibi oldular?",
@@ -10573,7 +10590,7 @@
     ],
     "answer": "Özerklik",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Diplomat kökenli devlet adamları Mehmet Emin Ali Paşa ile Keçecizade Fuat Paşa'nın, Avrupalı güçler arasındaki menfaat çatışmalarından yararlanma politikaları hangi amacı sağlamaya yönelikti?",
@@ -10585,7 +10602,7 @@
     ],
     "answer": "Devleti bölünmekten korumak",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İki İslam devleti olan Osmanlı-Safevî mücadelesinde diplomasi önem kazanmıştır. Yavuz Sultan Selim ile rakibi Safevî hükümdarı Şah İsmail arasındaki yazışmalar aşağıdaki hangi dilde yapılmıştır?",
@@ -10597,7 +10614,7 @@
     ],
     "answer": "Türkçe",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı diplomasi geleneğinde \"eman sistemi\", Avrupa devletlerin Osmanlı İmparatorluğu'ndaki elçi ve konsoloslukları ile tüccarının faaliyet alanlarını ve statülerini belirliyordu. Buna göre Osmanlı topraklarına diplomatik bir görevle gelen gayrimüslimler ..... olarak kabul ediliyordu. Yukarıda verilen boşluğa aşağıdakilerden hangisi getirilmelidir?",
@@ -10609,7 +10626,7 @@
     ],
     "answer": "misafir",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti, Mısır Valisi Kavalalı Mehmet Ali Paşa isyanını bastırmak için 1833'te Rusya ile Hünkar İskelesi Antlaşması'nı imzalayınca hangi uluslararası sorun büyümüş ve krize dönüşmüştür?",
@@ -10621,7 +10638,7 @@
     ],
     "answer": "Boğazlar",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı diplomasi tarihinde önemli eşiklerden olan 1699 tarihli Karlofça Antlaşması'nın müzakerelerinde gösterdiği başarı ile reisülküttapların devlet içinde yükselmelerinin önünü açan ve dış politikada ağırlıklarının artmasını sağlayan devlet adamı aşağıdakilerden hangisidir?",
@@ -10633,7 +10650,7 @@
     ],
     "answer": "Rami Mehmet Paşa",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Abdülhamit döneminde 1881 tarihli Saltanat-ı Seniye Şehbenderlerine Dair Nizamname-i Dahili mevzuatı çıkarıldıktan sonra yurt dışına ..... ve ..... şehbender atamaları hızlanmıştır. Yukarıda verilen boşluğa aşağıdakilerden hangileri getirilmelidir?",
@@ -10645,7 +10662,7 @@
     ],
     "answer": "muvazzaf ve fahri",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı sefaretnamelerinde Avrupa şehirlerinin tarihine ışık tutacak bilgiler yer almaktadır. Osmanlı sefaretnameleri incelendiğinde aşağıdaki hangi şehir hakkında bilgi bulunmamaktadır?",
@@ -10657,7 +10674,7 @@
     ],
     "answer": "Tiran",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'da sürekli diplomasiye geçiş sonrası ilk daimi elçi olan Londra Sefiri Yusuf Agâh Efendi'ye 1793'te Sultan III. Selim tarafından İngiliz elçisinin sahip olduğu büyükelçi rütbesinin verilmesiyle diplomaside ilk defa hangi esas uygulanmış oluyordu?",
@@ -10669,7 +10686,7 @@
     ],
     "answer": "Mütekabiliyet",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan Abdülmecit'in 1846 tarihli fermanı ile kurulan merasim ve protokol birimi aşağıdakilerden hangisidir?",
@@ -10681,7 +10698,7 @@
     ],
     "answer": "Hariciye Teşrifatçılığı",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "II. Abdülhamit döneminde Balkan krizinin çözümü amacıyla 5 Nisan 1886'da hangi antlaşma imzalanmıştır?",
@@ -10693,7 +10710,7 @@
     ],
     "answer": "Tophane",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "İslamiyet öncesi dönemde yabancı elçiler Hun hakanının huzuruna nasıl çıkabilirlerdi?",
@@ -10705,7 +10722,7 @@
     ],
     "answer": "Yüzlerini örterek",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı diplomasi tarihi için önemli kaynaklardan biri, Osmanlı vatandaşı olup 1912-1913 yıllarında Hariciye nazırı görevinde bulunan Gabriel Noradunkyan Efendi tarafından Fransızca kaleme alınan \"Recueil D'Actes Internationaux de L'Empire Ottoman\" adlı eserdir. Gabriel Noradunkyan Efendi, Osmanlı'daki hangi millete mensuptur?",
@@ -10717,7 +10734,7 @@
     ],
     "answer": "Ermeni",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'da Sultan II. Mahmut dönemi modern diplomasi adımlarından biri olan Babıâli Tercüme Odası'nın kurulması ..... sonrasında gerçekleşmiştir. Yukarıda verilen boşluğa aşağıdakilerden hangisi getirilmelidir?",
@@ -10729,7 +10746,7 @@
     ],
     "answer": "1821 Rum İsyanı",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti'nin Birinci Dünya Savaşı'na girmesi öncesinde Hariciye Nezareti'nin teşkilatına dair hazırlanan Şubat 1914 tarihli nizamnameye göre, Hariciye Nezareti'nin hangi birimleri arasında işlevsel bağ kurulmuştur?",
@@ -10741,7 +10758,7 @@
     ],
     "answer": "Müdürlük ve Umum Müdürlük",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Türkiye Lozan Antlaşması'nı 1923'te imzalayınca Osmanlı dönemindeki diplomatik temsilciliklerinin ..... bağlanması süreci iki hafta içinde tamamlanmıştır. Yukarıda verilen boşluğa aşağıdakilerden hangisi getirilmelidir?",
@@ -10753,7 +10770,7 @@
     ],
     "answer": "Tedkik-i Tensikat Komisyonuna",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan Abdülaziz döneminde hangi ülke ile ilişkiler geliştirilerek 1862 tarihli Ticaret Antlaşması yapılmıştır?",
@@ -10765,7 +10782,7 @@
     ],
     "answer": "Amerika",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "19. yüzyılda Osmanlı Devleti'nin de dâhil olduğu uluslararası krizlerden biri olan \"Mülteciler Meselesi\" Avrupa'daki hangi gelişme sonrası ortaya çıkmıştır?",
@@ -10777,7 +10794,7 @@
     ],
     "answer": "1848 İhtilalleri",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Kanuni Sultan Süleyman 1536'da hangi ülkeye \"ahidname\" verip destekleyerek Avrupa'daki dengelere müdahale etmiştir?",
@@ -10789,7 +10806,7 @@
     ],
     "answer": "Fransa",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1811'de İran'a gönderilen ve maiyetindeki Bozoklu Osman Şakir Efendi'nin \"Musavver İran Sefaretnâmesi\"ni kaleme aldığı Osmanlı elçisi hangisidir?",
@@ -10801,7 +10818,7 @@
     ],
     "answer": "Yasincizade Seyyit Abdülvehhap Efendi",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı klasik döneminde Babıâli'de yabancı elçilikler ile olan görüşmelere hangi görevli katılırdı?",
@@ -10813,7 +10830,7 @@
     ],
     "answer": "Reisülküttap",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdaki hangi gayrimüslim diplomat Osmanlı hariciyesinde görev yapmıştır? (Soru iptal edildi)",
@@ -10825,7 +10842,7 @@
     ],
     "answer": "Aleksandr Karateodori",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı ve Avrupalı diplomatların uzun süre gündeminde kalan ve Akdeniz'i Kızıldeniz'e bağlayan Süveyş Kanalı hangi padişah döneminde açılmıştır?",
@@ -10837,7 +10854,7 @@
     ],
     "answer": "Abdülaziz",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi 1648 Westphalia Antlaşması sonrası Avrupa'da uluslararası ilişkileri ve diplomasiyi etkileyen kavramlardan biri olmuştur?",
@@ -10849,7 +10866,7 @@
     ],
     "answer": "Güç dengesi",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "III. Selim'in diplomasi reformları kapsamında 1797'de personel yapısını düzenlemek amacıyla hangi nizamname çıkarılmıştır?",
@@ -10861,7 +10878,7 @@
     ],
     "answer": "Kalem",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "II. Abdülhamit döneminde \"Elviye-i Selase\" olarak adlandırılan Selanik-Manastır-Kosova vilayetlerindeki olaylar nedeniyle hangi uluslararası sorun ortaya çıkmıştır?",
@@ -10873,7 +10890,7 @@
     ],
     "answer": "Makedonya",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan II. Mahmut dönemi teşrifatında önemli değişimlerden biri elçi kabullerinde ..... uygulamasının başlatılmasıdır. Yukarıda verilen boşluğa aşağıdakilerden hangisi getirilmelidir?",
@@ -10885,7 +10902,7 @@
     ],
     "answer": "silah aranması yapılması",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Osmanlı'nın son dönemlerinde merkez teşkilatından ayrı olarak teşrifat görevlisi bulunduran kurumlardan biridir?",
@@ -10897,7 +10914,7 @@
     ],
     "answer": "Bahriye",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Türk Boğazlarının uluslararası statüsüne dair imzalanan 1841 Londra Boğazlar Antlaşması'na göre Boğazlar hakkında hangi tarihi karar kabul edilmiştir?",
@@ -10909,7 +10926,7 @@
     ],
     "answer": "Boğazlar'ın bütün gemilere kapatılması",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı klasik devrinde İran Türkistan hanlıkları, Hindistan ve Fas gibi Müslüman ülkelere hangi sınıfa mensup elçiler gönderilmekteydi?",
@@ -10921,7 +10938,7 @@
     ],
     "answer": "İlmiye",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Reisülküttap ve ona bağlı kâtiplerin merkez bürokrasisindeki önemleri ve ağırlıkları, 17. yüzyıl ortalarındaki hangi gelişme sonrası artmıştır?",
@@ -10933,7 +10950,7 @@
     ],
     "answer": "Sadrazamın ikamet yerinin Paşa Kapısı olmasıyla",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Kırım Harbi ve 1856 Paris Antlaşması sürecinde Avrupa ile gelişen ilişkiler sonrası yeni açılan elçiliklerden biri değildir?",
@@ -10945,7 +10962,7 @@
     ],
     "answer": "Sofya",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "1877-1878 Osmanlı-Rus Harbi sonrasında imzalanan 1878 tarihli Ayastefanos Antlaşması ile hangi sorun ilk defa uluslararası bir metinde yer almış oldu?",
@@ -10957,7 +10974,7 @@
     ],
     "answer": "Ermeniler",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Aşağıdakilerden hangisi Sultan III. Selim döneminde modern diplomasisinin gelişinde büyük pay sahibi olan Mehmet Raşit Efendi'nin girişimleri ile uygulanmaya başlanan yeniliklerden biridir?",
@@ -10969,7 +10986,7 @@
     ],
     "answer": "Elçilere tayınat usulünün kaldırılması",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Yunanistan'a bağımsızlığını veren 3 Şubat 1830 tarihli Londra Antlaşması'na \"kurucu devletler (protecting power)\" statüsünde imza atan Avrupa ülkeleri hangileridir?",
@@ -10981,7 +10998,7 @@
     ],
     "answer": "İngiltere-Fransa-Rusya",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı diplomasisinde Avrupa ile uyumun sağladığı Kırım Harbi (1853-1856) döneminde Hariciye Nezareti'nde hangi milletten memurların sayısında artış olmuştur?",
@@ -10993,7 +11010,7 @@
     ],
     "answer": "Ermeni",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Sultan IV. Murat döneminde İran ile imzalanan ve Doğu sınırlarının belirlendiği 1639 tarihli antlaşma hangisidir?",
@@ -11005,7 +11022,7 @@
     ],
     "answer": "Kasr-ı Şirin Antlaşması",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Alman İmparatoru II. Wilhelm ve eşinin 1889 tarihindeki İstanbul seyahatinde aşağıdaki hangi tarihî mekâna protokol ziyareti yapılmamıştır?",
@@ -11017,7 +11034,7 @@
     ],
     "answer": "Beyoğlu Protestan Kilisesi",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı Devleti, Birinci Dünya Savaşı başladıktan sonra 1914 tarihinde hangi önemli kararı almış ise de bunu uygulayamamıştır?",
@@ -11029,7 +11046,7 @@
     ],
     "answer": "Kapitülasyonların kaldırılması",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'da Hariciye Nezareti'nin 1836'da ilk kuruluşu sonrasında Osmanlı elçileri diplomatik yazışmalarında Türkçeden başka hangi dili yaygın olarak kullanmışlardır?",
@@ -11041,7 +11058,7 @@
     ],
     "answer": "Fransızca",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı diplomasi tarihinin birincil kaynaklarından biri olan Sefaretnameler, genelde sefirler (elçiler) tarafından değil, bunların maiyetlerinde yer almış olan aşağıdaki hangi görevliler tarafından kaleme alınmıştır?",
@@ -11053,7 +11070,7 @@
     ],
     "answer": "Sırkâtipleri",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı klasik döneminde Topkapı Sarayı'ndaki Alay Köşkü hangi diplomatik amaç için kullanılmaktaydı?",
@@ -11065,7 +11082,7 @@
     ],
     "answer": "Sultanın elçilik heyetlerini izlemesi",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Diplomasi tarihi bakımından önemli olan ve Türk Tarih Kurumu (TTK) tarafından basılan \"Osmanlı Sefirleri ve Sefaretnâmeleri\" adlı eserin yazarı kimdir?",
@@ -11077,7 +11094,7 @@
     ],
     "answer": "Faik Reşit Unat",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "Osmanlı'da Hariciye Teşrifatçılığı 1846'da kurulduktan sonra büyükelçi statüsünde olmak üzere ilk protokol 1847'de İstanbul'a gelen hangi büyükelçiliğe uygulanmıştır?",
@@ -11089,7 +11106,7 @@
     ],
     "answer": "Papalık",
     "hint": "Osmanlı Diplomasi Tarihi dersi kapsamındaki temel tarihsel gelişmeye odaklanın.",
-    "category": "Osmanlı Diplomasi Tarihi"
+    "category": "AUZEF"
   },
   {
     "q": "My sister always tells the truth and never lies. She is very ----.",
@@ -12291,24 +12308,7 @@
     "hint": "Plüton 2006 yılında cüce gezegen (dwarf planet) sınıfına alındı.",
     "category": "İngilizce (7. Sınıf)"
   }
-];
-  document.getElementById("poolCountBadge").textContent = `Havuz: ${QUESTION_BANK.length} Soru`;
-
-  // --- HER YARIŞMADA FARKLI SORULAR (TEKRARSIZ HAVUZ YÖNETİMİ) ---
-  const SEEN_STORAGE_KEY = "maraton_seen_questions_v1";
-
-  function getSeenSet() {
-    try {
-      return new Set(JSON.parse(localStorage.getItem(SEEN_STORAGE_KEY) || "[]"));
-    } catch (e) {
-      return new Set();
-    }
-  }
-
-  function markQuestionsAsSeen(questionsArr) {
-    try {
-      const seen = getSeenSet();
-      questionsArr.forEach(item => {
+]r.forEach(item => {
         if (item && item.q) seen.add(item.q);
       });
       localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(Array.from(seen)));
@@ -12324,12 +12324,7 @@
 
   const ALL_HISTORY_CATS = new Set([
     "Tarih",
-    "20. Yüzyılda Gayrimüslimler",
-    "Osmanlı Tarihi (1789-1908)",
-    "Osmanlı İktisat Tarihi",
-    "Osmanlı Teşkilat ve Kültür Tarihi",
-    "Sömürgecilik Tarihi",
-    "Osmanlı Diplomasi Tarihi"
+    "AUZEF"
   ]);
 
   function filterQuestionsByCategory(cat) {
