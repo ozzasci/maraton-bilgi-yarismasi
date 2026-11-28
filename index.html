@@ -1207,28 +1207,6 @@
       "10000"
     ],
     "answer": "5000",
-    "hint": "Beş bin sınırın[
-  {
-    "q": "Denizin dalgasız ve durgun olma hali nasıl tanımlanır?",
-    "options": [
-      "Çarşaf gibi",
-      "Süt liman",
-      "Ayna gibi",
-      "Cam gibi"
-    ],
-    "answer": "Çarşaf gibi",
-    "hint": "Yatağa serilen düz örtüye benzetilir.",
-    "category": "Genel Kültür"
-  },
-  {
-    "q": "Yeni belediye olacak bir beldenin nüfusu en az kaç kişi olmalıdır?",
-    "options": [
-      "3000",
-      "5000",
-      "7500",
-      "10000"
-    ],
-    "answer": "5000",
     "hint": "Beş bin sınırının altındaki yerleşimler köy statüsündedir.",
     "category": "Genel Kültür"
   },
@@ -12308,7 +12286,24 @@
     "hint": "Plüton 2006 yılında cüce gezegen (dwarf planet) sınıfına alındı.",
     "category": "İngilizce (7. Sınıf)"
   }
-]r.forEach(item => {
+];
+  document.getElementById("poolCountBadge").textContent = `Havuz: ${QUESTION_BANK.length} Soru`;
+
+  // --- HER YARIŞMADA FARKLI SORULAR (TEKRARSIZ HAVUZ YÖNETİMİ) ---
+  const SEEN_STORAGE_KEY = "maraton_seen_questions_v1";
+
+  function getSeenSet() {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(SEEN_STORAGE_KEY) || "[]"));
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function markQuestionsAsSeen(questionsArr) {
+    try {
+      const seen = getSeenSet();
+      questionsArr.forEach(item => {
         if (item && item.q) seen.add(item.q);
       });
       localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(Array.from(seen)));
@@ -13602,6 +13597,17 @@
   }
 
   startSplashAnimation();
+
+  // Açılış ekranı güvenlik zamanlayıcısı: takılma ihtimaline karşı lobiye otomatik geçiş
+  setTimeout(() => {
+    if (!splashDismissed) {
+      const bar = document.getElementById("splashProgressBar");
+      const status = document.getElementById("splashStatusText");
+      if (bar) bar.style.width = "100%";
+      if (status) status.textContent = "Arena hazır! Başlamak için butona basın.";
+    }
+  }, 1500);
+
 
   function showScreen(id) {
     ["lobbyView", "waitingView", "gameView", "resultView"].forEach(v => {
