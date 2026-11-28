@@ -477,6 +477,67 @@
       color: #f8fafc; cursor: pointer;
     }
 
+  
+    /* --- V12 ÖĞRENME & HATA DEFTERİ & PROFİL ROZET STİLLERİ --- */
+    .learn-card {
+      margin-top: 12px; padding: 13px 15px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(2, 132, 199, 0.1));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      animation: slideFadeIn 0.28s ease;
+    }
+    .learn-card.wrong-note {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.11), rgba(245, 158, 11, 0.1));
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .learn-card-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-weight: 800; font-size: 0.9rem; margin-bottom: 6px; color: var(--text);
+    }
+    .learn-card-body {
+      font-size: 0.88rem; line-height: 1.5; color: var(--muted); margin-bottom: 10px;
+    }
+    .next-q-btn {
+      width: 100%; padding: 10px 14px; font-size: 0.95rem; font-weight: 800;
+      border-radius: 10px; background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff; border: none; cursor: pointer;
+    }
+    .wrong-mode-banner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding: 10px 12px; border-radius: 11px; margin-top: 10px;
+      background: rgba(239, 68, 68, 0.09); border: 1px solid rgba(239, 68, 68, 0.28);
+      font-size: 0.85rem;
+    }
+    .btn-wrong-mode {
+      background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff;
+      padding: 7px 12px !important; min-height: 34px !important; font-size: 0.82rem !important;
+      border-radius: 9px !important;
+    }
+    .badges-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 9px; margin: 12px 0;
+    }
+    .ach-badge {
+      padding: 10px; border-radius: 12px; background: var(--card); border: 1px solid var(--border);
+      text-align: center; transition: transform 0.2s;
+    }
+    .ach-badge.locked { opacity: 0.45; filter: grayscale(0.85); }
+    .ach-badge.unlocked {
+      border-color: var(--accent); box-shadow: 0 4px 14px var(--accent-glow);
+    }
+    .ach-badge-icon { font-size: 1.65rem; margin-bottom: 4px; }
+    .ach-badge-title { font-weight: 800; font-size: 0.84rem; color: var(--text); }
+    .ach-badge-desc { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .progress-mini-bar {
+      width: 100%; height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.25);
+      overflow: hidden; margin-top: 5px;
+    }
+    .progress-mini-fill {
+      height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0284c7, #10b981);
+    }
+    .waiting-info-pills {
+      display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px;
+    }
+
   </style>
 </head>
 <body>
@@ -520,6 +581,9 @@
     <button id="installAppBtn" class="btn-install header-btn" onclick="installPWA()">
       📲 <span class="btn-label-mobile-hide">Uygulamayı Kur</span><span class="hidden">Kur</span>
     </button>
+    <button class="btn-outline header-btn" style="border-color:rgba(2,132,199,0.4); color:var(--accent-2);" onclick="openProfileModal()">
+      🎖️ <span class="btn-label-mobile-hide">Karne</span>
+    </button>
     <button class="btn-outline header-btn" style="border-color:rgba(217,119,6,0.4); color:var(--accent-strong);" onclick="openLeaderboardModal()">
       🏆 <span class="btn-label-mobile-hide">Sıralama</span>
     </button>
@@ -545,6 +609,14 @@
     <div class="pool-progress" style="margin-top:12px;">
       <span id="unseenInfoText">Her yarışmada daha önce sorulmamış farklı 15 soru gelir.</span>
       <button class="btn-outline" style="padding:5px 10px; min-height:32px; font-size:0.8rem;" onclick="resetSeenQuestions()">Geçmişi Sıfırla</button>
+    </div>
+
+    <div class="wrong-mode-banner" id="wrongPoolBanner">
+      <span id="wrongCountText">📕 Hata Defteri: Henüz yanlış çözülmüş soru yok.</span>
+      <div style="display:flex; gap:6px;">
+        <button id="startWrongModeBtn" class="btn-wrong-mode hidden" onclick="startWrongReviewGame()">Yanlışlarımı Çöz</button>
+        <button id="clearWrongBtn" class="btn-outline hidden" style="padding:5px 9px; min-height:34px; font-size:0.78rem;" onclick="clearWrongQuestions()">Temizle</button>
+      </div>
     </div>
 
     <div style="display:grid; gap:12px; margin-top:16px;">
@@ -585,7 +657,12 @@
   <!-- BEKLEME ODASI -->
   <div id="waitingView" class="card hidden" style="max-width: 680px; margin: 14px auto;">
     <h2>Oda Kodu: <span id="displayRoomCode" style="color:var(--accent); letter-spacing:2px;"></span></h2>
-    <p style="color:var(--muted);">Arkadaşların bu kodla odaya katılabilir. Seçili Kategori: <strong id="waitingCategoryLabel" style="color:var(--accent-2);">Karma</strong></p>
+    <p style="color:var(--muted);">Arkadaşların bu kodla odaya katılabilir.</p>
+    <div class="waiting-info-pills">
+      <span class="badge cat-badge">📚 Ders / Alan: <strong id="waitingCategoryLabel">Karma</strong></span>
+      <span class="badge" id="waitingPoolCountBadge">🗂️ Havuz: 925 Soru</span>
+      <span class="badge">⏱️ Matematik: 3 dk · Diğer: 20-30 sn</span>
+    </div>
     <div id="waitingPlayersList" style="margin: 14px 0;"></div>
     <small id="waitingRoomStatus" style="display:block; color:var(--accent-2); margin-bottom:10px;"></small>
     <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -619,13 +696,21 @@
       </div>
 
       <div style="font-size:0.88rem; color:var(--muted); margin-bottom:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-        <span>Soru <strong id="qIndexDisplay" style="color:var(--text);">1</strong> / 15</span>
+        <span>Soru <strong id="qIndexDisplay" style="color:var(--text);">1</strong> / <span id="qTotalDisplay">15</span></span>
         <span id="bonusHintLabel" style="color:#d8b4fe; font-weight:700;"></span>
       </div>
       <div class="question-box" id="questionText">Soru yükleniyor...</div>
 
       <div class="options-grid" id="optionsGrid"></div>
       <div id="hintBox" class="hint-box hidden"></div>
+      <div id="learnCard" class="learn-card hidden">
+        <div class="learn-card-header">
+          <span id="learnCardTitle">💡 Bilgi Notu</span>
+          <span id="learnCardCountdown" style="font-size:0.78rem; color:var(--muted);"></span>
+        </div>
+        <div class="learn-card-body" id="learnCardBody"></div>
+        <button class="next-q-btn" id="nextQuestionBtn" onclick="advanceSoloQuestionNow()">Sonraki Soruya Geç ➔</button>
+      </div>
 
       <div class="jokers">
         <span style="font-weight:800; color:var(--accent);">🃏 Joker: <span id="jokerPoolCount">3</span></span>
@@ -726,6 +811,14 @@
 
     <div class="settings-row">
       <div class="settings-row-info">
+        <strong>💓 Son 5 Saniye Gerilim Ritmi</strong>
+        <small id="heartbeatStatusText">Son 5 saniyede kalp atışı uyarısı açık</small>
+      </div>
+      <button id="heartbeatToggleBtn" class="btn-outline header-btn" onclick="toggleHeartbeat()">💓 Açık</button>
+    </div>
+
+    <div class="settings-row">
+      <div class="settings-row-info">
         <strong>🔠 Yazı Boyutu</strong>
         <small id="fontSizeStatusText">Standart (%100)</small>
       </div>
@@ -749,7 +842,30 @@
         <strong>📲 Mobil Uygulama (PWA)</strong>
         <small>Ana ekrana kısayol olarak yükle</small>
       </div>
-      <button class="btn-install header-btn" onclick="closeSettingsModal(); installPWA();">Uygulamayı Kur</button>
+      <button class="btn-install header-btn" onclick="closeSettingsModal();
+      closeProfileModal(); installPWA();">Uygulamayı Kur</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- PROFİL KARNESİ & ROZETLER MODALI -->
+<div id="profileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeProfileModal()">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h2 style="margin:0; color:var(--accent-2); font-size:1.3rem;">🎖️ Başarı Karnesi &amp; Rozetler</h2>
+      <button class="btn-outline header-btn" onclick="closeProfileModal()">Kapat ✕</button>
+    </div>
+    <div id="profileOverviewStats" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-bottom:14px;"></div>
+
+    <h3 style="margin:10px 0 6px; font-size:1.02rem; color:var(--text);">🏅 Kazanılan Rozetler</h3>
+    <div id="achievementsGrid" class="badges-grid"></div>
+
+    <h3 style="margin:14px 0 6px; font-size:1.02rem; color:var(--text);">📊 Ders / Kategori Bazında Başarı Oranları</h3>
+    <div id="categoryMasteryList"></div>
+
+    <div style="margin-top:14px; text-align:right;">
+      <button class="btn-outline header-btn" onclick="resetProfileStats()">İstatistikleri Sıfırla</button>
     </div>
   </div>
 </div>
@@ -809,6 +925,15 @@
 
   // --- WEB AUDIO API SES EFEKTLERİ ---
   let soundEnabled = true;
+  let heartbeatEnabled = true;
+  function toggleHeartbeat() {
+    heartbeatEnabled = !heartbeatEnabled;
+    const btn = document.getElementById("heartbeatToggleBtn");
+    const sub = document.getElementById("heartbeatStatusText");
+    if (btn) btn.textContent = heartbeatEnabled ? "💓 Açık" : "🔇 Kapalı";
+    if (sub) sub.textContent = heartbeatEnabled ? "Son 5 saniyede kalp atışı uyarısı açık" : "Son 5 saniye kalp atışı sesi kapalı";
+    if (heartbeatEnabled) playSFX("heartbeat");
+  }
   let audioCtx = null;
 
   function initAudio() {
@@ -891,6 +1016,12 @@
       playTone(164.81, "sawtooth", 0.28, 0.08, 0.14);
     } else if (kind === "tick") {
       playTone(880, "sine", 0.05, 0.04, 0);
+    } else if (kind === "heartbeat") {
+      if (!heartbeatEnabled) return;
+      // Çift vuruşlu kalp atışı (lub-dub) + hafif gerilim tonu
+      playTone(110, "sine", 0.11, 0.14, 0);
+      playTone(85, "triangle", 0.14, 0.12, 0.14);
+      playTone(660, "sine", 0.04, 0.03, 0);
     }
   }
 
@@ -12248,6 +12379,193 @@
 
   updateUnseenBanner();
 
+
+  // --- HATA DEFTERİ (YANLIŞ SORULAR) & PROFİL İSTATİSTİKLERİ ---
+  const WRONG_STORAGE_KEY = "maraton_wrong_questions_v1";
+  const PROFILE_STORAGE_KEY = "maraton_profile_stats_v1";
+
+  function getWrongQuestions() {
+    try {
+      return JSON.parse(localStorage.getItem(WRONG_STORAGE_KEY) || "[]");
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveWrongQuestions(arr) {
+    try {
+      localStorage.setItem(WRONG_STORAGE_KEY, JSON.stringify(arr));
+      updateWrongPoolBanner();
+    } catch (e) {}
+  }
+
+  function recordWrongQuestion(qObj) {
+    if (!qObj || !qObj.q) return;
+    const list = getWrongQuestions();
+    if (!list.some(x => x.q === qObj.q)) {
+      list.push(qObj);
+      saveWrongQuestions(list);
+    }
+  }
+
+  function removeFromWrongQuestions(qText) {
+    if (!qText) return;
+    const list = getWrongQuestions();
+    const filtered = list.filter(x => x.q !== qText);
+    if (filtered.length !== list.length) {
+      saveWrongQuestions(filtered);
+    }
+  }
+
+  function clearWrongQuestions() {
+    localStorage.removeItem(WRONG_STORAGE_KEY);
+    updateWrongPoolBanner();
+    showFloatingToast("Hata defteri temizlendi!", "baraj-win");
+  }
+
+  function updateWrongPoolBanner() {
+    const list = getWrongQuestions();
+    const txtEl = document.getElementById("wrongCountText");
+    const btnStart = document.getElementById("startWrongModeBtn");
+    const btnClear = document.getElementById("clearWrongBtn");
+    if (!txtEl) return;
+    if (list.length === 0) {
+      txtEl.innerHTML = "📕 Hata Defteri: <strong>0</strong> yanlış soru (Harika gidiyorsun!)";
+      if (btnStart) btnStart.classList.add("hidden");
+      if (btnClear) btnClear.classList.add("hidden");
+    } else {
+      txtEl.innerHTML = `📕 Hata Defteri: <strong>${list.length}</strong> yanlış soru birikti`;
+      if (btnStart) {
+        btnStart.classList.remove("hidden");
+        btnStart.textContent = `Yanlışlarımı Çöz (${Math.min(15, list.length)})`;
+      }
+      if (btnClear) btnClear.classList.remove("hidden");
+    }
+  }
+
+  function startWrongReviewGame() {
+    const list = getWrongQuestions();
+    if (!list.length) {
+      alert("Hata defterinde çözülecek yanlış soru bulunmuyor.");
+      return;
+    }
+    initAudio();
+    state.playerName = document.getElementById("playerName").value.trim() || "Yarışmacı";
+    state.mode = "solo";
+    const picked = shuffle(list).slice(0, 15);
+    const randomBonusIdx = Math.floor(Math.random() * picked.length);
+    resetGameState(picked, randomBonusIdx);
+    state.isWrongReview = true;
+    showScreen("gameView");
+    renderQuestion();
+  }
+
+  function getProfileStats() {
+    try {
+      return JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY) || '{"gamesPlayed":0,"totalAnswered":0,"totalCorrect":0,"bestScore":0,"bonusWins":0,"perfectGames":0,"categories":{}}');
+    } catch (e) {
+      return { gamesPlayed: 0, totalAnswered: 0, totalCorrect: 0, bestScore: 0, bonusWins: 0, perfectGames: 0, categories: {} };
+    }
+  }
+
+  function updateProfileStatsOnAnswer(category, isCorrect) {
+    const prof = getProfileStats();
+    prof.totalAnswered = (prof.totalAnswered || 0) + 1;
+    if (isCorrect) prof.totalCorrect = (prof.totalCorrect || 0) + 1;
+    if (!prof.categories) prof.categories = {};
+    if (!prof.categories[category]) prof.categories[category] = { total: 0, correct: 0 };
+    prof.categories[category].total++;
+    if (isCorrect) prof.categories[category].correct++;
+    try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(prof)); } catch (e) {}
+  }
+
+  function updateProfileStatsOnFinish(score, correctCount, totalQ, gotBonus) {
+    const prof = getProfileStats();
+    prof.gamesPlayed = (prof.gamesPlayed || 0) + 1;
+    if (score > (prof.bestScore || 0)) prof.bestScore = score;
+    if (gotBonus) prof.bonusWins = (prof.bonusWins || 0) + 1;
+    if (correctCount === totalQ && totalQ >= 15) prof.perfectGames = (prof.perfectGames || 0) + 1;
+    try { localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(prof)); } catch (e) {}
+  }
+
+  function resetProfileStats() {
+    localStorage.removeItem(PROFILE_STORAGE_KEY);
+    openProfileModal();
+    showFloatingToast("Karne istatistikleri sıfırlandı!", "baraj-win");
+  }
+
+  function openProfileModal() {
+    const prof = getProfileStats();
+    const acc = prof.totalAnswered > 0 ? Math.round((prof.totalCorrect / prof.totalAnswered) * 100) : 0;
+
+    document.getElementById("profileOverviewStats").innerHTML = `
+      <div class="cat-stat-card" style="text-align:center;">
+        <div style="color:var(--muted); font-size:0.75rem;">Tamamlanan Oyun</div>
+        <div style="font-size:1.25rem; font-weight:900; color:var(--accent-2);">${prof.gamesPlayed || 0}</div>
+      </div>
+      <div class="cat-stat-card" style="text-align:center;">
+        <div style="color:var(--muted); font-size:0.75rem;">Genel Başarı</div>
+        <div style="font-size:1.25rem; font-weight:900; color:var(--success);">%${acc}</div>
+      </div>
+      <div class="cat-stat-card" style="text-align:center;">
+        <div style="color:var(--muted); font-size:0.75rem;">En Yüksek Puan</div>
+        <div style="font-size:1.25rem; font-weight:900; color:var(--accent-strong);">${prof.bestScore || 0}</div>
+      </div>
+    `;
+
+    const mathStats = (prof.categories && prof.categories["Matematik"]) || { total: 0, correct: 0 };
+    const engStats = (prof.categories && prof.categories["İngilizce (7. Sınıf)"]) || { total: 0, correct: 0 };
+    const histCorrect = Object.entries(prof.categories || {})
+      .filter(([k]) => ALL_HISTORY_CATS.has(k))
+      .reduce((sum, [, v]) => sum + (v.correct || 0), 0);
+
+    const badgeDefs = [
+      { icon: "🚀", title: "İlk Maraton", desc: "En az 1 yarışma tamamla", unlocked: (prof.gamesPlayed || 0) >= 1 },
+      { icon: "🛡️", title: "Baraj Avcısı", desc: "500+ puan barajını geç", unlocked: (prof.bestScore || 0) >= 500 },
+      { icon: "🌟", title: "Joker Avcısı", desc: "+500 sürpriz soruyu bil", unlocked: (prof.bonusWins || 0) >= 1 },
+      { icon: "👑", title: "1000 Tam Puan", desc: "1000 ve üzeri puana ulaş", unlocked: (prof.bestScore || 0) >= 1000 },
+      { icon: "🏛️", title: "Tarih Ustası", desc: "Tarih alanlarında 25 doğru", unlocked: histCorrect >= 25 },
+      { icon: "🧮", title: "Matematik Dehası", desc: "10 Matematik problemi çöz", unlocked: mathStats.correct >= 10 },
+      { icon: "🇬🇧", title: "English Star", desc: "15 İngilizce sorusu bil", unlocked: engStats.correct >= 15 },
+      { icon: "💎", title: "Kusursuz Seri", desc: "15/15 tam isabet yap", unlocked: (prof.perfectGames || 0) >= 1 }
+    ];
+
+    document.getElementById("achievementsGrid").innerHTML = badgeDefs.map(b => `
+      <div class="ach-badge ${b.unlocked ? 'unlocked' : 'locked'}">
+        <div class="ach-badge-icon">${b.icon}</div>
+        <div class="ach-badge-title">${b.title}</div>
+        <div class="ach-badge-desc">${b.desc}</div>
+      </div>
+    `).join("");
+
+    const catEntries = Object.entries(prof.categories || {}).sort((a, b) => b[1].total - a[1].total);
+    const catListEl = document.getElementById("categoryMasteryList");
+    if (!catEntries.length) {
+      catListEl.innerHTML = `<p style="color:var(--muted); font-size:0.86rem;">Henüz çözülmüş soru bulunmuyor. Bir yarışma başlattığında ders bazlı karnen burada oluşacak.</p>`;
+    } else {
+      catListEl.innerHTML = catEntries.map(([catName, st]) => {
+        const pct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        return `
+          <div style="padding:9px 11px; border-radius:10px; background:var(--card); border:1px solid var(--border); margin-bottom:7px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700;">
+              <span>${catName}</span>
+              <span style="color:var(--accent-2);">${st.correct} / ${st.total} (%${pct})</span>
+            </div>
+            <div class="progress-mini-bar"><div class="progress-mini-fill" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("profileModal").classList.remove("hidden");
+  }
+
+  function closeProfileModal() {
+    document.getElementById("profileModal").classList.add("hidden");
+  }
+
+  updateWrongPoolBanner();
+
   let latestPlayersMap = {};
 
   let state = {
@@ -12298,6 +12616,7 @@
       closeLeaderboardModal();
       closeHowToModal();
       closeSettingsModal();
+      closeProfileModal();
       return;
     }
     if (document.getElementById("gameView").classList.contains("hidden") || state.answered) return;
@@ -12346,6 +12665,7 @@
     initAudio();
     state.playerName = document.getElementById("playerName").value.trim() || "Yarışmacı";
     state.mode = "solo";
+    state.isWrongReview = false;
     const cat = document.getElementById("categoryFilter").value;
     const randomBonusIdx = Math.floor(Math.random() * 15);
     resetGameState(getUniqueMatchQuestions(cat, 15), randomBonusIdx);
@@ -12495,9 +12815,12 @@
       const data = snap.val();
       if (!data) return;
 
-      const catText = data.category === "ALL" ? "Karma (Tüm Alanlar)" : (data.category || "Karma (Tüm Alanlar)");
+      const catKey = data.category || "ALL";
+      const catText = catKey === "ALL" ? "Karma (Tüm Alanlar)" : (catKey === "TARIH_ALL" ? "Tüm Tarih & AUZEF Dersleri" : catKey);
       const wCatEl = document.getElementById("waitingCategoryLabel");
       if (wCatEl) wCatEl.textContent = catText;
+      const wPoolEl = document.getElementById("waitingPoolCountBadge");
+      if (wPoolEl) wPoolEl.textContent = "🗂️ Havuz: " + filterQuestionsByCategory(catKey).length + " Soru";
 
       latestPlayersMap = data.players || {};
       renderPlayersList(latestPlayersMap);
@@ -12825,7 +13148,9 @@
   function renderStageBar() {
     const bar = document.getElementById("stageBar");
     bar.innerHTML = "";
-    for (let i = 0; i < 15; i++) {
+    const totalSteps = state.questions.length || 15;
+    document.getElementById("stageBar").style.gridTemplateColumns = `repeat(${totalSteps}, 1fr)`;
+    for (let i = 0; i < totalSteps; i++) {
       const div = document.createElement("div");
       div.className = "step";
       if (i === 4 || i === 9 || i === 14) div.classList.add("baraj");
@@ -12868,6 +13193,8 @@
     document.getElementById("categoryBadge").textContent = qObj.category || "Genel Kültür";
     document.getElementById("scoreDisplay").textContent = state.score;
     document.getElementById("qIndexDisplay").textContent = state.currentIndex + 1;
+    const qTotEl = document.getElementById("qTotalDisplay");
+    if (qTotEl) qTotEl.textContent = state.questions.length || 15;
 
     if (isBonusQ) {
       qCard.classList.add("bonus-mode");
@@ -12888,6 +13215,8 @@
     qTextEl.textContent = qObj.q;
 
     document.getElementById("hintBox").classList.add("hidden");
+    document.getElementById("learnCard").classList.add("hidden");
+    if (window.soloAdvanceTimer) { clearTimeout(window.soloAdvanceTimer); window.soloAdvanceTimer = null; }
     document.getElementById("jokerPoolCount").textContent = state.jokers;
 
     document.getElementById("btnJoker50").disabled = state.jokers <= 0 || state.used5050;
@@ -12932,7 +13261,7 @@
 
         if (state.timer <= 5 && state.timer > 0) {
           timerWrap.classList.add("low");
-          playSFX("tick");
+          playSFX("heartbeat");
         }
         if (state.timer <= 0) {
           clearInterval(state.timerInterval);
@@ -13006,19 +13335,50 @@
       showFloatingToast(`Yanlış! Puan Baraja Düştü: ${fallbackBaraj}`, "lose");
     }
 
+    updateProfileStatsOnAnswer(cat, isCorrect);
+    if (isCorrect) {
+      removeFromWrongQuestions(qObj.q);
+    } else {
+      recordWrongQuestion(qObj);
+    }
+
     document.getElementById("scoreDisplay").textContent = state.score;
     document.getElementById("jokerPoolCount").textContent = state.jokers;
     syncPlayerToFirebase(false, true);
 
-    if (state.mode === "solo") {
-      setTimeout(() => {
-        state.currentIndex++;
-        renderQuestion();
-      }, 1600);
+    // Bilgi Notu / Çözüm Özeti Kartını Göster
+    const learnCard = document.getElementById("learnCard");
+    const learnTitle = document.getElementById("learnCardTitle");
+    const learnBody = document.getElementById("learnCardBody");
+    const nextBtn = document.getElementById("nextQuestionBtn");
+    const noteText = qObj.hint || ("Doğru cevap: " + qObj.answer);
+
+    learnCard.classList.remove("hidden", "wrong-note");
+    if (isCorrect) {
+      learnTitle.textContent = "✅ Doğru! · Kısa Bilgi Notu";
     } else {
-      const hintBox = document.getElementById("hintBox");
-      hintBox.textContent = "⏳ Diğer oyuncuların bu soruyu tamamlaması bekleniyor...";
-      hintBox.classList.remove("hidden");
+      learnCard.classList.add("wrong-note");
+      learnTitle.textContent = `❌ Doğru Cevap: ${qObj.answer}`;
+    }
+    learnBody.textContent = noteText;
+
+    if (state.mode === "solo") {
+      nextBtn.classList.remove("hidden");
+      let autoSec = 4;
+      const cdEl = document.getElementById("learnCardCountdown");
+      if (cdEl) cdEl.textContent = `${autoSec} sn sonra otomatik geçilir`;
+      window.soloAdvanceTimer = setInterval(() => {
+        autoSec--;
+        if (autoSec <= 0) {
+          advanceSoloQuestionNow();
+        } else if (cdEl) {
+          cdEl.textContent = `${autoSec} sn sonra otomatik geçilir`;
+        }
+      }, 1000);
+    } else {
+      nextBtn.classList.add("hidden");
+      const cdEl = document.getElementById("learnCardCountdown");
+      if (cdEl) cdEl.textContent = "Diğer oyuncular bekleniyor...";
     }
   }
 
@@ -13063,8 +13423,23 @@
     document.getElementById("btnJokerSkip").disabled = state.jokers <= 0 || state.usedSkip;
   }
 
+  function advanceSoloQuestionNow() {
+    if (window.soloAdvanceTimer) {
+      clearInterval(window.soloAdvanceTimer);
+      window.soloAdvanceTimer = null;
+    }
+    state.currentIndex++;
+    renderQuestion();
+  }
+
   function finishMarathon() {
     clearInterval(state.timerInterval);
+    if (window.soloAdvanceTimer) {
+      clearInterval(window.soloAdvanceTimer);
+      window.soloAdvanceTimer = null;
+    }
+    const totalPlayedQ = state.questions.length || 15;
+    updateProfileStatsOnFinish(state.score, state.correctCount, totalPlayedQ, state.gotBonus);
     if (state.mode === "solo") {
       saveSoloHistory();
     }
@@ -13073,7 +13448,7 @@
     spawnConfetti(140);
     showScreen("resultView");
     document.getElementById("resultSummary").innerHTML =
-      `Tebrikler <strong>${state.playerName}</strong>! Toplam <strong>${state.correctCount} / 15</strong> doğru cevap ile <strong>${state.score} Puan</strong> topladın.`;
+      `Tebrikler <strong>${state.playerName}</strong>! Toplam <strong>${state.correctCount} / ${totalPlayedQ}</strong> doğru cevap ile <strong>${state.score} Puan</strong> topladın.`;
 
     const catGrid = document.getElementById("categorySummaryGrid");
     catGrid.innerHTML = Object.entries(state.categoryStats).map(([cat, st]) => `
