@@ -538,6 +538,54 @@
       display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px;
     }
 
+  
+    /* --- GÖRSEL VE SESLİ SORU BİLEŞENLERİ --- */
+    .media-stage-box {
+      margin: 10px 0 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1.5px dashed rgba(2, 132, 199, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      animation: slideFadeIn 0.3s ease;
+    }
+    .media-audio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.14), rgba(147, 51, 234, 0.12));
+      border: 1px solid rgba(2, 132, 199, 0.35);
+    }
+    .audio-play-btn {
+      background: linear-gradient(135deg, #0284c7, #7e22ce) !important;
+      color: #ffffff !important;
+      padding: 8px 14px !important;
+      min-height: 36px !important;
+      font-size: 0.86rem !important;
+      border-radius: 9px !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .media-type-pill {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(147, 51, 234, 0.14);
+      color: var(--bonus);
+      border: 1px solid rgba(147, 51, 234, 0.35);
+    }
+
   </style>
 </head>
 <body>
@@ -554,7 +602,7 @@
     <div class="splash-pills">
       <span class="splash-pill">🏆 15 Soru · 3 Baraj</span>
       <span class="splash-pill">🌟 +500 Joker</span>
-      <span class="splash-pill">📚 1025 Soru Havuzu</span>
+      <span class="splash-pill">📚 1044 Soru Havuzu</span>
     </div>
     <div class="splash-progress-wrap">
       <div class="splash-progress-bar" id="splashProgressBar"></div>
@@ -623,12 +671,12 @@
       <div class="lobby-inputs" style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
         <input type="text" id="playerName" placeholder="Oyuncu Adın (örn. Oğuz)" />
         <select id="categoryFilter" onchange="updateUnseenBanner()">
-          <option value="ALL">Kategori: Karma (Tüm Alanlar · 1025 Soru)</option>
-          <option value="7. Sınıf">7. Sınıf (Tüm Ortaokul Dersleri · 260 Soru)</option>
-          <option value="AUZEF">AUZEF (Tüm AUZEF Dersleri · 394 Soru)</option>
-          <option value="TARIH_ALL">Tarih: Tüm Tarih &amp; AUZEF Dersleri (494 Soru)</option>
-          <option value="Tarih">Genel Tarih (100 Soru)</option>
-          <option value="Genel Kültür">Genel Kültür (271 Soru)</option>
+          <option value="ALL">Kategori: Karma (Tüm Alanlar · 1044 Soru)</option>
+          <option value="7. Sınıf">7. Sınıf (Tüm Ortaokul Dersleri · 269 Soru)</option>
+          <option value="AUZEF">AUZEF (Tüm AUZEF Dersleri · 397 Soru)</option>
+          <option value="TARIH_ALL">Tarih: Tüm Tarih &amp; AUZEF Dersleri (498 Soru)</option>
+          <option value="Tarih">Genel Tarih (101 Soru)</option>
+          <option value="Genel Kültür">Genel Kültür (277 Soru)</option>
         </select>
       </div>
 
@@ -651,7 +699,7 @@
     <p style="color:var(--muted);">Arkadaşların bu kodla odaya katılabilir.</p>
     <div class="waiting-info-pills">
       <span class="badge cat-badge">📚 Ders / Alan: <strong id="waitingCategoryLabel">Karma</strong></span>
-      <span class="badge" id="waitingPoolCountBadge">🗂️ Havuz: 1025 Soru</span>
+      <span class="badge" id="waitingPoolCountBadge">🗂️ Havuz: 1044 Soru</span>
       <span class="badge">⏱️ Matematik: 3 dk · Diğer: 20-30 sn</span>
     </div>
     <div id="waitingPlayersList" style="margin: 14px 0;"></div>
@@ -673,6 +721,7 @@
           <span class="badge" id="barajLabel">Baraj: 0 P</span>
           <span class="badge cat-badge" id="categoryBadge">Genel Kültür</span>
           <span class="badge bonus-badge hidden" id="bonusQuestionBadge">🌟 JOKER SORU · +500 PUAN!</span>
+          <span class="media-type-pill hidden" id="mediaTypeBadge">🖼️ GÖRSEL SORU</span>
         </div>
         <div style="display:flex; gap:12px; align-items:center;">
           <div>Puan: <strong id="scoreDisplay" style="color:var(--accent); font-size:1.3rem;">0</strong></div>
@@ -691,6 +740,7 @@
         <span id="bonusHintLabel" style="color:#d8b4fe; font-weight:700;"></span>
       </div>
       <div class="question-box" id="questionText">Soru yükleniyor...</div>
+      <div id="mediaStageBox" class="media-stage-box hidden"></div>
 
       <div class="options-grid" id="optionsGrid"></div>
       <div id="hintBox" class="hint-box hidden"></div>
@@ -13496,6 +13546,280 @@
     "answer": "Ürünün eksiklerini tespit edip kullanıcı geri bildirimlerine göre iyileştirir",
     "hint": "7. Sınıf Bilim, Teknoloji ve Tasarım — Tasarım döngüsel ve sürekli gelişen bir süreçtir.",
     "category": "7. Sınıf"
+  },
+  {
+    "q": "Görseldeki algoritma akış şemasında soru işareti (?) ile gösterilen karar verme basamağı hangi geometrik şekille ifade edilir?",
+    "options": [
+      "Eşkenar dörtgen (Baklava dilimi)",
+      "Elips",
+      "Paralelkenar",
+      "Daire"
+    ],
+    "answer": "Eşkenar dörtgen (Baklava dilimi)",
+    "hint": "7. Sınıf Bilim, Teknoloji ve Tasarım — Akış şemalarında Evet/Hayır karar noktaları eşkenar dörtgen ile gösterilir.",
+    "category": "7. Sınıf",
+    "mediaType": "image",
+    "visualSvg": "<svg viewBox=\"0 0 360 155\" width=\"100%\" style=\"max-width:360px; display:block; margin:auto;\">\n      <rect x=\"130\" y=\"6\" width=\"100\" height=\"28\" rx=\"14\" fill=\"#0284c7\" opacity=\"0.2\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n      <text x=\"180\" y=\"24\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\">BAŞLA</text>\n      <line x1=\"180\" y1=\"34\" x2=\"180\" y2=\"52\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n      <polygon points=\"180,52 245,84 180,116 115,84\" fill=\"#f59e0b\" opacity=\"0.22\" stroke=\"#d97706\" stroke-width=\"2.5\"/>\n      <text x=\"180\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"currentColor\">Sayı &gt; 50 ? (?)</text>\n      <line x1=\"245\" y1=\"84\" x2=\"295\" y2=\"84\" stroke=\"#10b981\" stroke-width=\"2\"/>\n      <text x=\"270\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#059669\">Evet</text>\n      <rect x=\"295\" y=\"70\" width=\"56\" height=\"28\" rx=\"4\" fill=\"#10b981\" opacity=\"0.2\" stroke=\"#059669\" stroke-width=\"2\"/>\n      <text x=\"323\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"currentColor\">Geçti</text>\n      <line x1=\"115\" y1=\"84\" x2=\"65\" y2=\"84\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n      <text x=\"90\" y=\"78\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#dc2626\">Hayır</text>\n      <rect x=\"9\" y=\"70\" width=\"56\" height=\"28\" rx=\"4\" fill=\"#ef4444\" opacity=\"0.2\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n      <text x=\"37\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"currentColor\">Kaldı</text>\n    </svg>"
+  },
+  {
+    "q": "Şemada gösterilen basit elektrik devresinde anahtar açık konumdayken ampulün ışık vermemesinin temel sebebi nedir?",
+    "options": [
+      "Devre tamamlanmadığı için elektrik akımı geçmez",
+      "Pil ters bağlanmıştır",
+      "Ampul patlamıştır",
+      "Direnç çok yüksektir"
+    ],
+    "answer": "Devre tamamlanmadığı için elektrik akımı geçmez",
+    "hint": "7. Sınıf Fen & Teknoloji — Açık anahtar devredeki iletken yolu keser ve kapalı devre oluşmasını engeller.",
+    "category": "7. Sınıf",
+    "mediaType": "image",
+    "visualSvg": "<svg viewBox=\"0 0 340 135\" width=\"100%\" style=\"max-width:340px; display:block; margin:auto;\">\n      <rect x=\"45\" y=\"25\" width=\"250\" height=\"85\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/>\n      <rect x=\"135\" y=\"18\" width=\"70\" height=\"14\" fill=\"var(--panel, #fff)\"/>\n      <circle cx=\"142\" cy=\"25\" r=\"4\" fill=\"#d97706\"/>\n      <circle cx=\"198\" cy=\"25\" r=\"4\" fill=\"#d97706\"/>\n      <line x1=\"142\" y1=\"25\" x2=\"190\" y2=\"8\" stroke=\"#dc2626\" stroke-width=\"3\"/>\n      <text x=\"170\" y=\"44\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Açık Anahtar</text>\n      <rect x=\"35\" y=\"55\" width=\"20\" height=\"26\" fill=\"var(--panel, #fff)\"/>\n      <line x1=\"33\" y1=\"62\" x2=\"57\" y2=\"62\" stroke=\"#0284c7\" stroke-width=\"3.5\"/>\n      <line x1=\"39\" y1=\"74\" x2=\"51\" y2=\"74\" stroke=\"#0284c7\" stroke-width=\"3.5\"/>\n      <text x=\"20\" y=\"72\" font-size=\"11\" font-weight=\"bold\" fill=\"#0284c7\">Pil</text>\n      <circle cx=\"295\" cy=\"68\" r=\"14\" fill=\"#fef08a\" stroke=\"#d97706\" stroke-width=\"2.5\"/>\n      <line x1=\"286\" y1=\"59\" x2=\"304\" y2=\"77\" stroke=\"#d97706\" stroke-width=\"2\"/>\n      <line x1=\"304\" y1=\"59\" x2=\"286\" y2=\"77\" stroke=\"#d97706\" stroke-width=\"2\"/>\n      <text x=\"322\" y=\"72\" font-size=\"11\" font-weight=\"bold\" fill=\"currentColor\">Ampul</text>\n    </svg>"
+  },
+  {
+    "q": "Görseldeki Güneş, Ay ve Dünya diziliminde Ay'ın gölgesinin Dünya üzerine düştüğü bu doğa olayı hangisidir?",
+    "options": [
+      "Güneş Tutulması",
+      "Ay Tutulması",
+      "Mevsim Dönümü",
+      "Gelgit Olayı"
+    ],
+    "answer": "Güneş Tutulması",
+    "hint": "7. Sınıf Fen Bilgisi — Ay, Yeni Ay evresinde Güneş ile Dünya arasına girdiğinde Güneş tutulması gerçekleşir.",
+    "category": "7. Sınıf",
+    "mediaType": "image",
+    "visualSvg": "<svg viewBox=\"0 0 360 120\" width=\"100%\" style=\"max-width:360px; display:block; margin:auto;\">\n      <circle cx=\"52\" cy=\"60\" r=\"34\" fill=\"#f59e0b\" stroke=\"#d97706\" stroke-width=\"2\"/>\n      <text x=\"52\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"currentColor\">Güneş</text>\n      <polygon points=\"86,32 182,53 182,67 86,88\" fill=\"#fbbf24\" opacity=\"0.22\"/>\n      <circle cx=\"182\" cy=\"60\" r=\"10\" fill=\"#64748b\" stroke=\"#334155\" stroke-width=\"2\"/>\n      <text x=\"182\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"currentColor\">Ay</text>\n      <polygon points=\"192,55 292,48 292,72 192,65\" fill=\"#0f172a\" opacity=\"0.35\"/>\n      <circle cx=\"305\" cy=\"60\" r=\"22\" fill=\"#0284c7\" stroke=\"#0369a1\" stroke-width=\"2\"/>\n      <text x=\"305\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"currentColor\">Dünya</text>\n    </svg>"
+  },
+  {
+    "q": "Görseldeki renk çemberinde birbirine tam zıt konumda bulunan Kırmızı ve Yeşil gibi renk çiftlerine tasarımda ne ad verilir?",
+    "options": [
+      "Tamamlayıcı (Zıt) renkler",
+      "Ana renkler",
+      "Soğuk renkler",
+      "Tek renk (Monokrom)"
+    ],
+    "answer": "Tamamlayıcı (Zıt) renkler",
+    "hint": "7. Sınıf Bilim, Teknoloji ve Tasarım — Renk çemberinde karşılıklı duran renkler yüksek kontrast oluşturur.",
+    "category": "7. Sınıf",
+    "mediaType": "image",
+    "visualSvg": "<svg viewBox=\"0 0 320 130\" width=\"100%\" style=\"max-width:320px; display:block; margin:auto;\">\n      <circle cx=\"160\" cy=\"65\" r=\"46\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n      <circle cx=\"160\" cy=\"19\" r=\"15\" fill=\"#ef4444\"/>\n      <text x=\"160\" y=\"23\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\" fill=\"#fff\">Kırmızı</text>\n      <circle cx=\"160\" cy=\"111\" r=\"15\" fill=\"#10b981\"/>\n      <text x=\"160\" y=\"115\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\" fill=\"#fff\">Yeşil</text>\n      <circle cx=\"114\" cy=\"65\" r=\"14\" fill=\"#eab308\"/>\n      <text x=\"114\" y=\"69\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\" fill=\"#0f172a\">Sarı</text>\n      <circle cx=\"206\" cy=\"65\" r=\"14\" fill=\"#8b5cf6\"/>\n      <text x=\"206\" y=\"69\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\" fill=\"#fff\">Mor</text>\n      <line x1=\"160\" y1=\"36\" x2=\"160\" y2=\"94\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n      <line x1=\"130\" y1=\"65\" x2=\"190\" y2=\"65\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"3 2\"/>\n    </svg>"
+  },
+  {
+    "q": "Görseldeki hücre şemasında 'Enerji Santrali (ATP)' olarak işaretlenen organel hangisidir?",
+    "options": [
+      "Mitokondri",
+      "Kloroplast",
+      "Koful",
+      "Ribozom"
+    ],
+    "answer": "Mitokondri",
+    "hint": "7. Sınıf Fen Bilgisi — Kıvrımlı iç zarıyla oksijenli solunum yaparak hücreye enerji üreten organeldir.",
+    "category": "7. Sınıf",
+    "mediaType": "image",
+    "visualSvg": "<svg viewBox=\"0 0 320 120\" width=\"100%\" style=\"max-width:320px; display:block; margin:auto;\">\n      <ellipse cx=\"160\" cy=\"60\" rx=\"95\" ry=\"42\" fill=\"#f59e0b\" opacity=\"0.2\" stroke=\"#d97706\" stroke-width=\"3\"/>\n      <path d=\"M85,60 Q105,30 125,60 T165,60 T205,60 T235,60\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"3\"/>\n      <text x=\"160\" y=\"114\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"currentColor\">ATP Enerji Üretim Merkezi (?)</text>\n    </svg>"
+  },
+  {
+    "q": "Görselde şematik bölümleri (Sere, Beyze, Tuğ, Zülfe) gösterilen ve Osmanlı fermanlarının başında yer alan padişah nişanı hangisidir?",
+    "options": [
+      "Tuğra",
+      "Mühür-i Hümayun",
+      "Sancak-ı Şerif",
+      "Hilat"
+    ],
+    "answer": "Tuğra",
+    "hint": "Osmanlı Diplomatik ve Kültür Tarihi — Padişahın adı, baba adı ve 'el-muzaffer daima' duasını içeren kaligrafik imzadır.",
+    "category": "AUZEF",
+    "mediaType": "image",
+    "visualSvg": "<svg viewBox=\"0 0 340 135\" width=\"100%\" style=\"max-width:340px; display:block; margin:auto;\">\n      <path d=\"M70,95 C50,60 110,45 145,88 C175,112 230,105 275,85\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"3.5\"/>\n      <path d=\"M90,82 C75,55 125,48 150,82\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.5\"/>\n      <line x1=\"155\" y1=\"85\" x2=\"155\" y2=\"22\" stroke=\"#d97706\" stroke-width=\"3\"/>\n      <line x1=\"172\" y1=\"85\" x2=\"172\" y2=\"22\" stroke=\"#d97706\" stroke-width=\"3\"/>\n      <line x1=\"189\" y1=\"85\" x2=\"189\" y2=\"22\" stroke=\"#d97706\" stroke-width=\"3\"/>\n      <path d=\"M155,32 Q195,48 215,65\" fill=\"none\" stroke=\"#7e22ce\" stroke-width=\"2\"/>\n      <text x=\"172\" y=\"15\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#d97706\">Tuğlar</text>\n      <text x=\"68\" y=\"55\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0284c7\">Beyze</text>\n      <text x=\"125\" y=\"114\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"currentColor\">Sere (Kürsü)</text>\n      <text x=\"255\" y=\"106\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#7e22ce\">Hançere</text>\n    </svg>"
+  },
+  {
+    "q": "Görseldeki ticaret ağı şemasında Çin'den başlayıp Orta Asya ve Anadolu üzerinden Avrupa'ya ulaşan tarihi ticaret yolu hangisidir?",
+    "options": [
+      "İpek Yolu",
+      "Baharat Yolu",
+      "Kral Yolu",
+      "Kürk Yolu"
+    ],
+    "answer": "İpek Yolu",
+    "hint": "Tarih — Çin'den başlayarak Semerkant, Tebriz ve İstanbul üzerinden Batı'ya uzanan tarihi kervan yoludur.",
+    "category": "Tarih",
+    "mediaType": "image",
+    "visualSvg": "<svg viewBox=\"0 0 360 120\" width=\"100%\" style=\"max-width:360px; display:block; margin:auto;\">\n      <path d=\"M35,80 Q110,35 180,65 T325,45\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"3.5\" stroke-dasharray=\"6 4\"/>\n      <circle cx=\"35\" cy=\"80\" r=\"7\" fill=\"#dc2626\"/>\n      <text x=\"35\" y=\"102\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"currentColor\">Çin (Şian)</text>\n      <circle cx=\"145\" cy=\"54\" r=\"6\" fill=\"#0284c7\"/>\n      <text x=\"145\" y=\"42\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"currentColor\">Semerkant</text>\n      <circle cx=\"240\" cy=\"62\" r=\"6\" fill=\"#059669\"/>\n      <text x=\"240\" y=\"82\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"currentColor\">İstanbul</text>\n      <circle cx=\"325\" cy=\"45\" r=\"7\" fill=\"#7e22ce\"/>\n      <text x=\"325\" y=\"32\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"currentColor\">Avrupa</text>\n    </svg>"
+  },
+  {
+    "q": "Görselde 1878 Berlin Antlaşması sonrasında Osmanlı Devleti'nden ayrılarak bağımsızlığını ilan eden üç Balkan devleti gösterilmiştir. Soru işareti (?) yerine hangi ülke gelmelidir?",
+    "options": [
+      "Romanya",
+      "Yunanistan",
+      "Arnavutluk",
+      "Bulgaristan"
+    ],
+    "answer": "Romanya",
+    "hint": "AUZEF Osmanlı Tarihi — 1878 Berlin Antlaşması ile Sırbistan, Karadağ ve Romanya bağımsız olmuştur.",
+    "category": "AUZEF",
+    "mediaType": "image",
+    "visualSvg": "<svg viewBox=\"0 0 360 120\" width=\"100%\" style=\"max-width:360px; display:block; margin:auto;\">\n      <rect x=\"85\" y=\"10\" width=\"190\" height=\"28\" rx=\"8\" fill=\"#0284c7\" opacity=\"0.18\" stroke=\"#0284c7\" stroke-width=\"2\"/>\n      <text x=\"180\" y=\"28\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"currentColor\">1878 Berlin Antlaşması</text>\n      <line x1=\"180\" y1=\"38\" x2=\"65\" y2=\"68\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n      <line x1=\"180\" y1=\"38\" x2=\"180\" y2=\"68\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n      <line x1=\"180\" y1=\"38\" x2=\"295\" y2=\"68\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n      <rect x=\"18\" y=\"68\" width=\"94\" height=\"32\" rx=\"8\" fill=\"#10b981\" opacity=\"0.2\" stroke=\"#059669\" stroke-width=\"2\"/>\n      <text x=\"65\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"currentColor\">Sırbistan</text>\n      <rect x=\"133\" y=\"68\" width=\"94\" height=\"32\" rx=\"8\" fill=\"#10b981\" opacity=\"0.2\" stroke=\"#059669\" stroke-width=\"2\"/>\n      <text x=\"180\" y=\"88\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"currentColor\">Karadağ</text>\n      <rect x=\"248\" y=\"68\" width=\"94\" height=\"32\" rx=\"8\" fill=\"#f59e0b\" opacity=\"0.25\" stroke=\"#d97706\" stroke-width=\"2.5\"/>\n      <text x=\"295\" y=\"88\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#d97706\">? (3. Ülke)</text>\n    </svg>"
+  },
+  {
+    "q": "Görseldeki uluslararası trafik işaret levhasının anlamı nedir?",
+    "options": [
+      "Girişi olmayan yol (Taşıt giremez)",
+      "Dur",
+      "Park yapmak yasaktır",
+      "Hız sınırı 50"
+    ],
+    "answer": "Girişi olmayan yol (Taşıt giremez)",
+    "hint": "Genel Kültür — Kırmızı daire içinde yatay beyaz şerit, o yönden taşıt girişinin yasak olduğunu bildirir.",
+    "category": "Genel Kültür",
+    "mediaType": "image",
+    "visualSvg": "<svg viewBox=\"0 0 240 120\" width=\"100%\" style=\"max-width:240px; display:block; margin:auto;\">\n      <circle cx=\"120\" cy=\"60\" r=\"46\" fill=\"#dc2626\" stroke=\"#991b1b\" stroke-width=\"3\"/>\n      <rect x=\"86\" y=\"51\" width=\"68\" height=\"18\" rx=\"3\" fill=\"#ffffff\"/>\n    </svg>"
+  },
+  {
+    "q": "Görseldeki ISO kâğıt boyutu şemasına göre bir adet A3 kâğıdın tam ortadan ikiye bölünmesiyle hangi standart kâğıt boyutu elde edilir?",
+    "options": [
+      "A4",
+      "A2",
+      "A5",
+      "A1"
+    ],
+    "answer": "A4",
+    "hint": "Genel Kültür — ISO 216 standardında A3 kâğıt, iki adet A4 kâğıdın yan yana birleşimine eşittir.",
+    "category": "Genel Kültür",
+    "mediaType": "image",
+    "visualSvg": "<svg viewBox=\"0 0 320 130\" width=\"100%\" style=\"max-width:320px; display:block; margin:auto;\">\n      <rect x=\"60\" y=\"12\" width=\"200\" height=\"106\" rx=\"4\" fill=\"#0284c7\" opacity=\"0.14\" stroke=\"#0284c7\" stroke-width=\"2.5\"/>\n      <line x1=\"160\" y1=\"12\" x2=\"160\" y2=\"118\" stroke=\"#d97706\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/>\n      <text x=\"110\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"currentColor\">?</text>\n      <text x=\"210\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"currentColor\">?</text>\n      <text x=\"160\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#0284c7\">Toplam Alan = A3 Boyutu</text>\n    </svg>"
+  },
+  {
+    "q": "🔊 Sesli İngilizce Dinleme Sorusu: Ses kaydını dinleyin ve konuşmacının saat kaçta uyandığını seçin.",
+    "options": [
+      "07:30",
+      "06:15",
+      "08:00",
+      "09:30"
+    ],
+    "answer": "07:30",
+    "hint": "7. Sınıf İngilizce Dinleme — Metinde 'half past seven' (yedi buçuk) ifadesi geçmektedir.",
+    "category": "7. Sınıf",
+    "mediaType": "audio",
+    "audioLang": "en-US",
+    "audioText": "I usually wake up at half past seven every morning and have breakfast with my family."
+  },
+  {
+    "q": "🔊 Sesli İngilizce Dinleme Sorusu: Dinlediğiniz cümleye göre konuşmacı hafta sonu nereye gitmeyi planlıyor?",
+    "options": [
+      "Müze (Museum)",
+      "Sinema (Cinema)",
+      "Kütüphane (Library)",
+      "Hayvanat bahçesi (Zoo)"
+    ],
+    "answer": "Müze (Museum)",
+    "hint": "7. Sınıf İngilizce Dinleme — 'visit the science museum' (bilim müzesini ziyaret etmek) ifadesi okundu.",
+    "category": "7. Sınıf",
+    "mediaType": "audio",
+    "audioLang": "en-US",
+    "audioText": "Next Saturday, I am going to visit the science museum with my classmates."
+  },
+  {
+    "q": "🔊 Sesli Dinleme Sorusu (7. Sınıf Din Kültürü): Seslendirilen tanımın hangi meleğe ait olduğunu bulunuz.",
+    "options": [
+      "Kiramen Katibin",
+      "İsrafil",
+      "Mikail",
+      "Münker ve Nekir"
+    ],
+    "answer": "Kiramen Katibin",
+    "hint": "7. Sınıf Din Kültürü — İnsanın sağında ve solunda bulunup iyilik ve kötülükleri yazan meleklerdir.",
+    "category": "7. Sınıf",
+    "mediaType": "audio",
+    "audioLang": "tr-TR",
+    "audioText": "İnsanın sağında ve solunda bulunarak dünyada yaptığı iyi ve kötü bütün davranışları kaydeden yazıcı meleklerdir."
+  },
+  {
+    "q": "🔊 Sesli Dinleme Sorusu (7. Sınıf Bilim, Teknoloji ve Tasarım): Seslendirilen kavram aşağıdakilerden hangisidir?",
+    "options": [
+      "Biyomimikri",
+      "Ergonomi",
+      "Patent",
+      "Geri dönüşüm"
+    ],
+    "answer": "Biyomimikri",
+    "hint": "7. Sınıf Bilim, Teknoloji ve Tasarım — Doğadaki canlıların yapılarını taklit ederek tasarım geliştirme bilimidir.",
+    "category": "7. Sınıf",
+    "mediaType": "audio",
+    "audioLang": "tr-TR",
+    "audioText": "Doğadaki canlıların yapı ve işleyişlerinden ilham alarak yeni teknolojiler ve tasarımlar geliştirme bilimine ne ad verilir?"
+  },
+  {
+    "q": "🔊 Sesli Tarihi Metin Sorusu: Dinlediğiniz tarihi ilke hangi belgede yer almaktadır?",
+    "options": [
+      "Amasya Genelgesi",
+      "Lozan Barış Antlaşması",
+      "Sened-i İttifak",
+      "Tanzimat Fermanı"
+    ],
+    "answer": "Amasya Genelgesi",
+    "hint": "Tarih — 22 Haziran 1919 tarihli Amasya Genelgesi'nin en temel maddesidir.",
+    "category": "Tarih",
+    "mediaType": "audio",
+    "audioLang": "tr-TR",
+    "audioText": "Vatanın bütünlüğü, milletin bağımsızlığı tehlikededir. Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır."
+  },
+  {
+    "q": "🔊 Sesli Akademik Tarih Sorusu (AUZEF): Seslendirilen tanımın hangi Osmanlı kurumuna ait olduğunu seçiniz.",
+    "options": [
+      "Enderun Mektebi",
+      "Düyun-ı Umumiye",
+      "Nizamiye Medreseleri",
+      "Darülfünun"
+    ],
+    "answer": "Enderun Mektebi",
+    "hint": "AUZEF Osmanlı Teşkilat Tarihi — Topkapı Sarayı içinde devşirme kökenli seçkin devlet adamlarının yetiştirildiği okuldur.",
+    "category": "AUZEF",
+    "mediaType": "audio",
+    "audioLang": "tr-TR",
+    "audioText": "Devşirme sistemiyle seçilen yetenekli çocukların Topkapı Sarayı içinde eğitilerek üst düzey devlet adamı ve komutan olarak yetiştirildiği saray okuludur."
+  },
+  {
+    "q": "🔊 Sesli Diplomatik Tarih Sorusu (AUZEF): Dinlediğiniz sefaretname hangi Osmanlı elçisi tarafından kaleme alınmıştır?",
+    "options": [
+      "Yirmisekiz Çelebi Mehmed Efendi",
+      "Moralı Esseyyit Ali Efendi",
+      "Yusuf Agah Efendi",
+      "Ahmed Resmi Efendi"
+    ],
+    "answer": "Yirmisekiz Çelebi Mehmed Efendi",
+    "hint": "AUZEF Osmanlı Diplomasi Tarihi — 1720 yılında III. Ahmed tarafından Fransa'ya gönderilen elçidir.",
+    "category": "AUZEF",
+    "mediaType": "audio",
+    "audioLang": "tr-TR",
+    "audioText": "1720 yılında Paris'e elçi olarak gönderilmiş, gözlemlerini kaleme aldığı Fransa Sefaretnamesi ile Osmanlı'nın Batı'ya açılan ilk penceresini oluşturmuştur."
+  },
+  {
+    "q": "🔊 Sesli Müzik & Kültür Sorusu: Çalınan melodiyi dinleyin! Çocuk şarkılarında da geçen bu klasik Fransız halk ezgisinin adı nedir?",
+    "options": [
+      "Daha Dün Annemizin (Ah! Vous dirai-je, maman)",
+      "İzmir Marşı",
+      "Beethoven 5. Senfoni",
+      "Kuğu Gölü"
+    ],
+    "answer": "Daha Dün Annemizin (Ah! Vous dirai-je, maman)",
+    "hint": "Genel Kültür — Mozart'ın üzerine çeşitlemeler yazdığı Do-Do-Sol-Sol-La-La-Sol notalarıyla başlayan ünlü ezgidir.",
+    "category": "Genel Kültür",
+    "mediaType": "audio",
+    "audioMelody": "twinkle"
+  },
+  {
+    "q": "🔊 Sesli Bilmece & Kültür Sorusu: Sesli ipucunu dinleyin ve tarif edilen geleneksel Türk sanatını seçin.",
+    "options": [
+      "Ebru Sanatı",
+      "Hat Sanatı",
+      "Çinicilik",
+      "Minyatür"
+    ],
+    "answer": "Ebru Sanatı",
+    "hint": "Genel Kültür — Kitre ile yoğunlaştırılmış su üzerine toprak boyalar serpilerek kâğıda aktarılan sanattır.",
+    "category": "Genel Kültür",
+    "mediaType": "audio",
+    "audioLang": "tr-TR",
+    "audioText": "Kitre ile yoğunlaştırılmış özel bir suyun yüzeyine at kılı fırçalarla boya serpilip desen oluşturulduktan sonra kâğıda aktarılmasıyla yapılan geleneksel sanatımızdır."
   }
 ];
   document.getElementById("poolCountBadge").textContent = `Havuz: ${QUESTION_BANK.length} Soru`;
@@ -13573,7 +13897,21 @@
       unseen = [...unseen, ...refill];
     }
 
-    const selected = shuffle(unseen).slice(0, count);
+    // Her 15 soruluk yarışmada (normal veya çoklu) 1 ya da 2 adet sesli/görsel soru garanti et
+    const mediaCandidatesUnseen = shuffle(unseen.filter(x => x.mediaType === "image" || x.mediaType === "audio"));
+    const mediaCandidatesAll = shuffle(basePool.filter(x => x.mediaType === "image" || x.mediaType === "audio"));
+    const mediaPool = mediaCandidatesUnseen.length > 0 ? mediaCandidatesUnseen : mediaCandidatesAll;
+
+    const desiredMediaCount = Math.min(mediaPool.length, Math.random() < 0.5 ? 1 : 2);
+    const pickedMedia = mediaPool.slice(0, desiredMediaCount);
+    const pickedMediaSet = new Set(pickedMedia.map(x => x.q));
+
+    const textUnseen = shuffle(unseen.filter(x => !pickedMediaSet.has(x.q)));
+    const textFill = textUnseen.length >= (count - pickedMedia.length)
+      ? textUnseen.slice(0, count - pickedMedia.length)
+      : [...textUnseen, ...shuffle(basePool.filter(x => !pickedMediaSet.has(x.q) && !new Set(textUnseen.map(t => t.q)).has(x.q)))].slice(0, count - pickedMedia.length);
+
+    const selected = shuffle([...pickedMedia, ...textFill]).slice(0, count);
     markQuestionsAsSeen(selected);
     return selected;
   }
@@ -14369,6 +14707,50 @@
     }
   }
 
+
+  function stopQuestionAudio() {
+    try {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (e) {}
+  }
+
+  function playQuestionAudio(qObj) {
+    if (!qObj || qObj.mediaType !== "audio") return;
+    stopQuestionAudio();
+    initAudio();
+
+    if (qObj.audioMelody === "twinkle") {
+      // Do-Do-Sol-Sol-La-La-Sol melodisi (sessiz modda bile kullanıcı butona bastıysa çal)
+      const prevSound = soundEnabled;
+      soundEnabled = true;
+      const seq = [
+        { f: 261.63, d: 0.25, t: 0.00 },
+        { f: 261.63, d: 0.25, t: 0.30 },
+        { f: 392.00, d: 0.25, t: 0.60 },
+        { f: 392.00, d: 0.25, t: 0.90 },
+        { f: 440.00, d: 0.25, t: 1.20 },
+        { f: 440.00, d: 0.25, t: 1.50 },
+        { f: 392.00, d: 0.45, t: 1.80 }
+      ];
+      seq.forEach(n => playTone(n.f, "triangle", n.d, 0.13, n.t));
+      setTimeout(() => { soundEnabled = prevSound; }, 2400);
+      return;
+    }
+
+    if (qObj.audioText && "speechSynthesis" in window) {
+      try {
+        const utter = new SpeechSynthesisUtterance(qObj.audioText);
+        utter.lang = qObj.audioLang || "tr-TR";
+        utter.rate = 0.95;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showFloatingToast("Tarayıcı seslendirmeyi desteklemiyor; İpucu jokerini kullanabilirsin.", "baraj-win");
+      }
+    }
+  }
+
   function renderQuestion(sharedStartedAt = null) {
     if (state.currentIndex >= 15 || state.currentIndex >= state.questions.length) {
       finishMarathon();
@@ -14422,6 +14804,44 @@
     qTextEl.offsetHeight;
     qTextEl.style.animation = null;
     qTextEl.textContent = qObj.q;
+
+    stopQuestionAudio();
+    const mediaStageBox = document.getElementById("mediaStageBox");
+    const mediaTypeBadge = document.getElementById("mediaTypeBadge");
+    mediaStageBox.innerHTML = "";
+    mediaStageBox.classList.add("hidden");
+    if (mediaTypeBadge) mediaTypeBadge.classList.add("hidden");
+
+    if (qObj.mediaType === "image" && qObj.visualSvg) {
+      if (mediaTypeBadge) {
+        mediaTypeBadge.textContent = "🖼️ GÖRSEL SORU";
+        mediaTypeBadge.classList.remove("hidden");
+      }
+      mediaStageBox.innerHTML = qObj.visualSvg;
+      mediaStageBox.classList.remove("hidden");
+    } else if (qObj.mediaType === "audio") {
+      if (mediaTypeBadge) {
+        mediaTypeBadge.textContent = "🔊 SESLİ SORU";
+        mediaTypeBadge.classList.remove("hidden");
+      }
+      mediaStageBox.innerHTML = `
+        <div class="media-audio-bar">
+          <div style="text-align:left;">
+            <strong style="font-size:0.9rem; color:var(--text);">🎧 Sesli Soru Kaydı</strong>
+            <div style="font-size:0.78rem; color:var(--muted);">Soru açıldığında otomatik okunur; tekrar dinlemek için butona dokun.</div>
+          </div>
+          <button type="button" class="audio-play-btn" id="replayAudioBtn">🔊 Tekrar Dinle</button>
+        </div>
+      `;
+      mediaStageBox.classList.remove("hidden");
+      const replayBtn = document.getElementById("replayAudioBtn");
+      if (replayBtn) replayBtn.onclick = () => playQuestionAudio(qObj);
+      setTimeout(() => {
+        if (!state.answered && state.questions[state.currentIndex] === qObj) {
+          playQuestionAudio(qObj);
+        }
+      }, 350);
+    }
 
     document.getElementById("hintBox").classList.add("hidden");
     document.getElementById("learnCard").classList.add("hidden");
@@ -14484,6 +14904,7 @@
     if (state.answered) return;
     state.answered = true;
     clearInterval(state.timerInterval);
+    stopQuestionAudio();
 
     const spent = Math.max(1, state.maxTimer - state.timer);
     state.totalTimeSpent += spent;
@@ -14651,6 +15072,7 @@
 
   function finishMarathon() {
     clearInterval(state.timerInterval);
+    stopQuestionAudio();
     if (window.soloAdvanceTimer) {
       clearInterval(window.soloAdvanceTimer);
       window.soloAdvanceTimer = null;
@@ -14776,7 +15198,7 @@
     const bar = document.getElementById("splashProgressBar");
     const status = document.getElementById("splashStatusText");
     const steps = [
-      { pct: 32, msg: "1025 soruluk bilgi havuzu yükleniyor..." },
+      { pct: 32, msg: "1044 soruluk bilgi havuzu yükleniyor..." },
       { pct: 68, msg: "Barajlar ve +500 Joker sistemi hazırlanıyor..." },
       { pct: 100, msg: "Arena hazır! Başlamak için dokun." }
     ];
