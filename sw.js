@@ -1,4 +1,4 @@
-const CACHE_NAME = 'maraton-pwa-v20';
+const CACHE_NAME = 'maraton-pwa-v22';
 const ASSETS = [
   './',
   'index.html',
