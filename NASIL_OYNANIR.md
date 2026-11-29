@@ -65,4 +65,3 @@ Yarışmaya **3 Joker** ile başlarsınız:
 
 * **Android / iPhone Kurulum:** HTTPS (örneğin GitHub Pages) üzerinden açtığınızda üstteki **Uygulamayı Kur** butonu veya tarayıcı menüsündeki **Ana ekrana ekle** seçeneği ile uygulamayı ana ekrana kurabilirsiniz.
 * **Klavye Kısayolları:** Oyun ekranında **A/B/C/D** veya **1/2/3/4** tuşlarıyla şık seçebilir, **Esc** ile pencereleri kapatabilirsiniz.
-* **TV / Büyük Ekran Modu (`📺 TV Modu`):** Wi-Fi ekran yansıtma veya Smart TV tarayıcısında üst menüdeki **TV Modu** butonu ya da **Ayarlar** menüsü üzerinden soru metinlerini, şıkları ve canlı sıralama panelini büyütebilirsiniz.
