@@ -12286,7 +12286,7 @@
     "hint": "Plüton 2006 yılında cüce gezegen (dwarf planet) sınıfına alındı.",
     "category": "İngilizce (7. Sınıf)"
   }
-]];
+];
   document.getElementById("poolCountBadge").textContent = `Havuz: ${QUESTION_BANK.length} Soru`;
 
   // --- HER YARIŞMADA FARKLI SORULAR (TEKRARSIZ HAVUZ YÖNETİMİ) ---
@@ -12568,8 +12568,6 @@
     bonusQuestionIndex: -1,
     currentIndex: 0,
     score: 0,
-    streak: 0,
-    jokerShield: 0,
     correctCount: 0,
     totalTimeSpent: 0,
     jokers: 3,
@@ -12581,6 +12579,8 @@
     maxTimer: 20,
     questionStartedAt: 0,
     timerInterval: null,
+    streak: 0,
+    jokerShield: 0,
     answered: false,
     gotBonus: false,
     stepResults: Array(15).fill(null),
@@ -12671,10 +12671,7 @@
 
   function resetGameState(selectedQuestions, bonusIdx) {
     state.questions = selectedQuestions;
-    const qLen = selectedQuestions.length || 15;
-    state.bonusQuestionIndex = (typeof bonusIdx === "number" && bonusIdx >= 0 && bonusIdx < qLen)
-      ? bonusIdx
-      : Math.floor(Math.random() * qLen);
+    state.bonusQuestionIndex = typeof bonusIdx === "number" ? bonusIdx : Math.floor(Math.random() * 15);
     state.currentIndex = 0;
     state.score = 0;
     state.streak = 0;
@@ -13303,11 +13300,9 @@
 
     if (isCorrect) {
       state.streak++;
+      if (isBonusQ) state.jokerShield = Math.max(state.jokerShield || 0, 250);
       state.score += earnedPts;
       state.correctCount++;
-      if (isBonusQ) {
-        state.jokerShield = Math.max(state.jokerShield || 0, 250);
-      }
       state.categoryStats[cat].correct++;
       state.stepResults[state.currentIndex] = "done";
 
@@ -13371,10 +13366,7 @@
       learnCard.classList.add("wrong-note");
       learnTitle.textContent = `❌ Doğru Cevap: ${qObj.answer}`;
     }
-    const bonusDetail = isCorrect
-      ? ` (Hız: +${speedBonus}p · Seri: ${state.streak}x)`
-      : (state.jokerShield > 0 ? ` (Joker Kalkanı: ${state.jokerShield}p korundu)` : "");
-    learnBody.textContent = noteText + bonusDetail;
+    learnBody.textContent = noteText;
 
     if (state.mode === "solo") {
       nextBtn.classList.remove("hidden");
@@ -13622,22 +13614,17 @@
 
   startSplashAnimation();
 
-  window.addEventListener("error", function () {
-    if (!splashDismissed) {
-      const bar = document.getElementById("splashProgressBar");
-      const status = document.getElementById("splashStatusText");
-      if (bar) bar.style.width = "100%";
-      if (status) status.textContent = "Arena hazır! Başlamak için butona basın.";
-    }
-  });
+  setTimeout(function () {
+    const bar = document.getElementById("splashProgressBar");
+    const status = document.getElementById("splashStatusText");
+    if (bar) bar.style.width = "100%";
+    if (status) status.textContent = "Arena hazır! Başlamak için dokun.";
+  }, 900);
   setTimeout(function () {
     if (!splashDismissed) {
-      const bar = document.getElementById("splashProgressBar");
-      const status = document.getElementById("splashStatusText");
-      if (bar && parseFloat(bar.style.width || "0") < 100) bar.style.width = "100%";
-      if (status) status.textContent = "Arena hazır! Başlamak için dokun.";
+      dismissSplashScreen(false);
     }
-  }, 1500);
+  }, 4500);
 
 
   function showScreen(id) {
