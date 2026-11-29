@@ -12286,7 +12286,7 @@
     "hint": "Plüton 2006 yılında cüce gezegen (dwarf planet) sınıfına alındı.",
     "category": "İngilizce (7. Sınıf)"
   }
-];
+]];
   document.getElementById("poolCountBadge").textContent = `Havuz: ${QUESTION_BANK.length} Soru`;
 
   // --- HER YARIŞMADA FARKLI SORULAR (TEKRARSIZ HAVUZ YÖNETİMİ) ---
@@ -12568,6 +12568,8 @@
     bonusQuestionIndex: -1,
     currentIndex: 0,
     score: 0,
+    streak: 0,
+    jokerShield: 0,
     correctCount: 0,
     totalTimeSpent: 0,
     jokers: 3,
@@ -12621,9 +12623,13 @@
   });
 
   function getGuaranteedBaraj(index, currentScore) {
-    if (index >= 10 && currentScore >= 500) return 500;
-    if (index >= 5 && currentScore >= 200) return 200;
-    return 0;
+    const totalQ = (state.questions && state.questions.length) || 15;
+    const b1Idx = Math.max(2, Math.floor(totalQ / 3));
+    const b2Idx = Math.max(b1Idx + 2, Math.floor((totalQ * 2) / 3));
+    let baraj = state.jokerShield || 0;
+    if (index >= b2Idx && currentScore >= 500) baraj = Math.max(baraj, 500);
+    else if (index >= b1Idx && currentScore >= 200) baraj = Math.max(baraj, 200);
+    return baraj;
   }
 
   function getBaseQuestionPoints(index) {
@@ -12665,9 +12671,14 @@
 
   function resetGameState(selectedQuestions, bonusIdx) {
     state.questions = selectedQuestions;
-    state.bonusQuestionIndex = typeof bonusIdx === "number" ? bonusIdx : Math.floor(Math.random() * 15);
+    const qLen = selectedQuestions.length || 15;
+    state.bonusQuestionIndex = (typeof bonusIdx === "number" && bonusIdx >= 0 && bonusIdx < qLen)
+      ? bonusIdx
+      : Math.floor(Math.random() * qLen);
     state.currentIndex = 0;
     state.score = 0;
+    state.streak = 0;
+    state.jokerShield = 0;
     state.correctCount = 0;
     state.totalTimeSpent = 0;
     state.jokers = 3;
@@ -13272,7 +13283,12 @@
     const isCorrect = selectedOption === qObj.answer;
     const isBonusQ = state.currentIndex === state.bonusQuestionIndex;
     const basePts = getBaseQuestionPoints(state.currentIndex);
-    const earnedPts = isBonusQ ? basePts + 500 : basePts;
+    const speedRatio = state.maxTimer > 0 ? Math.max(0, state.timer / state.maxTimer) : 0;
+    const speedBonus = Math.round(basePts * 0.25 * speedRatio);
+    const nextStreak = state.streak + 1;
+    const streakMult = nextStreak >= 4 ? 1.2 : (nextStreak >= 2 ? 1.1 : 1.0);
+    const subtotalPts = Math.round((basePts + speedBonus) * streakMult);
+    const earnedPts = isBonusQ ? subtotalPts + 500 : subtotalPts;
     const qCard = document.getElementById("questionCard");
 
     const cat = qObj.category || "Genel Kültür";
@@ -13286,8 +13302,12 @@
     });
 
     if (isCorrect) {
+      state.streak++;
       state.score += earnedPts;
       state.correctCount++;
+      if (isBonusQ) {
+        state.jokerShield = Math.max(state.jokerShield || 0, 250);
+      }
       state.categoryStats[cat].correct++;
       state.stepResults[state.currentIndex] = "done";
 
@@ -13314,6 +13334,7 @@
         showFloatingToast(`+${earnedPts} Puan!${jokerBonusText}`, "win");
       }
     } else {
+      state.streak = 0;
       const fallbackBaraj = getGuaranteedBaraj(state.currentIndex, state.score);
       state.score = fallbackBaraj;
       state.stepResults[state.currentIndex] = "fail";
@@ -13350,7 +13371,10 @@
       learnCard.classList.add("wrong-note");
       learnTitle.textContent = `❌ Doğru Cevap: ${qObj.answer}`;
     }
-    learnBody.textContent = noteText;
+    const bonusDetail = isCorrect
+      ? ` (Hız: +${speedBonus}p · Seri: ${state.streak}x)`
+      : (state.jokerShield > 0 ? ` (Joker Kalkanı: ${state.jokerShield}p korundu)` : "");
+    learnBody.textContent = noteText + bonusDetail;
 
     if (state.mode === "solo") {
       nextBtn.classList.remove("hidden");
@@ -13598,13 +13622,20 @@
 
   startSplashAnimation();
 
-  // Açılış ekranı güvenlik zamanlayıcısı: takılma ihtimaline karşı lobiye otomatik geçiş
-  setTimeout(() => {
+  window.addEventListener("error", function () {
     if (!splashDismissed) {
       const bar = document.getElementById("splashProgressBar");
       const status = document.getElementById("splashStatusText");
       if (bar) bar.style.width = "100%";
       if (status) status.textContent = "Arena hazır! Başlamak için butona basın.";
+    }
+  });
+  setTimeout(function () {
+    if (!splashDismissed) {
+      const bar = document.getElementById("splashProgressBar");
+      const status = document.getElementById("splashStatusText");
+      if (bar && parseFloat(bar.style.width || "0") < 100) bar.style.width = "100%";
+      if (status) status.textContent = "Arena hazır! Başlamak için dokun.";
     }
   }, 1500);
 
